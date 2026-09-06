@@ -3,19 +3,26 @@
 
     var browserWindow = $(window);
 
-    // :: 1.0 Preloader Active Code
+    // :: 1.0 Preloader Active Code (Graceful Brand Loading)
+    var pageStartTime = Date.now();
+    var MIN_PRELOADER_TIME = 550;
+
     function hidePreloader() {
         var preloader = $('.preloader');
         if (preloader.length && !preloader.data('hidden')) {
             preloader.data('hidden', true);
-            preloader.fadeOut(350, function () {
-                $(this).remove();
-            });
+            var elapsed = Date.now() - pageStartTime;
+            var remaining = Math.max(0, MIN_PRELOADER_TIME - elapsed);
+            setTimeout(function () {
+                preloader.fadeOut(450, function () {
+                    $(this).remove();
+                });
+            }, remaining);
         }
     }
     browserWindow.on('load', hidePreloader);
     $(document).ready(function () {
-        setTimeout(hidePreloader, 300);
+        setTimeout(hidePreloader, 600);
     });
 
     // :: 2.0 Nav Active Code
