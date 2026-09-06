@@ -6,15 +6,16 @@
     // :: 1.0 Preloader Active Code
     function hidePreloader() {
         var preloader = $('.preloader');
-        if (preloader.length) {
-            preloader.fadeOut(250, function () {
+        if (preloader.length && !preloader.data('hidden')) {
+            preloader.data('hidden', true);
+            preloader.fadeOut(350, function () {
                 $(this).remove();
             });
         }
     }
     browserWindow.on('load', hidePreloader);
     $(document).ready(function () {
-        setTimeout(hidePreloader, 150);
+        setTimeout(hidePreloader, 300);
     });
 
     // :: 2.0 Nav Active Code

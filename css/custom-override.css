@@ -4,8 +4,6 @@
    Fonts: Nunito (headings) + DM Sans (body)
    ============================================================ */
 
-@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap");
-
 /* ---- CSS VARIABLES ---- */
 :root {
   --ve-dark:     #0d1b2a;
@@ -1099,6 +1097,10 @@ body { padding-top:0; }
 .ve-clients-slider .owl-stage {
   display: flex;
   align-items: center;
+}
+.ve-clients-slider-wrap {
+  min-height: 120px;
+  overflow: hidden;
 }
 .ve-client-card {
   background: #ffffff;
