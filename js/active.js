@@ -7,14 +7,14 @@
     function hidePreloader() {
         var preloader = $('.preloader');
         if (preloader.length) {
-            preloader.fadeOut(300, function () {
+            preloader.fadeOut(250, function () {
                 $(this).remove();
             });
         }
     }
     browserWindow.on('load', hidePreloader);
     $(document).ready(function () {
-        setTimeout(hidePreloader, 600);
+        setTimeout(hidePreloader, 150);
     });
 
     // :: 2.0 Nav Active Code
