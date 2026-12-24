@@ -556,22 +556,34 @@
   (function() {
     var menu = document.getElementById('admProfileMenu');
     var btn = document.getElementById('admProfileBtn');
+    function closeProfileMenu() {
+      menu.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+      var sub = document.getElementById('admPdThemeSub');
+      var tog = document.getElementById('admPdThemeToggle');
+      if (sub) sub.classList.remove('open');
+      if (tog) { tog.classList.remove('open'); tog.setAttribute('aria-expanded', 'false'); }
+    }
     if (menu && btn) {
       btn.addEventListener('click', function(e) {
         e.stopPropagation();
         var isOpen = menu.classList.toggle('open');
         btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (!isOpen) {
+          var sub = document.getElementById('admPdThemeSub');
+          var tog = document.getElementById('admPdThemeToggle');
+          if (sub) sub.classList.remove('open');
+          if (tog) { tog.classList.remove('open'); tog.setAttribute('aria-expanded', 'false'); }
+        }
       });
       document.addEventListener('click', function(e) {
         if (!e.target.closest('#admProfileMenu')) {
-          menu.classList.remove('open');
-          btn.setAttribute('aria-expanded', 'false');
+          closeProfileMenu();
         }
       });
       document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape') {
-          menu.classList.remove('open');
-          btn.setAttribute('aria-expanded', 'false');
+          closeProfileMenu();
           ['aboutAppModal', 'helpSupportModal'].forEach(function(id) {
             var m = document.getElementById(id);
             if (m) m.classList.remove('open');
@@ -583,28 +595,33 @@
 
   function renderThemePicker(activeTheme) {
     var theme = activeTheme || 'navy';
-    document.querySelectorAll('#themePickerGrid .adm-theme-card').forEach(function(card) {
-      card.classList.toggle('active', card.getAttribute('data-theme-choice') === theme);
+    document.querySelectorAll('#themePickerGrid .adm-theme-card, #admPdThemeSub .adm-pd-theme-opt').forEach(function(el) {
+      el.classList.toggle('active', el.getAttribute('data-theme-choice') === theme);
     });
   }
-  document.querySelectorAll('#themePickerGrid .adm-theme-card').forEach(function(card) {
-    card.addEventListener('click', function() {
-      var chosen = card.getAttribute('data-theme-choice') || 'navy';
-      if (!currentData.settings) currentData.settings = {};
-      currentData.settings.theme = chosen;
-      try { localStorage.setItem('Reliance_Site_Theme', chosen); } catch(e) {}
-      if (window.RelianceTheme && typeof window.RelianceTheme.apply === 'function') {
-        window.RelianceTheme.apply(chosen);
-      } else {
-        document.documentElement.setAttribute('data-theme', chosen);
-      }
-      if (window.RelianceCMS && typeof window.RelianceCMS.saveData === 'function') {
-        window.RelianceCMS.saveData(currentData);
-      }
-      renderThemePicker(chosen);
-      showToast('Website theme updated to "' + chosen + '"!', 'success');
+  function applySiteTheme(chosen) {
+    var theme = chosen || 'navy';
+    if (!currentData.settings) currentData.settings = {};
+    currentData.settings.theme = theme;
+    try { localStorage.setItem('Reliance_Site_Theme', theme); } catch(e) {}
+    if (window.RelianceTheme && typeof window.RelianceTheme.apply === 'function') {
+      window.RelianceTheme.apply(theme);
+    } else {
+      document.documentElement.setAttribute('data-theme', theme);
+    }
+    if (window.RelianceCMS && typeof window.RelianceCMS.saveData === 'function') {
+      window.RelianceCMS.saveData(currentData);
+    }
+    renderThemePicker(theme);
+    showToast('Website theme updated to "' + theme + '"!', 'success');
+  }
+  document.querySelectorAll('#themePickerGrid .adm-theme-card, #admPdThemeSub .adm-pd-theme-opt').forEach(function(el) {
+    el.addEventListener('click', function(e) {
+      e.stopPropagation();
+      applySiteTheme(el.getAttribute('data-theme-choice') || 'navy');
     });
   });
+  renderThemePicker(localStorage.getItem('Reliance_Site_Theme') || 'navy');
 
   // 9. Site Settings
   function renderSettingsForm() {
@@ -727,6 +744,16 @@
       var menu = document.getElementById('admProfileMenu');
       if (menu) menu.classList.remove('open');
       this.switchTab('settings');
+    },
+    toggleThemeSubmenu: function(e) {
+      if (e) e.stopPropagation();
+      var sub = document.getElementById('admPdThemeSub');
+      var tog = document.getElementById('admPdThemeToggle');
+      if (!sub || !tog) return;
+      var isOpen = sub.classList.toggle('open');
+      tog.classList.toggle('open', isOpen);
+      tog.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      renderThemePicker((currentData.settings && currentData.settings.theme) || localStorage.getItem('Reliance_Site_Theme') || 'navy');
     },
     openThemeSettings: function() {
       var menu = document.getElementById('admProfileMenu');
