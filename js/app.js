@@ -289,3 +289,39 @@ document.addEventListener('click', function(e) {
 
     window.addEventListener('reliance:langchange', updateChecklistSummary);
 })();
+
+// WhatsApp Pre-filled Message Automation (bilingual & page-aware)
+(function() {
+    var WA_NUMBER = '9779851185782';
+
+    function getPageLabel(isNe) {
+        var p = (window.location.pathname || '').toLowerCase();
+        if (p.indexOf('quote') !== -1) return isNe ? 'कोटेशन पृष्ठ' : 'Quote & Packages page';
+        if (p.indexOf('services') !== -1) return isNe ? 'सेवाहरू पृष्ठ' : 'Services page';
+        if (p.indexOf('solutions') !== -1) return isNe ? 'समाधानहरू पृष्ठ' : 'Solutions page';
+        if (p.indexOf('about') !== -1) return isNe ? 'हाम्रो बारेमा पृष्ठ' : 'About Us page';
+        if (p.indexOf('contact') !== -1) return isNe ? 'सम्पर्क पृष्ठ' : 'Contact page';
+        return isNe ? 'वेबसाइट' : 'website';
+    }
+
+    function buildWhatsAppUrl() {
+        var isNe = window.RelianceI18n && window.RelianceI18n.getLang() === 'ne';
+        var page = getPageLabel(isNe);
+        var msg = isNe
+            ? 'नमस्ते रिलायन्स इन्फोटेक प्रा. लि., म तपाईंको ' + page + ' बाट सम्पर्क गर्दैछु। मलाई आईटी सामग्री / स्मार्टबोर्ड / सेवाको बारेमा जानकारी र कोटेशन चाहिएको छ।'
+            : 'Hello Reliance Infotech Pvt. Ltd., I am contacting you from your ' + page + '. I would like information and an official quotation for IT hardware / Smartboards / services.';
+        return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+    }
+
+    function updateWhatsAppLinks() {
+        var url = buildWhatsAppUrl();
+        document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a) {
+            if (a.classList.contains('no-wa-auto')) return;
+            a.setAttribute('href', url);
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', updateWhatsAppLinks);
+    window.addEventListener('reliance:langchange', updateWhatsAppLinks);
+    updateWhatsAppLinks();
+})();

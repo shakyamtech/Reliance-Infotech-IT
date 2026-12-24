@@ -187,16 +187,28 @@
           message: message
         });
 
-        // Show thank you message (bilingual)
+        // Show thank you message (bilingual) + 1-click WhatsApp forward button
         var isNepali = window.RelianceI18n && window.RelianceI18n.getLang() === 'ne';
-        var successMsg = isNepali
-          ? '<i class="fa fa-check-circle"></i> धन्यवाद! तपाईंको सोधपुछ हाम्रो आईटी टोलीमा पठाइएको छ।'
-          : '<i class="fa fa-check-circle"></i> Thank you! Your inquiry has been sent to our IT team.';
+        var waLines = [
+          isNepali ? 'नमस्ते रिलायन्स इन्फोटेक प्रा. लि.,' : 'Hello Reliance Infotech Pvt. Ltd.,',
+          isNepali ? 'नयाँ वेबसाइट सोधपुछ:' : 'New Website Inquiry:',
+          (isNepali ? 'नाम: ' : 'Name: ') + (name || 'Website Visitor'),
+          phone ? (isNepali ? 'फोन: ' : 'Phone: ') + phone : '',
+          email ? (isNepali ? 'इमेल: ' : 'Email: ') + email : '',
+          (isNepali ? 'सेवा/प्याकेज: ' : 'Subject: ') + (subject || 'General IT Inquiry'),
+          message ? '\n' + message : ''
+        ].filter(Boolean).join('\n');
+        var waHref = 'https://wa.me/9779851185782?text=' + encodeURIComponent(waLines);
+        var waBtnLabel = isNepali ? 'WhatsApp मा सिधै पठाउनुहोस्' : 'Send This on WhatsApp';
+        var successMsg = (isNepali
+          ? '<i class="fa fa-check-circle"></i> धन्यवाद! तपाईंको सोधपुछ सेभ भयो।'
+          : '<i class="fa fa-check-circle"></i> Thank you! Your inquiry has been recorded.')
+          + '<div style="margin-top:12px;"><a class="no-wa-auto" href="' + waHref + '" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#ffffff;padding:10px 20px;border-radius:6px;font-size:14px;font-weight:700;text-decoration:none;"><i class="fa fa-whatsapp" style="font-size:17px;"></i> ' + waBtnLabel + '</a></div>';
         var successNotice = form.querySelector('.ve-form-success');
         if (!successNotice) {
           successNotice = document.createElement('div');
           successNotice.className = 've-form-success';
-          successNotice.style.cssText = 'background: rgba(212,160,23,0.15); color: #d4a017; border: 1px solid #d4a017; padding: 14px 20px; border-radius: 8px; margin-top: 15px; font-weight: 700; text-align: center;';
+          successNotice.style.cssText = 'background: rgba(212,160,23,0.12); color: #8a6506; border: 1px solid #d4a017; padding: 16px 20px; border-radius: 8px; margin-top: 15px; font-weight: 700; text-align: center;';
           form.appendChild(successNotice);
         }
         successNotice.innerHTML = successMsg;
@@ -204,7 +216,7 @@
         form.reset();
         setTimeout(function() {
           successNotice.style.display = 'none';
-        }, 6000);
+        }, 18000);
       });
     });
   });
