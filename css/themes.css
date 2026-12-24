@@ -117,9 +117,7 @@ html[data-theme="corporate-light"] .ve-stat-divider {
 }
 html[data-theme="corporate-light"] .ve-hero-slides::after,
 html[data-theme="corporate-light"] .ve-hero-img-main::after {
-  background:
-    linear-gradient(90deg, #ebf3fb 0%, rgba(235,243,251,0.55) 14%, rgba(235,243,251,0.08) 36%, transparent 52%),
-    linear-gradient(0deg, rgba(15,41,66,0.32) 0%, transparent 25%);
+  background: linear-gradient(0deg, rgba(15,41,66,0.28) 0%, transparent 20%);
 }
 html[data-theme="corporate-light"] .ve-trust-bar {
   background: #0f4c81;
@@ -288,9 +286,7 @@ html[data-theme="warm-ivory"] .ve-stat-divider {
 }
 html[data-theme="warm-ivory"] .ve-hero-slides::after,
 html[data-theme="warm-ivory"] .ve-hero-img-main::after {
-  background:
-    linear-gradient(90deg, #f1ede4 0%, rgba(241,237,228,0.55) 14%, rgba(241,237,228,0.08) 36%, transparent 52%),
-    linear-gradient(0deg, rgba(30,41,59,0.35) 0%, transparent 25%);
+  background: linear-gradient(0deg, rgba(30,41,59,0.28) 0%, transparent 20%);
 }
 html[data-theme="warm-ivory"] .ve-smartboard-section {
   background: linear-gradient(135deg, #1e293b 0%, #2d3b4f 100%);
