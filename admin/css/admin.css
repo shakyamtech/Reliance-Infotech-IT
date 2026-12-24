@@ -1045,10 +1045,16 @@ html[data-theme="warm-ivory"] .adm-toast span {
   }
   .adm-sidebar-brand {
     justify-content: flex-start;
-    padding: 0 52px 0 18px;
+    padding: 0 54px 0 16px;
+  }
+  .adm-sidebar-brand a {
+    width: 100%;
+    padding: 5px 12px;
   }
   .adm-sidebar-brand img {
-    max-width: 150px;
+    height: 36px;
+    width: auto;
+    max-width: 100%;
   }
   .adm-sidebar-close {
     display: inline-flex;
