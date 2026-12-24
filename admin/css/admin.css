@@ -1484,3 +1484,337 @@ a:hover {
   .adm-profile-trigger { padding: 4px 8px 4px 4px; }
   .adm-about-stats { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ============================================================
+   SYNCED ADMIN PANEL THEMES (zero text/logo inversion)
+   ============================================================ */
+
+/* --- 1. CORPORATE LIGHT --- */
+html[data-theme="corporate-light"] {
+  --adm-bg: #f1f5f9;
+  --adm-sidebar: #0f4c81;
+  --adm-card: #ffffff;
+  --adm-card-hover: #f8fafc;
+  --adm-card-border: #e2e8f0;
+  --adm-gold: #0f4c81;
+  --adm-gold-light: #1565c0;
+  --adm-gold-glow: rgba(15, 76, 129, 0.16);
+  --adm-text: #0f172a;
+  --adm-text-muted: #475569;
+  --adm-navy-light: #e2e8f0;
+  --adm-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+html[data-theme="corporate-light"] .adm-sidebar {
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+html[data-theme="corporate-light"] .adm-menu-label {
+  color: rgba(255,255,255,0.55);
+}
+html[data-theme="corporate-light"] .adm-nav-item {
+  color: rgba(255,255,255,0.85);
+}
+html[data-theme="corporate-light"] .adm-nav-item:hover {
+  background: rgba(255,255,255,0.12);
+  color: #ffffff;
+}
+html[data-theme="corporate-light"] .adm-nav-item.active {
+  background: #f5b700;
+  color: #0d1b2a;
+}
+html[data-theme="corporate-light"] .adm-nav-item.active .adm-nav-icon {
+  color: #0d1b2a;
+}
+html[data-theme="corporate-light"] .adm-topbar {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+html[data-theme="corporate-light"] .adm-topbar-title h3 {
+  color: #0f172a;
+}
+html[data-theme="corporate-light"] .adm-topbar-title h3 span {
+  color: #0f4c81;
+}
+html[data-theme="corporate-light"] .adm-btn-live {
+  background: #f0f6fc;
+  color: #0f4c81;
+  border: 1px solid #bfd7ed;
+}
+html[data-theme="corporate-light"] .adm-btn-live:hover {
+  background: #0f4c81;
+  color: #ffffff;
+}
+html[data-theme="corporate-light"] .adm-profile-trigger {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+html[data-theme="corporate-light"] .adm-profile-meta strong {
+  color: #0f172a;
+}
+html[data-theme="corporate-light"] .adm-profile-meta small {
+  color: #0f4c81;
+}
+html[data-theme="corporate-light"] .adm-profile-avatar {
+  background: #0f4c81;
+  color: #ffffff;
+}
+html[data-theme="corporate-light"] .adm-profile-dropdown,
+html[data-theme="corporate-light"] .adm-modal {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  color: #0f172a;
+}
+html[data-theme="corporate-light"] .adm-pd-head {
+  border-bottom-color: #e2e8f0;
+}
+html[data-theme="corporate-light"] .adm-pd-head strong,
+html[data-theme="corporate-light"] .adm-modal h4,
+html[data-theme="corporate-light"] .adm-about-brand h4,
+html[data-theme="corporate-light"] .adm-cl-date,
+html[data-theme="corporate-light"] .adm-help-item strong {
+  color: #0f172a !important;
+}
+html[data-theme="corporate-light"] .adm-pd-head span,
+html[data-theme="corporate-light"] .adm-cl-list li,
+html[data-theme="corporate-light"] .adm-help-item p {
+  color: #475569;
+}
+html[data-theme="corporate-light"] .adm-pd-item {
+  color: #1e293b;
+}
+html[data-theme="corporate-light"] .adm-pd-item:hover {
+  background: #f0f6fc;
+  color: #0f4c81;
+}
+html[data-theme="corporate-light"] .adm-pd-sep {
+  background: #e2e8f0;
+}
+html[data-theme="corporate-light"] .adm-pd-exit {
+  color: #dc2626;
+}
+html[data-theme="corporate-light"] .adm-pd-exit i {
+  color: #dc2626;
+}
+html[data-theme="corporate-light"] .adm-about-header {
+  border-bottom-color: #e2e8f0;
+}
+html[data-theme="corporate-light"] .adm-about-stat,
+html[data-theme="corporate-light"] .adm-cl-group,
+html[data-theme="corporate-light"] .adm-help-item {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+html[data-theme="corporate-light"] .adm-cl-group {
+  border-left-color: #0f4c81;
+}
+html[data-theme="corporate-light"] .adm-cl-ver {
+  background: #0f4c81;
+  color: #ffffff;
+}
+html[data-theme="corporate-light"] .adm-cl-list code {
+  background: #e0eefb;
+  color: #0f4c81;
+}
+html[data-theme="corporate-light"] .adm-input,
+html[data-theme="corporate-light"] select.adm-input,
+html[data-theme="corporate-light"] textarea.adm-input {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+html[data-theme="corporate-light"] .adm-theme-card {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+html[data-theme="corporate-light"] .adm-theme-card.active {
+  border-color: #0f4c81;
+  background: #eef5fc;
+}
+html[data-theme="corporate-light"] .adm-theme-badge {
+  background: #0f4c81;
+  color: #ffffff;
+}
+html[data-theme="corporate-light"] .adm-stat-icon {
+  background: #eef5fc;
+  color: #0f4c81;
+}
+html[data-theme="corporate-light"] .adm-version-chip {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.22);
+  color: #ffffff;
+}
+html[data-theme="corporate-light"] .adm-version-chip strong {
+  color: #f5b700;
+}
+html[data-theme="corporate-light"] .adm-btn-action {
+  background: #0f4c81;
+  color: #ffffff;
+  border-color: #0f4c81;
+}
+html[data-theme="corporate-light"] .adm-btn-secondary {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+html[data-theme="corporate-light"] .adm-table th {
+  color: #0f4c81;
+  border-bottom-color: #e2e8f0;
+}
+html[data-theme="corporate-light"] .adm-table td {
+  color: #1e293b;
+  border-bottom-color: #f1f5f9;
+}
+
+/* --- 2. ROYAL BLUE --- */
+html[data-theme="royal-blue"] {
+  --adm-bg: #082a5c;
+  --adm-sidebar: #0d47a1;
+  --adm-card: #0f3a7a;
+  --adm-card-hover: #144691;
+  --adm-card-border: rgba(255, 255, 255, 0.12);
+  --adm-gold: #f5b700;
+  --adm-gold-light: #ffc928;
+  --adm-text: #ffffff;
+  --adm-text-muted: #b9d1f2;
+  --adm-navy-light: #1a54ad;
+}
+html[data-theme="royal-blue"] .adm-topbar {
+  background: #0b3c8a;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+/* --- 3. WARM IVORY --- */
+html[data-theme="warm-ivory"] {
+  --adm-bg: #f4f1ea;
+  --adm-sidebar: #1e293b;
+  --adm-card: #ffffff;
+  --adm-card-hover: #faf8f3;
+  --adm-card-border: #e2ddd0;
+  --adm-gold: #b8830b;
+  --adm-gold-light: #c9930e;
+  --adm-gold-glow: rgba(201, 147, 14, 0.18);
+  --adm-text: #1e293b;
+  --adm-text-muted: #64748b;
+  --adm-navy-light: #e7e2d6;
+  --adm-shadow: 0 8px 24px rgba(30, 41, 59, 0.06);
+}
+html[data-theme="warm-ivory"] .adm-menu-label {
+  color: rgba(255,255,255,0.52);
+}
+html[data-theme="warm-ivory"] .adm-nav-item {
+  color: rgba(255,255,255,0.82);
+}
+html[data-theme="warm-ivory"] .adm-nav-item.active {
+  background: #c9930e;
+  color: #ffffff;
+}
+html[data-theme="warm-ivory"] .adm-nav-item.active .adm-nav-icon {
+  color: #ffffff;
+}
+html[data-theme="warm-ivory"] .adm-topbar {
+  background: #faf8f3;
+  border-bottom: 1px solid #e2ddd0;
+}
+html[data-theme="warm-ivory"] .adm-topbar-title h3 {
+  color: #1e293b;
+}
+html[data-theme="warm-ivory"] .adm-topbar-title h3 span {
+  color: #b8830b;
+}
+html[data-theme="warm-ivory"] .adm-btn-live {
+  background: #faf3e0;
+  color: #9c7208;
+  border: 1px solid #e4d2a1;
+}
+html[data-theme="warm-ivory"] .adm-btn-live:hover {
+  background: #c9930e;
+  color: #ffffff;
+}
+html[data-theme="warm-ivory"] .adm-profile-trigger {
+  background: #ffffff;
+  border-color: #d6cfbe;
+  color: #1e293b;
+}
+html[data-theme="warm-ivory"] .adm-profile-meta strong {
+  color: #1e293b;
+}
+html[data-theme="warm-ivory"] .adm-profile-meta small {
+  color: #b8830b;
+}
+html[data-theme="warm-ivory"] .adm-profile-dropdown,
+html[data-theme="warm-ivory"] .adm-modal {
+  background: #ffffff;
+  border-color: #e2ddd0;
+  color: #1e293b;
+}
+html[data-theme="warm-ivory"] .adm-pd-head strong,
+html[data-theme="warm-ivory"] .adm-modal h4,
+html[data-theme="warm-ivory"] .adm-about-brand h4,
+html[data-theme="warm-ivory"] .adm-cl-date,
+html[data-theme="warm-ivory"] .adm-help-item strong {
+  color: #1e293b !important;
+}
+html[data-theme="warm-ivory"] .adm-pd-head span,
+html[data-theme="warm-ivory"] .adm-cl-list li,
+html[data-theme="warm-ivory"] .adm-help-item p {
+  color: #475569;
+}
+html[data-theme="warm-ivory"] .adm-pd-item {
+  color: #1e293b;
+}
+html[data-theme="warm-ivory"] .adm-pd-item:hover {
+  background: #faf3e0;
+  color: #9c7208;
+}
+html[data-theme="warm-ivory"] .adm-pd-head,
+html[data-theme="warm-ivory"] .adm-pd-sep,
+html[data-theme="warm-ivory"] .adm-about-header {
+  border-color: #e2ddd0;
+}
+html[data-theme="warm-ivory"] .adm-about-stat,
+html[data-theme="warm-ivory"] .adm-cl-group,
+html[data-theme="warm-ivory"] .adm-help-item,
+html[data-theme="warm-ivory"] .adm-theme-card {
+  background: #faf8f3;
+  border-color: #e2ddd0;
+  color: #1e293b;
+}
+html[data-theme="warm-ivory"] .adm-theme-card.active {
+  border-color: #c9930e;
+  background: #faf3e0;
+}
+html[data-theme="warm-ivory"] .adm-input,
+html[data-theme="warm-ivory"] select.adm-input,
+html[data-theme="warm-ivory"] textarea.adm-input {
+  background: #faf8f3;
+  border-color: #d6cfbe;
+  color: #1e293b;
+}
+html[data-theme="warm-ivory"] .adm-stat-icon {
+  background: #faf3e0;
+  color: #b8830b;
+}
+html[data-theme="warm-ivory"] .adm-btn-secondary {
+  background: #ede9de;
+  color: #1e293b;
+  border-color: #d6cfbe;
+}
+html[data-theme="warm-ivory"] .adm-table th {
+  color: #9c7208;
+  border-bottom-color: #e2ddd0;
+}
+html[data-theme="warm-ivory"] .adm-table td {
+  color: #1e293b;
+  border-bottom-color: #f0ece2;
+}
+html[data-theme="warm-ivory"] .adm-version-chip {
+  color: rgba(255,255,255,0.85);
+}
+
+/* Ensure brand logos NEVER invert on any theme */
+.adm-sidebar-logo img,
+.adm-about-brand img {
+  filter: none !important;
+  background: #ffffff;
+}

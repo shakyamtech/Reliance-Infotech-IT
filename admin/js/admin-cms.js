@@ -487,6 +487,11 @@
       if (!currentData.settings) currentData.settings = {};
       currentData.settings.theme = chosen;
       try { localStorage.setItem('Reliance_Site_Theme', chosen); } catch(e) {}
+      if (window.RelianceTheme && typeof window.RelianceTheme.apply === 'function') {
+        window.RelianceTheme.apply(chosen);
+      } else {
+        document.documentElement.setAttribute('data-theme', chosen);
+      }
       if (window.RelianceCMS && typeof window.RelianceCMS.saveData === 'function') {
         window.RelianceCMS.saveData(currentData);
       }
