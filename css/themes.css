@@ -160,6 +160,63 @@ html[data-theme="corporate-light"] .ve-footer {
 html[data-theme="corporate-light"] .ve-hero-slide-dot.active {
   background: #f5b700;
 }
+html[data-theme="corporate-light"] .ve-proc-icon,
+html[data-theme="corporate-light"] .ve-service-icon,
+html[data-theme="corporate-light"] .ve-ci-icon,
+html[data-theme="corporate-light"] .ve-adv-icon {
+  background: #0f4c81;
+  color: #ffffff;
+}
+html[data-theme="corporate-light"] .ve-svc-float-icon {
+  background: rgba(15,76,129,0.92);
+  border-color: rgba(245,183,0,0.6);
+  color: #f5b700;
+}
+html[data-theme="corporate-light"] .ve-float-card {
+  background: rgba(15,76,129,0.92);
+  border-left-color: #f5b700;
+}
+html[data-theme="corporate-light"] .ve-float-card i {
+  color: #f5b700;
+}
+html[data-theme="corporate-light"] .ve-sb-feat i,
+html[data-theme="corporate-light"] .ve-sb-badge-float strong,
+html[data-theme="corporate-light"] .ve-sb-badge-float i {
+  color: #f5b700 !important;
+}
+html[data-theme="corporate-light"] .ve-sb-dot.active {
+  background: #f5b700;
+}
+html[data-theme="corporate-light"] .ve-sb-nav:hover {
+  background: #f5b700;
+  color: #0f2942;
+  border-color: #f5b700;
+}
+html[data-theme="corporate-light"] .ve-check-item i,
+html[data-theme="corporate-light"] .ve-qpkg-list li i {
+  color: #0f4c81;
+}
+html[data-theme="corporate-light"] .ve-counter-item i,
+html[data-theme="corporate-light"] .ve-counter-item span {
+  color: #f5b700;
+}
+html[data-theme="corporate-light"] .ve-footer-title {
+  color: #ffffff;
+}
+html[data-theme="corporate-light"] .ve-footer-contact i,
+html[data-theme="corporate-light"] .ve-social a:hover {
+  color: #f5b700;
+}
+html[data-theme="corporate-light"] .ve-qpkg-card:hover .ve-qpkg-icon,
+html[data-theme="corporate-light"] .ve-qpkg-card.selected .ve-qpkg-icon {
+  background: #0f4c81;
+  color: #ffffff;
+}
+html[data-theme="corporate-light"] .ve-qpkg-btn:hover,
+html[data-theme="corporate-light"] .ve-qpkg-card.selected .ve-qpkg-btn {
+  background: #0f4c81;
+  color: #ffffff;
+}
 
 /* ------------------------------------------------------------
    2. ROYAL BLUE (Bright Confident Tech Blue Gradient + Gold)
@@ -195,6 +252,22 @@ html[data-theme="royal-blue"] .ve-smartboard-section {
 }
 html[data-theme="royal-blue"] .ve-footer {
   background: #082e68;
+}
+html[data-theme="royal-blue"] .ve-proc-icon,
+html[data-theme="royal-blue"] .ve-service-icon,
+html[data-theme="royal-blue"] .ve-ci-icon,
+html[data-theme="royal-blue"] .ve-adv-icon {
+  background: #0d47a1;
+  color: #f5b700;
+}
+html[data-theme="royal-blue"] .ve-svc-float-icon {
+  background: rgba(13,71,161,0.92);
+  border-color: rgba(245,183,0,0.6);
+  color: #f5b700;
+}
+html[data-theme="royal-blue"] .ve-float-card {
+  background: rgba(8,46,104,0.92);
+  border-left-color: #f5b700;
 }
 
 /* ------------------------------------------------------------
@@ -290,4 +363,20 @@ html[data-theme="warm-ivory"] .ve-hero-img-main::after {
 }
 html[data-theme="warm-ivory"] .ve-smartboard-section {
   background: linear-gradient(135deg, #1e293b 0%, #2d3b4f 100%);
+}
+html[data-theme="warm-ivory"] .ve-proc-icon,
+html[data-theme="warm-ivory"] .ve-service-icon,
+html[data-theme="warm-ivory"] .ve-ci-icon,
+html[data-theme="warm-ivory"] .ve-adv-icon {
+  background: #1e293b;
+  color: #f5c542;
+}
+html[data-theme="warm-ivory"] .ve-svc-float-icon {
+  background: rgba(30,41,59,0.92);
+  border-color: rgba(245,197,66,0.55);
+  color: #f5c542;
+}
+html[data-theme="warm-ivory"] .ve-float-card {
+  background: rgba(30,41,59,0.92);
+  border-left-color: #f5c542;
 }
