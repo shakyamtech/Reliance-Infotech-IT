@@ -1967,7 +1967,7 @@ html[data-theme="warm-ivory"] .adm-pd-dots i {
 }
 @media (max-width: 640px) {
   .adm-profile-meta { display: none; }
-  .adm-profile-trigger { padding: 4px 8px 4px 4px; }
+  .adm-profile-trigger { padding: 2px; }
   .adm-about-stats { grid-template-columns: repeat(2, 1fr); }
 }
 
