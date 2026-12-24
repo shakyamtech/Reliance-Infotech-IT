@@ -160,6 +160,16 @@ html[data-theme="corporate-light"] .ve-footer {
 html[data-theme="corporate-light"] .ve-hero-slide-dot.active {
   background: #f5b700;
 }
+html[data-theme="corporate-light"] .ve-page-hero-content h1 span,
+html[data-theme="corporate-light"] .ve-breadcrumb li a {
+  color: #f5b700;
+}
+html[data-theme="corporate-light"] .ve-page-hero .ve-section-tag {
+  color: #f5b700;
+}
+html[data-theme="corporate-light"] .ve-page-hero .ve-section-tag::before {
+  background: #f5b700;
+}
 html[data-theme="corporate-light"] .ve-proc-icon,
 html[data-theme="corporate-light"] .ve-service-icon,
 html[data-theme="corporate-light"] .ve-ci-icon,
