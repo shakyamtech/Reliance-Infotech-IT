@@ -1906,6 +1906,19 @@ html[data-theme="warm-ivory"] .adm-theme-card.active {
   border-color: #c9930e;
   background: #faf3e0;
 }
+html[data-theme="warm-ivory"] .adm-cl-ver {
+  background: #b8830b;
+  color: #ffffff;
+}
+html[data-theme="warm-ivory"] .adm-cl-list code {
+  background: #f3ead0 !important;
+  color: #6f4e05 !important;
+  border: 1px solid #e0cf9e;
+}
+html[data-theme="warm-ivory"] .adm-about-brand p strong,
+html[data-theme="warm-ivory"] .adm-about-stat strong {
+  color: #9c7208;
+}
 html[data-theme="warm-ivory"] .adm-input,
 html[data-theme="warm-ivory"] select.adm-input,
 html[data-theme="warm-ivory"] textarea.adm-input {

@@ -483,57 +483,68 @@
     setInterval(updateTimeGreeting, 60000);
   })();
 
-  // About App Changelog Smooth Auto-Scroll (pauses on hover/touch/wheel)
+  // About App Changelog Smooth Auto-Scroll (float accumulator so sub-pixel steps never stall)
   (function() {
     var scrollRaf = null;
     var startTimer = null;
+    var resumeTimer = null;
     var paused = false;
 
     function stop() {
       if (startTimer) { clearTimeout(startTimer); startTimer = null; }
+      if (resumeTimer) { clearTimeout(resumeTimer); resumeTimer = null; }
       if (scrollRaf) { cancelAnimationFrame(scrollRaf); scrollRaf = null; }
+    }
+
+    function pauseTemporarily(ms) {
+      paused = true;
+      if (resumeTimer) clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(function() { paused = false; }, ms);
     }
 
     function start() {
       stop();
       var box = document.getElementById('aboutChangelogScroll');
       if (!box) return;
+      var pos = 0;
       box.scrollTop = 0;
       paused = false;
 
       if (!box.dataset.autoScrollBound) {
         box.dataset.autoScrollBound = '1';
-        box.addEventListener('mouseenter', function() { paused = true; });
-        box.addEventListener('mouseleave', function() { paused = false; });
-        box.addEventListener('wheel', function() { paused = true; }, { passive: true });
-        box.addEventListener('touchstart', function() { paused = true; }, { passive: true });
+        box.addEventListener('wheel', function() { pauseTemporarily(2500); }, { passive: true });
+        box.addEventListener('touchstart', function() { pauseTemporarily(2500); }, { passive: true });
       }
 
       var lastTs = null;
-      var SPEED = 28; // px per second (gentle readable credits)
+      var SPEED = 38; // px per second — smooth readable movie-credits speed
       function step(ts) {
-        if (!document.getElementById('aboutAppModal')?.classList.contains('open')) {
+        var modal = document.getElementById('aboutAppModal');
+        if (!modal || !modal.classList.contains('open')) {
           stop();
           return;
         }
         if (lastTs === null) lastTs = ts;
-        var dt = (ts - lastTs) / 1000;
+        var dt = Math.min((ts - lastTs) / 1000, 0.05);
         lastTs = ts;
 
-        if (!paused) {
+        if (paused) {
+          pos = box.scrollTop;
+        } else {
           var maxScroll = box.scrollHeight - box.clientHeight;
-          if (box.scrollTop >= maxScroll - 1) {
+          if (maxScroll > 0 && pos >= maxScroll) {
             stop();
             return;
           }
-          box.scrollTop += SPEED * dt;
+          pos += SPEED * dt;
+          box.scrollTop = pos;
         }
         scrollRaf = requestAnimationFrame(step);
       }
 
       startTimer = setTimeout(function() {
         scrollRaf = requestAnimationFrame(step);
-      }, 900);
+      }, 450);
     }
 
     window.__startAboutAutoScroll = start;
