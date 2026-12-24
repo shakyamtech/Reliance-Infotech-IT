@@ -281,7 +281,7 @@ h1,h2,h3,h4,h5,h6 { font-family: 'Nunito', sans-serif; color: var(--ve-dark); }
    ============================================================ */
 .ve-hero {
   display:flex; min-height:100vh;
-  padding-top:106px; background:var(--ve-dark);
+  padding-top:72px; background:var(--ve-dark);
   overflow:hidden;
 }
 .ve-hero-left {
@@ -1121,7 +1121,7 @@ body { padding-top:0; }
 .ve-page-hero {
   min-height: 380px; background-size:cover; background-position:center;
   position:relative; display:flex; align-items:flex-end; padding-bottom:60px;
-  margin-top:106px;
+  margin-top:72px;
 }
 .ve-page-hero-sm { min-height:460px; }
 .ve-page-hero-overlay { position:absolute; inset:0; background:linear-gradient(180deg, rgba(13,27,42,0.5) 0%, rgba(13,27,42,0.85) 100%); }
@@ -1736,7 +1736,7 @@ html[lang="ne"] .ve-testi-badge {
 
 @media (min-width: 992px) {
   .ve-hero {
-    padding-top: 106px;
+    padding-top: 72px;
     min-height: calc(100vh - 48px);
     min-height: calc(100svh - 48px);
     height: auto;
