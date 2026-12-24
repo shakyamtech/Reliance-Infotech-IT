@@ -137,3 +137,38 @@ document.addEventListener('click', function(e) {
 
     startAuto();
 })();
+
+// Hero Right-Panel Auto-Sliding Showcase
+(function() {
+    var heroRight = document.querySelector('.ve-hero-right');
+    if (!heroRight) return;
+    var slides = heroRight.querySelectorAll('.ve-hero-slide');
+    var dots = heroRight.querySelectorAll('.ve-hero-slide-dot');
+    if (slides.length <= 1) return;
+
+    var current = 0;
+    var timer = null;
+
+    function go(idx) {
+        current = (idx + slides.length) % slides.length;
+        slides.forEach(function(s, i) { s.classList.toggle('active', i === current); });
+        dots.forEach(function(d, i) { d.classList.toggle('active', i === current); });
+    }
+
+    function start() {
+        stop();
+        timer = setInterval(function() { go(current + 1); }, 4800);
+    }
+
+    function stop() {
+        if (timer) { clearInterval(timer); timer = null; }
+    }
+
+    dots.forEach(function(d, i) {
+        d.addEventListener('click', function() { go(i); start(); });
+    });
+    heroRight.addEventListener('mouseenter', stop);
+    heroRight.addEventListener('mouseleave', start);
+
+    start();
+})();

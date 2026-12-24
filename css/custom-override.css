@@ -256,6 +256,63 @@ h1,h2,h3,h4,h5,h6 { font-family: 'Nunito', sans-serif; color: var(--ve-dark); }
   position:absolute; inset:0;
   background-size:cover; background-position:center;
 }
+/* Hero Right-Panel Auto-Sliding Showcase */
+.ve-hero-slides {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.ve-hero-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 1.1s ease, transform 5.2s ease;
+}
+.ve-hero-slide.active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 1;
+}
+.ve-hero-slides::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--ve-dark) 0%, rgba(13,27,42,0.55) 14%, rgba(13,27,42,0.08) 38%, transparent 55%),
+    linear-gradient(0deg, rgba(13,27,42,0.48) 0%, transparent 28%);
+}
+.ve-hero-slide-dots {
+  position: absolute;
+  bottom: 30px;
+  left: 36px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ve-hero-slide-dot {
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+  border: none;
+  background: rgba(255,255,255,0.32);
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.ve-hero-slide-dot.active {
+  width: 28px;
+  background: var(--ve-gold);
+}
 .ve-hero-img-main::after {
   content: '';
   position: absolute;
