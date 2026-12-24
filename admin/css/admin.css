@@ -1155,6 +1155,55 @@ html[data-theme="warm-ivory"] .adm-toast span {
   .adm-charts-row2 .adm-chart-container {
     height: 200px !important;
   }
+  .adm-main,
+  .adm-content,
+  .adm-tab-panel,
+  .adm-section-card,
+  .adm-chart-card {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .adm-wrapper,
+  .adm-main {
+    overflow-x: hidden;
+  }
+  .adm-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .adm-table {
+    min-width: 560px;
+  }
+  .adm-filter-bar {
+    flex-direction: column;
+    gap: 10px !important;
+  }
+  .adm-filter-bar > div {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .adm-stat-card .adm-stat-icon {
+    margin-bottom: 8px;
+  }
+  .adm-stat-sub {
+    display: block;
+    font-size: 10.5px;
+    line-height: 1.3;
+  }
+  .adm-section-header > div,
+  .adm-section-header h4 {
+    min-width: 0;
+    word-break: break-word;
+  }
+  .adm-btn-action {
+    width: 100%;
+    justify-content: center;
+    font-size: 13px;
+    padding: 10px 14px;
+  }
   .adm-login-card { padding: 30px 20px; }
 }
 
