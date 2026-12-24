@@ -1,0 +1,297 @@
+/* ============================================================
+   Reliance Infotech Pvt. Ltd. — Switchable Website Themes
+   Managed from Admin Panel -> Settings -> Website Theme
+   Presets: navy (default) | corporate-light | royal-blue | warm-ivory
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. CORPORATE LIGHT (Clean Ice-White + Royal Blue + Logo Accent)
+   ------------------------------------------------------------ */
+html[data-theme="corporate-light"] {
+  --ve-dark: #0f4c81;
+  --ve-dark2: #0b3a63;
+  --ve-navy: #1565c0;
+  --ve-gold: #1565c0;
+  --ve-gold2: #1976d2;
+}
+html[data-theme="corporate-light"] .ve-topbar {
+  background: #0f4c81;
+  border-bottom: 1px solid rgba(255,255,255,0.16);
+}
+html[data-theme="corporate-light"] .ve-topbar i {
+  color: #f5b700;
+}
+html[data-theme="corporate-light"] .ve-header {
+  background: #ffffff;
+  box-shadow: 0 2px 18px rgba(15,76,129,0.10);
+}
+html[data-theme="corporate-light"] .ve-header.scrolled {
+  background: rgba(255,255,255,0.97);
+}
+html[data-theme="corporate-light"] .ve-nav > ul > li > a {
+  color: #1e293b;
+}
+html[data-theme="corporate-light"] .ve-nav > ul > li > a:hover,
+html[data-theme="corporate-light"] .ve-nav > ul > li > a.active {
+  color: #0f4c81;
+}
+html[data-theme="corporate-light"] .ve-nav .ve-dropdown {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 2px solid #0f4c81;
+  box-shadow: 0 18px 40px rgba(15,76,129,0.14);
+}
+html[data-theme="corporate-light"] .ve-nav .ve-dropdown li a {
+  color: #334155;
+}
+html[data-theme="corporate-light"] .ve-nav .ve-dropdown li a:hover {
+  color: #0f4c81;
+  background: #f0f6fc;
+  border-left-color: #d62828;
+}
+html[data-theme="corporate-light"] .ve-lang-toggle {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+html[data-theme="corporate-light"] .ve-lang-opt {
+  color: #334155;
+}
+html[data-theme="corporate-light"] .ve-lang-opt.active {
+  background: #0f4c81;
+  color: #ffffff;
+}
+html[data-theme="corporate-light"] .ve-nav-cta .ve-cta-btn {
+  background: #0f4c81;
+  color: #ffffff;
+}
+html[data-theme="corporate-light"] .ve-nav-cta .ve-cta-btn:hover {
+  background: #1565c0;
+}
+html[data-theme="corporate-light"] .ve-toggler span {
+  background: #0f4c81;
+}
+html[data-theme="corporate-light"] .ve-hero {
+  background: linear-gradient(135deg, #f4f8fc 0%, #e9f2fa 100%);
+}
+html[data-theme="corporate-light"] .ve-hero-badge {
+  color: #d62828;
+  border-bottom-color: rgba(214,40,40,0.35);
+}
+html[data-theme="corporate-light"] .ve-hero-badge::before {
+  background: #d62828;
+}
+html[data-theme="corporate-light"] .ve-hero-left h1 {
+  color: #0f2942;
+}
+html[data-theme="corporate-light"] .ve-hero-left h1 .ve-highlight {
+  color: #0f4c81;
+}
+html[data-theme="corporate-light"] .ve-hero-left p {
+  color: #334155;
+}
+html[data-theme="corporate-light"] .ve-btn-primary {
+  background: #0f4c81;
+  color: #ffffff;
+}
+html[data-theme="corporate-light"] .ve-btn-primary:hover {
+  background: #1565c0;
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(15,76,129,0.28);
+}
+html[data-theme="corporate-light"] .ve-btn-ghost {
+  border-color: #0f4c81;
+  color: #0f4c81;
+}
+html[data-theme="corporate-light"] .ve-btn-ghost:hover {
+  background: #0f4c81;
+  color: #ffffff;
+}
+html[data-theme="corporate-light"] .ve-stat strong {
+  color: #0f2942;
+}
+html[data-theme="corporate-light"] .ve-stat span {
+  color: #475569;
+}
+html[data-theme="corporate-light"] .ve-stat-divider {
+  background: rgba(15,76,129,0.2);
+}
+html[data-theme="corporate-light"] .ve-hero-slides::after,
+html[data-theme="corporate-light"] .ve-hero-img-main::after {
+  background:
+    linear-gradient(90deg, #ebf3fb 0%, rgba(235,243,251,0.55) 14%, rgba(235,243,251,0.08) 36%, transparent 52%),
+    linear-gradient(0deg, rgba(15,41,66,0.32) 0%, transparent 25%);
+}
+html[data-theme="corporate-light"] .ve-trust-bar {
+  background: #0f4c81;
+}
+html[data-theme="corporate-light"] .ve-trust-inner span {
+  color: #ffffff;
+}
+html[data-theme="corporate-light"] .ve-trust-inner span i {
+  color: #f5b700;
+}
+html[data-theme="corporate-light"] .ve-smartboard-section {
+  background: linear-gradient(135deg, #0f4c81 0%, #0b3a63 100%);
+}
+html[data-theme="corporate-light"] .ve-smartboard-content h2 span {
+  color: #f5b700;
+}
+html[data-theme="corporate-light"] .ve-smartboard-section .ve-section-tag {
+  color: #f5b700;
+}
+html[data-theme="corporate-light"] .ve-smartboard-section .ve-section-tag::before {
+  background: #f5b700;
+}
+html[data-theme="corporate-light"] .ve-smartboard-section .ve-btn-primary {
+  background: #f5b700;
+  color: #0d1b2a;
+}
+html[data-theme="corporate-light"] .ve-section-header h2 span,
+html[data-theme="corporate-light"] .ve-md-speech-wrap h2 span {
+  color: #0f4c81;
+}
+html[data-theme="corporate-light"] .ve-section-tag {
+  color: #d62828;
+}
+html[data-theme="corporate-light"] .ve-section-tag::before {
+  background: #d62828;
+}
+html[data-theme="corporate-light"] .ve-footer {
+  background: #0b2d4d;
+}
+html[data-theme="corporate-light"] .ve-hero-slide-dot.active {
+  background: #f5b700;
+}
+
+/* ------------------------------------------------------------
+   2. ROYAL BLUE (Bright Confident Tech Blue Gradient + Gold)
+   ------------------------------------------------------------ */
+html[data-theme="royal-blue"] {
+  --ve-dark: #0d47a1;
+  --ve-dark2: #0a367c;
+  --ve-navy: #1565c0;
+  --ve-gold: #f5b700;
+  --ve-gold2: #ffc928;
+}
+html[data-theme="royal-blue"] .ve-topbar {
+  background: #082e68;
+  border-bottom: 1px solid rgba(245,183,0,0.28);
+}
+html[data-theme="royal-blue"] .ve-header {
+  background: #0d47a1;
+}
+html[data-theme="royal-blue"] .ve-header.scrolled {
+  background: rgba(13,71,161,0.97);
+}
+html[data-theme="royal-blue"] .ve-hero {
+  background: linear-gradient(135deg, #0d47a1 0%, #1976d2 100%);
+}
+html[data-theme="royal-blue"] .ve-hero-slides::after,
+html[data-theme="royal-blue"] .ve-hero-img-main::after {
+  background:
+    linear-gradient(90deg, #1770cb 0%, rgba(23,112,203,0.55) 14%, rgba(23,112,203,0.08) 38%, transparent 55%),
+    linear-gradient(0deg, rgba(13,71,161,0.42) 0%, transparent 28%);
+}
+html[data-theme="royal-blue"] .ve-smartboard-section {
+  background: linear-gradient(135deg, #0a367c 0%, #1565c0 100%);
+}
+html[data-theme="royal-blue"] .ve-footer {
+  background: #082e68;
+}
+
+/* ------------------------------------------------------------
+   3. WARM IVORY (Clean Off-White + Slate + Warm Gold)
+   ------------------------------------------------------------ */
+html[data-theme="warm-ivory"] {
+  --ve-dark: #1e293b;
+  --ve-dark2: #0f172a;
+  --ve-navy: #334155;
+  --ve-gold: #c9930e;
+  --ve-gold2: #dfa823;
+}
+html[data-theme="warm-ivory"] .ve-topbar {
+  background: #1e293b;
+  border-bottom: 1px solid rgba(201,147,14,0.3);
+}
+html[data-theme="warm-ivory"] .ve-header {
+  background: #faf8f3;
+  box-shadow: 0 2px 14px rgba(30,41,59,0.08);
+}
+html[data-theme="warm-ivory"] .ve-header.scrolled {
+  background: rgba(250,248,243,0.97);
+}
+html[data-theme="warm-ivory"] .ve-nav > ul > li > a {
+  color: #1e293b;
+}
+html[data-theme="warm-ivory"] .ve-nav > ul > li > a:hover,
+html[data-theme="warm-ivory"] .ve-nav > ul > li > a.active {
+  color: #b07d09;
+}
+html[data-theme="warm-ivory"] .ve-nav .ve-dropdown {
+  background: #ffffff;
+  border: 1px solid #e2dfd6;
+  border-top: 2px solid #c9930e;
+}
+html[data-theme="warm-ivory"] .ve-nav .ve-dropdown li a {
+  color: #334155;
+}
+html[data-theme="warm-ivory"] .ve-nav .ve-dropdown li a:hover {
+  color: #1e293b;
+  background: #faf5e8;
+}
+html[data-theme="warm-ivory"] .ve-lang-toggle {
+  background: #ede9de;
+  border-color: #d6cfbe;
+}
+html[data-theme="warm-ivory"] .ve-lang-opt {
+  color: #334155;
+}
+html[data-theme="warm-ivory"] .ve-lang-opt.active {
+  background: #c9930e;
+  color: #ffffff;
+}
+html[data-theme="warm-ivory"] .ve-toggler span {
+  background: #1e293b;
+}
+html[data-theme="warm-ivory"] .ve-hero {
+  background: linear-gradient(135deg, #f8f6f0 0%, #efeae0 100%);
+}
+html[data-theme="warm-ivory"] .ve-hero-badge {
+  color: #a67408;
+  border-bottom-color: rgba(201,147,14,0.45);
+}
+html[data-theme="warm-ivory"] .ve-hero-left h1 {
+  color: #1e293b;
+}
+html[data-theme="warm-ivory"] .ve-hero-left h1 .ve-highlight {
+  color: #b8830b;
+}
+html[data-theme="warm-ivory"] .ve-hero-left p {
+  color: #475569;
+}
+html[data-theme="warm-ivory"] .ve-btn-ghost {
+  border-color: #1e293b;
+  color: #1e293b;
+}
+html[data-theme="warm-ivory"] .ve-btn-ghost:hover {
+  background: #1e293b;
+  color: #ffffff;
+}
+html[data-theme="warm-ivory"] .ve-stat strong {
+  color: #1e293b;
+}
+html[data-theme="warm-ivory"] .ve-stat span {
+  color: #475569;
+}
+html[data-theme="warm-ivory"] .ve-stat-divider {
+  background: rgba(30,41,59,0.2);
+}
+html[data-theme="warm-ivory"] .ve-hero-slides::after,
+html[data-theme="warm-ivory"] .ve-hero-img-main::after {
+  background:
+    linear-gradient(90deg, #f1ede4 0%, rgba(241,237,228,0.55) 14%, rgba(241,237,228,0.08) 36%, transparent 52%),
+    linear-gradient(0deg, rgba(30,41,59,0.35) 0%, transparent 25%);
+}
+html[data-theme="warm-ivory"] .ve-smartboard-section {
+  background: linear-gradient(135deg, #1e293b 0%, #2d3b4f 100%);
+}

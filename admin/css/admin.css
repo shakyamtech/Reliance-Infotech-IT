@@ -1077,3 +1077,78 @@ a:hover {
     display: none !important;
   }
 }
+
+/* Website Color Theme Picker (Admin Settings) */
+.adm-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 12px;
+}
+.adm-theme-card {
+  position: relative;
+  text-align: left;
+  background: rgba(255,255,255,0.03);
+  border: 2px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  padding: 16px 14px;
+  cursor: pointer;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: all 0.22s ease;
+}
+.adm-theme-card:hover {
+  border-color: #d4a017;
+  transform: translateY(-2px);
+}
+.adm-theme-card.active {
+  border-color: #d4a017;
+  background: rgba(212,160,23,0.10);
+  box-shadow: 0 8px 24px rgba(212,160,23,0.18);
+}
+.adm-theme-swatch {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.adm-theme-swatch i {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid rgba(148,163,184,0.35);
+}
+.adm-theme-card strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+.adm-theme-card small {
+  font-size: 11.5px;
+  opacity: 0.72;
+  line-height: 1.35;
+}
+.adm-theme-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #d4a017;
+  color: #0d1b2a;
+  display: none;
+}
+.adm-theme-card.active .adm-theme-badge {
+  display: inline-block;
+}
+@media (max-width: 991px) {
+  .adm-theme-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 575px) {
+  .adm-theme-grid { grid-template-columns: 1fr; }
+}

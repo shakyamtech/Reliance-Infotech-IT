@@ -92,6 +92,9 @@
       // 1. Update Contact / Settings Info across header, footer & contact cards
       if (data.settings) {
         var s = data.settings;
+        if (s.theme && window.RelianceTheme && typeof window.RelianceTheme.apply === 'function') {
+          window.RelianceTheme.apply(s.theme);
+        }
         // Phone numbers
         if (s.phone1 || s.phone2) {
           var phoneStr = [s.phone1, s.phone2].filter(Boolean).join(' / ');
