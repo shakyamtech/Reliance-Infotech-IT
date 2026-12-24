@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 90" width="240" height="90">
+  <g fill="#049fd9">
+    <rect x="64" y="18" width="6" height="14" rx="3"/>
+    <rect x="78" y="12" width="6" height="26" rx="3"/>
+    <rect x="92" y="20" width="6" height="10" rx="3"/>
+    <rect x="106" y="12" width="6" height="26" rx="3"/>
+    <rect x="120" y="6" width="6" height="36" rx="3"/>
+    <rect x="134" y="12" width="6" height="26" rx="3"/>
+    <rect x="148" y="20" width="6" height="10" rx="3"/>
+    <rect x="162" y="12" width="6" height="26" rx="3"/>
+    <rect x="176" y="18" width="6" height="14" rx="3"/>
+  </g>
+  <text x="120" y="72" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="800" letter-spacing="5" fill="#0d274d">CISCO</text>
+</svg>

@@ -298,13 +298,29 @@
   }
 
   // 7. Client Logos
+  var PARTNER_LOGO_FALLBACKS = {
+    'img/bg-img/cisco.png': '/img/partners/cisco.svg',
+    'img/bg-img/dell.png': '/img/partners/dell.svg',
+    'img/bg-img/hikvision.png': '/img/partners/hikvision.svg',
+    'img/bg-img/hp.png': '/img/partners/hp.svg',
+    'img/bg-img/dlink.png': '/img/partners/dlink.svg',
+    'img/bg-img/mikrotik.png': '/img/partners/mikrotik.svg'
+  };
+  function resolvePartnerLogoSrc(raw) {
+    if (!raw) return '';
+    var cleaned = String(raw).replace(/^\/+/, '');
+    if (PARTNER_LOGO_FALLBACKS[cleaned]) return PARTNER_LOGO_FALLBACKS[cleaned];
+    if (/^(https?:|data:|\/)/i.test(raw)) return raw;
+    return '/' + cleaned;
+  }
   function renderLogosGrid() {
     var grid = document.getElementById('logosGrid');
     if (!grid) return;
     grid.innerHTML = (currentData.logos || []).map(function(l) {
+      var imgSrc = resolvePartnerLogoSrc(l.image);
       return '<div class="adm-stat-card" style="padding:16px; text-align:center;">' +
-        '<div style="background:#fff; border-radius:8px; padding:12px; height:80px; display:flex; align-items:center; justify-content:center; margin-bottom:12px;">' +
-          '<img src="/' + l.image + '" style="max-height:50px; max-width:80%; object-fit:contain;" alt="' + l.name + '">' +
+        '<div style="background:#f8fafc; border:1px solid rgba(15,23,42,0.08); border-radius:8px; padding:12px; height:84px; display:flex; align-items:center; justify-content:center; margin-bottom:12px;">' +
+          '<img src="' + escapeHtml(imgSrc) + '" style="max-height:52px; max-width:85%; object-fit:contain;" alt="' + escapeHtml(l.name) + '" onerror="this.style.display=\'none\';">' +
         '</div>' +
         '<h5 style="font-size:14px; margin-bottom:10px;">' + escapeHtml(l.name) + '</h5>' +
         '<div style="display:flex; justify-content:center; gap:8px;">' +

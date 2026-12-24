@@ -295,12 +295,12 @@ window.RelianceCMS_DefaultData = {
     }
   ],
   logos: [
-    { id: "logo-1", name: "Cisco Systems", image: "img/bg-img/cisco.png" },
-    { id: "logo-2", name: "Dell Technologies", image: "img/bg-img/dell.png" },
-    { id: "logo-3", name: "Hikvision", image: "img/bg-img/hikvision.png" },
-    { id: "logo-4", name: "HP Enterprise", image: "img/bg-img/hp.png" },
-    { id: "logo-5", name: "D-Link", image: "img/bg-img/dlink.png" },
-    { id: "logo-6", name: "MikroTik", image: "img/bg-img/mikrotik.png" }
+    { id: "logo-1", name: "Cisco Systems", image: "img/partners/cisco.svg" },
+    { id: "logo-2", name: "Dell Technologies", image: "img/partners/dell.svg" },
+    { id: "logo-3", name: "Hikvision", image: "img/partners/hikvision.svg" },
+    { id: "logo-4", name: "HP Enterprise", image: "img/partners/hp.svg" },
+    { id: "logo-5", name: "D-Link", image: "img/partners/dlink.svg" },
+    { id: "logo-6", name: "MikroTik", image: "img/partners/mikrotik.svg" }
   ],
   clients: [
     {
