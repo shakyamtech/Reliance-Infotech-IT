@@ -972,15 +972,26 @@ a:hover {
 .adm-toast {
   background: var(--adm-card);
   border: 1px solid var(--adm-gold);
-  color: #ffffff;
+  color: var(--adm-text, #f8fafc);
   padding: 14px 20px;
   border-radius: 10px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   display: flex;
   align-items: center;
   gap: 12px;
   font-size: 14px;
+  font-weight: 600;
   animation: admSlideInRight 0.3s ease;
+}
+html[data-theme="corporate-light"] .adm-toast,
+html[data-theme="warm-ivory"] .adm-toast {
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+}
+html[data-theme="corporate-light"] .adm-toast span,
+html[data-theme="warm-ivory"] .adm-toast span {
+  color: #0f172a;
 }
 
 .adm-toast.success i { color: var(--adm-success); }
