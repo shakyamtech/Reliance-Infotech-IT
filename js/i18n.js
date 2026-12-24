@@ -16,7 +16,9 @@
   // Compound HTML translations (preserves <span>, <br>, icons, links with natural Nepali grammar)
   var HTML_DICT = {
     // --- index.html ---
-    'hero-title': 'आधुनिक व्यवसायका लागि<br>भरपर्दो <span class="ve-highlight">आईटी समाधान</span>',
+    'hero-title': 'नेपालका कार्यालय र विद्यालयका लागि<br>भरपर्दो <span class="ve-highlight">आईटी सामग्री र स्मार्टबोर्ड</span>',
+    'smartboard-title': 'इन्टर्‍याक्टिभ <span>स्मार्टबोर्ड</span> र डिजिटल कक्षाकोठा',
+    'md-title': 'हाम्रा प्रबन्ध निर्देशकको <span>व्यक्तिगत सन्देश</span>',
     'home-services-title': 'व्यापक आईटी <span>समाधानहरू</span>',
     'home-whyus-title': 'भरपर्दो आईटीमार्फत तपाईंको <span>व्यवसाय सशक्त</span> बनाउँदै',
     'home-testi-title': 'हाम्रा साझेदारहरू के <span>भन्छन्</span>',
@@ -64,9 +66,13 @@
 
   // Document <title> translations keyed by exact English title
   var TITLE_DICT = {
+    'Reliance Infotech Pvt. Ltd. — Smartboards, IT Hardware & Networking Nepal': 'रिलायन्स इन्फोटेक प्रा. लि. — स्मार्टबोर्ड, आईटी हार्डवेयर र नेटवर्किङ नेपाल',
     'Reliance Infotech - IT Solutions & Hardware Supplies': 'रिलायन्स इन्फोटेक - आईटी समाधान र हार्डवेयर आपूर्ति',
+    'About Us — Reliance Infotech Pvt. Ltd.': 'हाम्रो बारेमा — रिलायन्स इन्फोटेक प्रा. लि.',
     'About Us — Reliance Infotech': 'हाम्रो बारेमा — रिलायन्स इन्फोटेक',
+    'IT Services, Hardware & Smartboards — Reliance Infotech Pvt. Ltd.': 'आईटी सेवा, हार्डवेयर र स्मार्टबोर्ड — रिलायन्स इन्फोटेक प्रा. लि.',
     'Our IT Services & Supplies — Reliance Infotech': 'हाम्रा आईटी सेवा र आपूर्ति — रिलायन्स इन्फोटेक',
+    'Enterprise IT Solutions — Reliance Infotech Pvt. Ltd.': 'इन्टरप्राइज आईटी समाधान — रिलायन्स इन्फोटेक प्रा. लि.',
     'Enterprise IT Solutions — Reliance Infotech Nepal': 'इन्टरप्राइज आईटी समाधान — रिलायन्स इन्फोटेक नेपाल',
     'Contact Us — Reliance Infotech': 'सम्पर्क गर्नुहोस् — रिलायन्स इन्फोटेक',
     'Tech Insights & Articles — Reliance Infotech': 'प्रविधि जानकारी र लेखहरू — रिलायन्स इन्फोटेक',
@@ -285,6 +291,47 @@
     'Support Policy': 'सपोर्ट नीति',
     'Copyright ©': 'प्रतिलिपि अधिकार ©',
     'Reliance Infotech. All Rights Reserved.': 'रिलायन्स इन्फोटेक। सर्वाधिकार सुरक्षित।',
+    'Reliance Infotech Pvt. Ltd. All Rights Reserved.': 'रिलायन्स इन्फोटेक प्रा. लि.। सर्वाधिकार सुरक्षित।',
+
+    // --- Hero Pvt. Ltd. & Govt/Private Positioning ---
+    'Reliance Infotech Pvt. Ltd. · Govt. & Enterprise IT Supplier': 'रिलायन्स इन्फोटेक प्रा. लि. · सरकारी र इन्टरप्राइज आईटी आपूर्तिकर्ता',
+    'A registered Pvt. Ltd. partner serving Government institutions, schools, colleges, and private offices with genuine computers, printers, CCTV, servers, networking, and Interactive Smartboards for modern learning.': 'सरकारी निकाय, विद्यालय, कलेज र निजी कार्यालयहरूमा मौलिक कम्प्युटर, प्रिन्टर, सीसीटीभी, सर्भर, नेटवर्किङ र आधुनिक सिकाइका लागि इन्टर्‍याक्टिभ स्मार्टबोर्ड आपूर्ति गर्ने दर्ता प्राप्त प्रा. लि. साझेदार।',
+    'Explore Supplies & Services': 'सामग्री र सेवाहरू हेर्नुहोस्',
+    'Request Official Quote': 'आधिकारिक कोटेशन माग्नुहोस्',
+
+    // --- Procurement & Tender Trust Strip ---
+    'Registered Pvt. Ltd.': 'दर्ता प्राप्त प्रा. लि.',
+    'Govt. Tender & Direct Supply Ready': 'सरकारी बोलपत्र र प्रत्यक्ष आपूर्ति तयार',
+    'PAN / VAT Billing': 'प्यान / भ्याट बिलिङ',
+    'Transparent Official Documentation': 'पारदर्शी आधिकारिक कागजात',
+    'OEM Authorized Warranty': 'ओईएम आधिकारिक वारेन्टी',
+    '100% Genuine Branded Hardware': '१००% मौलिक ब्रान्डेड हार्डवेयर',
+    'Nationwide Installation': 'देशभर जडान सेवा',
+    'Kathmandu & Across All Provinces': 'काठमाडौं र सबै प्रदेशहरूमा सेवा',
+
+    // --- Interactive Smartboard Spotlight ---
+    'Featured For Modern Learning': 'आधुनिक सिकाइका लागि विशेष',
+    'Empowering schools, colleges, government training halls, and corporate boardrooms with 4K Interactive Flat Panel Smartboards — engineered for seamless teaching, wireless screen sharing, and smart collaboration.': 'विद्यालय, कलेज, सरकारी तालिम हल र कर्पोरेट बैठक कक्षहरूका लागि ४के इन्टर्‍याक्टिभ फ्ल्याट प्यानल स्मार्टबोर्ड — सहज शिक्षण, वायरलेस स्क्रिन सेयरिङ र स्मार्ट सहकार्यको लागि उत्कृष्ट।',
+    '4K Ultra-HD Multi-Touch Display (65", 75", 86")': '४के अल्ट्रा-एचडी मल्टि-टच डिस्प्ले (६५", ७५", ८६")',
+    'Built for Digital Learning & Presentations': 'डिजिटल सिकाइ र प्रस्तुतीकरणका लागि निर्मित',
+    'Wireless Casting, Android & Windows OPS Ready': 'वायरलेस कास्टिङ, एन्ड्रोइड र विन्डोज ओपीएस तयार',
+    'Wall Mount Installation, Training & Warranty': 'भित्तामा जडान, तालिम र आधिकारिक वारेन्टी',
+    'Request Smartboard Quotation': 'स्मार्टबोर्ड कोटेशन माग्नुहोस्',
+    'Ready for Schools & Offices': 'विद्यालय र कार्यालयका लागि तयार',
+    'Supply · Setup · Staff Orientation': 'आपूर्ति · जडान · कर्मचारी तालिम',
+    'Interactive Smartboards (IFP)': 'इन्टर्‍याक्टिभ स्मार्टबोर्ड (आईएफपी)',
+    '4K multi-touch Interactive Smartboards (65", 75", 86") for digital classrooms, government training halls, and corporate meeting rooms with setup & training.': 'डिजिटल कक्षाकोठा, सरकारी तालिम हल र कर्पोरेट बैठक कक्षका लागि जडान र तालिमसहित ४के मल्टि-टच इन्टर्‍याक्टिभ स्मार्टबोर्ड (६५", ७५", ८६")।',
+
+    // --- Managing Director Message (Sushil Chandra Paudel) ---
+    'Message From Leadership': 'नेतृत्वको सन्देश',
+    'Sushil Chandra Paudel': 'सुशील चन्द्र पौडेल',
+    'Managing Director': 'प्रबन्ध निर्देशक',
+    'Reliance Infotech Pvt. Ltd.': 'रिलायन्स इन्फोटेक प्रा. लि.',
+    '"When we formally registered Reliance Infotech Pvt. Ltd., our vision was clear: to become a dependable, transparent IT supply partner that Nepal\'s government institutions, educational centers, and private organizations can truly rely on."': '"जब हामीले रिलायन्स इन्फोटेक प्रा. लि. लाई औपचारिक रूपमा दर्ता गर्‍यौं, हाम्रो दृष्टिकोण स्पष्ट थियो: नेपालका सरकारी निकाय, शैक्षिक संस्था र निजी कार्यालयहरूले निश्चिन्त भएर विश्वास गर्न सक्ने भरपर्दो र पारदर्शी आईटी आपूर्ति साझेदार बन्ने।"',
+    '"Whether it is supplying genuine computers, printers, CCTV cameras, enterprise servers, and structured networks — or bringing modern Interactive Smartboards to classrooms and training halls — we never compromise on quality, documentation, or timely delivery."': '"मौलिक कम्प्युटर, प्रिन्टर, सीसीटीभी क्यामेरा, सर्भर र स्ट्रक्चर्ड नेटवर्किङ आपूर्ति होस् वा कक्षाकोठा र तालिम हलमा आधुनिक इन्टर्‍याक्टिभ स्मार्टबोर्ड पुर्‍याउने काम — हामी गुणस्तर, आधिकारिक कागजात र समयमै डेलिभरीमा कहिल्यै सम्झौता गर्दैनौं।"',
+    '"Technology should make your office work smoother and your students learn better. My personal promise to every client, from public offices to growing private companies, is honest pricing, authentic warranty, and support that stands beside you even long after installation."': '"प्रविधिले तपाईंको कार्यालयको काम सहज बनाओस् र विद्यार्थीहरूको सिकाइ प्रभावकारी होस्। सरकारी निकायदेखि निजी क्षेत्रका हरेक संस्थासँग मेरो व्यक्तिगत प्रतिबद्धता यही हो — इमान्दार मूल्य, मौलिक वारेन्टी, र जडानपछि पनि निरन्तर साथ दिने सपोर्ट।"',
+    'Managing Director, Reliance Infotech Pvt. Ltd. · Kathmandu, Nepal': 'प्रबन्ध निर्देशक, रिलायन्स इन्फोटेक प्रा. लि. · काठमाडौं, नेपाल',
+    'Connect With Our Team': 'हाम्रो टोलीसँग जोडिनुहोस्',
 
     // --- Single post article body & comments ---
     'In today\'s cloud-dependent workspace, a slow or unreliable local network bottlenecks your entire team\'s productivity. Here is our engineering team\'s comprehensive checklist for upgrading office network infrastructure.': 'आजको क्लाउड-आधारित कार्यस्थलमा, सुस्त वा अविश्वसनीय लोकल नेटवर्कले सम्पूर्ण टोलीको उत्पादकत्व घटाउँछ। कार्यालयको नेटवर्क पूर्वाधार स्तरोन्नतिका लागि हाम्रो इन्जिनियरिङ टोलीको पूर्ण चेकलिस्ट यहाँ प्रस्तुत छ।',

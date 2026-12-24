@@ -151,10 +151,21 @@ h1,h2,h3,h4,h5,h6 { font-family: 'Nunito', sans-serif; color: var(--ve-dark); }
   position:relative; z-index:2;
 }
 .ve-hero-badge {
-  display:inline-block; background:rgba(212,160,23,0.15);
-  color:var(--ve-gold); border:1px solid rgba(212,160,23,0.3);
-  border-radius:50px; padding:6px 18px; font-size:13px; font-weight:600;
-  margin-bottom:28px; letter-spacing:0.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  background: rgba(212,160,23,0.15);
+  color: var(--ve-gold);
+  border: 1px solid rgba(212,160,23,0.35);
+  border-radius: 50px;
+  padding: 6px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  letter-spacing: 0.4px;
 }
 .ve-hero-left h1 {
   font-size:62px; line-height:1.1; color:#fff; font-weight:900;
@@ -1452,6 +1463,290 @@ html[lang="ne"] .ve-nav ul li a {
   }
   html[lang="ne"] .ve-hero-left h1 {
     font-size: 32px;
+  }
+}
+
+/* ============================================================
+   REGISTERED PVT. LTD. PROCUREMENT & TENDER TRUST STRIP
+   ============================================================ */
+.ve-procurement-strip {
+  background: #ffffff;
+  border-bottom: 1px solid var(--ve-border);
+  padding: 28px 0;
+}
+.ve-proc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.ve-proc-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--ve-light);
+  border: 1px solid rgba(13,27,42,0.06);
+  transition: var(--ve-trans);
+}
+.ve-proc-item:hover {
+  border-color: var(--ve-gold);
+  transform: translateY(-2px);
+}
+.ve-proc-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--ve-dark);
+  color: var(--ve-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+.ve-proc-item strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ve-dark);
+  line-height: 1.25;
+}
+.ve-proc-item span {
+  display: block;
+  font-size: 12px;
+  color: var(--ve-text);
+  line-height: 1.35;
+}
+
+/* ============================================================
+   SMARTBOARD & DIGITAL LEARNING SPOTLIGHT
+   ============================================================ */
+.ve-smartboard-section {
+  background: linear-gradient(135deg, #0d1b2a 0%, #15273d 100%);
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+.ve-smartboard-section .ve-section-tag {
+  background: rgba(212,160,23,0.18);
+  color: var(--ve-gold2);
+  border: 1px solid rgba(212,160,23,0.35);
+}
+.ve-smartboard-content h2 {
+  color: #ffffff;
+  font-size: 38px;
+  font-weight: 900;
+  margin-bottom: 18px;
+  line-height: 1.2;
+}
+.ve-smartboard-content h2 span {
+  color: var(--ve-gold);
+}
+.ve-smartboard-content p {
+  color: rgba(255,255,255,0.78);
+  font-size: 16px;
+  line-height: 1.75;
+  margin-bottom: 24px;
+}
+.ve-sb-features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 30px;
+}
+.ve-sb-feat {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.ve-sb-feat i {
+  color: var(--ve-gold);
+  font-size: 16px;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+.ve-sb-feat span {
+  color: rgba(255,255,255,0.9);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.ve-sb-visual {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid rgba(212,160,23,0.35);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+.ve-sb-img {
+  width: 100%;
+  height: 410px;
+  background-size: cover;
+  background-position: center;
+}
+.ve-sb-badge-float {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  right: 18px;
+  background: rgba(13,27,42,0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(212,160,23,0.4);
+  border-radius: 12px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ve-sb-badge-float strong {
+  color: var(--ve-gold);
+  font-size: 14px;
+  display: block;
+}
+.ve-sb-badge-float span {
+  color: rgba(255,255,255,0.8);
+  font-size: 12px;
+}
+
+/* ============================================================
+   MANAGING DIRECTOR MESSAGE (SUSHIL CHANDRA PAUDEL)
+   ============================================================ */
+.ve-md-section {
+  background: var(--ve-light);
+}
+.ve-md-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 48px 50px;
+  box-shadow: 0 15px 45px rgba(13,27,42,0.08);
+  border: 1px solid var(--ve-border);
+  position: relative;
+  overflow: hidden;
+}
+.ve-md-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--ve-dark) 0%, var(--ve-gold) 100%);
+}
+.ve-md-portrait-wrap {
+  position: relative;
+  max-width: 300px;
+  margin: 0 auto;
+}
+.ve-md-portrait {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  background-size: cover;
+  background-position: top center;
+  border: 3px solid var(--ve-gold);
+  box-shadow: 0 12px 30px rgba(13,27,42,0.18);
+}
+.ve-md-name-plate {
+  margin-top: 16px;
+  text-align: center;
+}
+.ve-md-name-plate strong {
+  display: block;
+  font-family: 'Nunito', 'Noto Sans Devanagari', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ve-dark);
+}
+.ve-md-name-plate span {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ve-gold);
+  margin-top: 2px;
+}
+.ve-md-name-plate small {
+  display: block;
+  font-size: 12px;
+  color: var(--ve-text);
+  margin-top: 2px;
+}
+.ve-md-quote-icon {
+  font-size: 38px;
+  color: rgba(212,160,23,0.35);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.ve-md-speech-wrap h2 {
+  font-size: 32px;
+  font-weight: 900;
+  margin-bottom: 18px;
+}
+.ve-md-speech-wrap h2 span {
+  color: var(--ve-gold);
+}
+.ve-md-speech-text {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #334155;
+  margin-bottom: 16px;
+}
+.ve-md-signature {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--ve-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.ve-md-sig-block strong {
+  display: block;
+  font-size: 18px;
+  color: var(--ve-dark);
+  font-weight: 800;
+}
+.ve-md-sig-block span {
+  font-size: 13px;
+  color: var(--ve-text);
+}
+
+@media (max-width: 991px) {
+  .ve-proc-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ve-md-card {
+    padding: 36px 28px;
+  }
+  .ve-md-portrait-wrap {
+    margin-bottom: 30px;
+  }
+  .ve-smartboard-content h2 {
+    font-size: 30px;
+  }
+  .ve-sb-img {
+    height: 320px;
+  }
+}
+
+@media (max-width: 575px) {
+  .ve-proc-grid {
+    grid-template-columns: 1fr;
+  }
+  .ve-sb-features {
+    grid-template-columns: 1fr;
+  }
+  .ve-md-card {
+    padding: 28px 20px;
+  }
+  .ve-md-speech-wrap h2 {
+    font-size: 25px;
   }
 }
 
