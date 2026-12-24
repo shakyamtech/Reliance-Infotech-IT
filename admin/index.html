@@ -1,18 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard &amp; CMS — Reliance Infotech</title>
-    
+
     <link rel="icon" type="image/x-icon" href="/img/core-img/favicon.ico">
     <link rel="stylesheet" href="/css/font-awesome.min.css">
-    <link rel="stylesheet" href="/admin/css/admin.css?v=2.9">
+    <link rel="stylesheet" href="/admin/css/admin.css?v=2.8">
     <script src="/js/theme-loader.js"></script>
 
     <!-- Chart.js for beautiful interactive analytics -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
+
 <body>
 
     <!-- Toast Notification Container -->
@@ -32,7 +34,7 @@
 
             <div class="adm-sidebar-menu">
                 <div class="adm-menu-label">Main Navigation</div>
-                
+
                 <div class="adm-nav-item active" data-tab="dashboard" onclick="AdminCMS.switchTab('dashboard')">
                     <i class="fa fa-tachometer adm-nav-icon"></i>
                     <span>Dashboard Analytics</span>
@@ -41,7 +43,8 @@
                 <div class="adm-nav-item" data-tab="clients" onclick="AdminCMS.switchTab('clients')">
                     <i class="fa fa-briefcase adm-nav-icon"></i>
                     <span>Clients &amp; Dispatches</span>
-                    <span class="adm-badge-count" id="clientsBadge" style="background:#2563eb; color:#fff; display:none;">0</span>
+                    <span class="adm-badge-count" id="clientsBadge"
+                        style="background:#2563eb; color:#fff; display:none;">0</span>
                 </div>
 
                 <div class="adm-menu-label">Content Management</div>
@@ -93,7 +96,8 @@
             </div>
 
             <div class="adm-sidebar-footer">
-                <button type="button" class="adm-version-chip" onclick="AdminCMS.openAboutApp()" title="View About App &amp; Full Changelog">
+                <button type="button" class="adm-version-chip" onclick="AdminCMS.openModal('aboutAppModal')"
+                    title="View About App &amp; Full Changelog">
                     <i class="fa fa-info-circle"></i>
                     <span>Reliance CMS <strong>v2.4.0</strong></span>
                 </button>
@@ -109,14 +113,16 @@
                         <i class="fa fa-bars"></i>
                     </button>
                     <div class="adm-topbar-title">
-                        <h3>Reliance Infotech <span>Management Portal</span></h3>
+                        <h3 id="admDynamicGreeting">Welcome, <span>Sushil Chandra</span></h3>
+                        <small id="admTimeGreeting" style="display:block;font-size:12px;color:var(--adm-text-muted);font-weight:500;margin-top:1px;">Good Afternoon</small>
                     </div>
                 </div>
 
                 <div class="adm-topbar-right">
                     <!-- Profile Corner Menu -->
                     <div class="adm-profile-menu" id="admProfileMenu">
-                        <button type="button" class="adm-profile-trigger" id="admProfileBtn" aria-expanded="false" aria-haspopup="true">
+                        <button type="button" class="adm-profile-trigger" id="admProfileBtn" aria-expanded="false"
+                            aria-haspopup="true">
                             <span class="adm-profile-avatar">SC</span>
                             <span class="adm-profile-meta">
                                 <strong>Sushil Chandra Paudel</strong>
@@ -253,7 +259,8 @@
                         <div class="adm-chart-card" style="display:flex; flex-direction:column;">
                             <div class="adm-chart-head">
                                 <h4>Recent Contact Inquiries</h4>
-                                <a href="#" onclick="AdminCMS.switchTab('inquiries')">View All <i class="fa fa-arrow-right"></i></a>
+                                <a href="#" onclick="AdminCMS.switchTab('inquiries')">View All <i
+                                        class="fa fa-arrow-right"></i></a>
                             </div>
                             <div class="adm-table-wrap" style="flex:1;">
                                 <table class="adm-table">
@@ -285,7 +292,8 @@
                             <div class="adm-stat-content">
                                 <span class="adm-stat-label">Corporate Clients</span>
                                 <h3 class="adm-stat-value" id="statClientCount">0 Accounts</h3>
-                                <span class="adm-stat-sub"><i class="fa fa-check-circle" style="color:#10b981;"></i> Active Accounts</span>
+                                <span class="adm-stat-sub"><i class="fa fa-check-circle" style="color:#10b981;"></i>
+                                    Active Accounts</span>
                             </div>
                         </div>
 
@@ -296,7 +304,8 @@
                             <div class="adm-stat-content">
                                 <span class="adm-stat-label">Dispatched Hardware</span>
                                 <h3 class="adm-stat-value" id="statDispatchedUnits">0 Units</h3>
-                                <span class="adm-stat-sub"><i class="fa fa-truck" style="color:#d4a017;"></i> Across all deployments</span>
+                                <span class="adm-stat-sub"><i class="fa fa-truck" style="color:#d4a017;"></i> Across all
+                                    deployments</span>
                             </div>
                         </div>
 
@@ -307,7 +316,8 @@
                             <div class="adm-stat-content">
                                 <span class="adm-stat-label">Total Dispatch Value</span>
                                 <h3 class="adm-stat-value" id="statTotalOrderValue">NPR 0</h3>
-                                <span class="adm-stat-sub"><i class="fa fa-line-chart" style="color:#10b981;"></i> Total hardware value</span>
+                                <span class="adm-stat-sub"><i class="fa fa-line-chart" style="color:#10b981;"></i> Total
+                                    hardware value</span>
                             </div>
                         </div>
 
@@ -318,7 +328,8 @@
                             <div class="adm-stat-content">
                                 <span class="adm-stat-label">Active Deployments</span>
                                 <h3 class="adm-stat-value" id="statActiveDeployments">0 Ongoing</h3>
-                                <span class="adm-stat-sub"><i class="fa fa-wrench" style="color:#ef4444;"></i> In-progress installations</span>
+                                <span class="adm-stat-sub"><i class="fa fa-wrench" style="color:#ef4444;"></i>
+                                    In-progress installations</span>
                             </div>
                         </div>
                     </div>
@@ -328,17 +339,21 @@
                         <div class="adm-section-header" style="flex-wrap:wrap; gap:12px;">
                             <div>
                                 <h4>💼 Corporate Clients &amp; Dispatched Hardware</h4>
-                                <p style="font-size:13px; color:#94a3b8; margin-top:4px;">Manage corporate accounts, hardware shipments, warranty records, and delivery receipts.</p>
+                                <p style="font-size:13px; color:#94a3b8; margin-top:4px;">Manage corporate accounts,
+                                    hardware shipments, warranty records, and delivery receipts.</p>
                             </div>
                             <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                                <button type="button" class="adm-btn-action" onclick="AdminCMS.openClientModal()"><i class="fa fa-plus"></i> Add New Client &amp; Order</button>
+                                <button type="button" class="adm-btn-action" onclick="AdminCMS.openClientModal()"><i
+                                        class="fa fa-plus"></i> Add New Client &amp; Order</button>
                             </div>
                         </div>
 
                         <!-- Filter & Search Bar -->
                         <div style="display:flex; gap:12px; margin-bottom:20px; flex-wrap:wrap;">
                             <div style="flex:1; min-width:240px; position:relative;">
-                                <input type="text" id="clientSearchInput" class="adm-input" placeholder="🔍 Search by client name, company, or hardware item..." oninput="AdminCMS.filterClients()">
+                                <input type="text" id="clientSearchInput" class="adm-input"
+                                    placeholder="🔍 Search by client name, company, or hardware item..."
+                                    oninput="AdminCMS.filterClients()">
                             </div>
                             <div style="width:200px;">
                                 <select id="clientStatusFilter" class="adm-input" onchange="AdminCMS.filterClients()">
@@ -379,7 +394,8 @@
                         <div class="adm-section-card">
                             <div class="adm-section-header">
                                 <h4>🏠 Hero Section Content</h4>
-                                <button type="submit" class="adm-btn-action"><i class="fa fa-save"></i> Save Changes</button>
+                                <button type="submit" class="adm-btn-action"><i class="fa fa-save"></i> Save
+                                    Changes</button>
                             </div>
 
                             <div class="adm-form-group">
@@ -491,7 +507,8 @@
                     <div class="adm-section-card">
                         <div class="adm-section-header">
                             <h4>🛠️ Managed IT Services &amp; Solutions</h4>
-                            <button type="button" class="adm-btn-action" onclick="AdminCMS.addService()"><i class="fa fa-plus"></i> Add New Service</button>
+                            <button type="button" class="adm-btn-action" onclick="AdminCMS.addService()"><i
+                                    class="fa fa-plus"></i> Add New Service</button>
                         </div>
                         <div class="adm-table-wrap">
                             <table class="adm-table">
@@ -517,7 +534,8 @@
                     <div class="adm-section-card">
                         <div class="adm-section-header">
                             <h4>📰 Technology Insights &amp; Articles (Pages 1 &amp; 2)</h4>
-                            <button type="button" class="adm-btn-action" onclick="AdminCMS.addInsight()"><i class="fa fa-plus"></i> Add New Article</button>
+                            <button type="button" class="adm-btn-action" onclick="AdminCMS.addInsight()"><i
+                                    class="fa fa-plus"></i> Add New Article</button>
                         </div>
                         <div class="adm-table-wrap">
                             <table class="adm-table">
@@ -544,7 +562,8 @@
                     <div class="adm-section-card">
                         <div class="adm-section-header">
                             <h4>👥 Technical Leadership &amp; Key Engineers</h4>
-                            <button type="button" class="adm-btn-action" onclick="AdminCMS.addTeam()"><i class="fa fa-plus"></i> Add Team Member</button>
+                            <button type="button" class="adm-btn-action" onclick="AdminCMS.addTeam()"><i
+                                    class="fa fa-plus"></i> Add Team Member</button>
                         </div>
                         <div class="adm-table-wrap">
                             <table class="adm-table">
@@ -570,7 +589,8 @@
                     <div class="adm-section-card">
                         <div class="adm-section-header">
                             <h4>⭐ Client Testimonials &amp; Reviews</h4>
-                            <button type="button" class="adm-btn-action" onclick="AdminCMS.addTestimonial()"><i class="fa fa-plus"></i> Add Review</button>
+                            <button type="button" class="adm-btn-action" onclick="AdminCMS.addTestimonial()"><i
+                                    class="fa fa-plus"></i> Add Review</button>
                         </div>
                         <div class="adm-table-wrap">
                             <table class="adm-table">
@@ -596,9 +616,11 @@
                     <div class="adm-section-card">
                         <div class="adm-section-header">
                             <h4>🤝 Partner &amp; Brand Logos</h4>
-                            <button type="button" class="adm-btn-action" onclick="AdminCMS.addLogo()"><i class="fa fa-plus"></i> Add Partner Logo</button>
+                            <button type="button" class="adm-btn-action" onclick="AdminCMS.addLogo()"><i
+                                    class="fa fa-plus"></i> Add Partner Logo</button>
                         </div>
-                        <div class="adm-stats-grid" id="logosGrid" style="grid-template-columns:repeat(auto-fill, minmax(180px, 1fr));"></div>
+                        <div class="adm-stats-grid" id="logosGrid"
+                            style="grid-template-columns:repeat(auto-fill, minmax(180px, 1fr));"></div>
                     </div>
                 </div>
 
@@ -609,7 +631,8 @@
                     <div class="adm-section-card">
                         <div class="adm-section-header">
                             <h4>📩 Contact Inquiries &amp; Customer Messages</h4>
-                            <button type="button" class="adm-btn-secondary" onclick="AdminCMS.exportJSON()"><i class="fa fa-download"></i> Export Data</button>
+                            <button type="button" class="adm-btn-secondary" onclick="AdminCMS.exportJSON()"><i
+                                    class="fa fa-download"></i> Export Data</button>
                         </div>
                         <div class="adm-table-wrap">
                             <table class="adm-table">
@@ -635,12 +658,16 @@
                 <div class="adm-tab-panel" id="tab-settings">
                     <!-- Website Color Theme Switcher -->
                     <div class="adm-section-card" style="margin-bottom:22px;">
-                        <div class="adm-section-header" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+                        <div class="adm-section-header"
+                            style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
                             <div>
                                 <h4 style="margin-bottom:4px;">🎨 Website Color Theme</h4>
-                                <p style="margin:0;font-size:13px;opacity:0.75;">Choose a live color preset for the public website hero, navbar, and highlights. Click to apply immediately.</p>
+                                <p style="margin:0;font-size:13px;opacity:0.75;">Choose a live color preset for the
+                                    public website hero, navbar, and highlights. Click to apply immediately.</p>
                             </div>
-                            <a href="../index.html" target="_blank" class="adm-btn-secondary" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,0.2);color:inherit;"><i class="fa fa-external-link"></i> Preview Live Site</a>
+                            <a href="../index.html" target="_blank" class="adm-btn-secondary"
+                                style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,0.2);color:inherit;"><i
+                                    class="fa fa-external-link"></i> Preview Live Site</a>
                         </div>
                         <div class="adm-theme-grid" id="themePickerGrid">
                             <button type="button" class="adm-theme-card" data-theme-choice="navy">
@@ -741,7 +768,8 @@
                                         <input type="text" id="setLi" class="adm-input">
                                     </div>
                                 </div>
-                                <button type="submit" class="adm-btn-action" style="margin-top:10px;"><i class="fa fa-save"></i> Save Office Details</button>
+                                <button type="submit" class="adm-btn-action" style="margin-top:10px;"><i
+                                        class="fa fa-save"></i> Save Office Details</button>
                             </form>
                         </div>
 
@@ -767,23 +795,29 @@
                                             <input type="password" id="confPass" class="adm-input" required>
                                         </div>
                                     </div>
-                                    <button type="submit" class="adm-btn-action"><i class="fa fa-key"></i> Update Password</button>
+                                    <button type="submit" class="adm-btn-action"><i class="fa fa-key"></i> Update
+                                        Password</button>
                                 </form>
                             </div>
 
                             <!-- Cloud Database & Firebase Sync Card -->
                             <div class="adm-section-card">
-                                <div class="adm-section-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                                <div class="adm-section-header"
+                                    style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
                                     <h4>☁️ Firebase Cloud Database &amp; Sync</h4>
                                     <div id="fbStatusBadge"></div>
                                 </div>
-                                <p style="font-size:13px; color:#94a3b8; margin-bottom:16px;">Synchronizes contact inquiries across multiple mobile devices, tablets, and computers in real-time with zero-error local fallback.</p>
-                                
-                                <form id="fbConfigForm" onsubmit="event.preventDefault(); AdminCMS.saveFirebaseConfig();">
+                                <p style="font-size:13px; color:#94a3b8; margin-bottom:16px;">Synchronizes contact
+                                    inquiries across multiple mobile devices, tablets, and computers in real-time with
+                                    zero-error local fallback.</p>
+
+                                <form id="fbConfigForm"
+                                    onsubmit="event.preventDefault(); AdminCMS.saveFirebaseConfig();">
                                     <div class="adm-grid-2">
                                         <div class="adm-form-group">
                                             <label>Firebase Project ID</label>
-                                            <input type="text" id="fbProjectId" class="adm-input" placeholder="reliance-infotech-it">
+                                            <input type="text" id="fbProjectId" class="adm-input"
+                                                placeholder="reliance-infotech-it">
                                         </div>
                                         <div class="adm-form-group">
                                             <label>API Key (Optional / Pre-configured)</label>
@@ -793,16 +827,21 @@
                                     <div class="adm-grid-2">
                                         <div class="adm-form-group">
                                             <label>Auth Domain</label>
-                                            <input type="text" id="fbAuthDomain" class="adm-input" placeholder="reliance-infotech-it.firebaseapp.com">
+                                            <input type="text" id="fbAuthDomain" class="adm-input"
+                                                placeholder="reliance-infotech-it.firebaseapp.com">
                                         </div>
                                         <div class="adm-form-group">
                                             <label>App ID</label>
-                                            <input type="text" id="fbAppId" class="adm-input" placeholder="1:847291038291:web:...">
+                                            <input type="text" id="fbAppId" class="adm-input"
+                                                placeholder="1:847291038291:web:...">
                                         </div>
                                     </div>
                                     <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:5px;">
-                                        <button type="submit" class="adm-btn-action"><i class="fa fa-cloud-upload"></i> Save Cloud Config</button>
-                                        <button type="button" class="adm-btn-secondary" onclick="AdminCMS.syncLocalToCloud()"><i class="fa fa-refresh"></i> Push Local Data to Cloud</button>
+                                        <button type="submit" class="adm-btn-action"><i class="fa fa-cloud-upload"></i>
+                                            Save Cloud Config</button>
+                                        <button type="button" class="adm-btn-secondary"
+                                            onclick="AdminCMS.syncLocalToCloud()"><i class="fa fa-refresh"></i> Push
+                                            Local Data to Cloud</button>
                                     </div>
                                 </form>
                             </div>
@@ -812,21 +851,26 @@
                                 <div class="adm-section-header">
                                     <h4>💾 Data Backup &amp; Factory Reset</h4>
                                 </div>
-                                <p style="font-size:13px; color:#94a3b8; margin-bottom:16px;">Download a complete snapshot of your website CMS content, or restore from a previously exported JSON backup file.</p>
-                                
+                                <p style="font-size:13px; color:#94a3b8; margin-bottom:16px;">Download a complete
+                                    snapshot of your website CMS content, or restore from a previously exported JSON
+                                    backup file.</p>
+
                                 <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:18px;">
                                     <button type="button" class="adm-btn-action" onclick="AdminCMS.exportJSON()">
                                         <i class="fa fa-download"></i> Download Full Backup
                                     </button>
-                                    
+
                                     <label class="adm-btn-secondary" style="margin:0; cursor:pointer;">
                                         <i class="fa fa-upload"></i> Restore from JSON
-                                        <input type="file" accept=".json" style="display:none;" onchange="AdminCMS.importJSON(this)">
+                                        <input type="file" accept=".json" style="display:none;"
+                                            onchange="AdminCMS.importJSON(this)">
                                     </label>
                                 </div>
 
                                 <div style="border-top:1px solid rgba(255,255,255,0.08); padding-top:16px;">
-                                    <button type="button" class="adm-btn-secondary" style="border-color:rgba(239,68,68,0.4); color:#fca5a5;" onclick="AdminCMS.resetToDefaults()">
+                                    <button type="button" class="adm-btn-secondary"
+                                        style="border-color:rgba(239,68,68,0.4); color:#fca5a5;"
+                                        onclick="AdminCMS.resetToDefaults()">
                                         <i class="fa fa-undo"></i> Reset to Factory Defaults
                                     </button>
                                 </div>
@@ -846,7 +890,8 @@
         <div class="adm-modal">
             <div class="adm-modal-header">
                 <h4 id="serviceModalTitle">Add New IT Service</h4>
-                <button type="button" class="adm-modal-close" onclick="AdminCMS.closeModal('serviceModal')">&times;</button>
+                <button type="button" class="adm-modal-close"
+                    onclick="AdminCMS.closeModal('serviceModal')">&times;</button>
             </div>
             <form id="serviceForm" onsubmit="event.preventDefault(); AdminCMS.saveServiceForm();">
                 <input type="hidden" id="serviceEditId">
@@ -857,7 +902,8 @@
                 <div class="adm-grid-2">
                     <div class="adm-form-group">
                         <label>Category Tag</label>
-                        <input type="text" id="serviceCategory" class="adm-input" placeholder="e.g. Networking, Hardware" required>
+                        <input type="text" id="serviceCategory" class="adm-input"
+                            placeholder="e.g. Networking, Hardware" required>
                     </div>
                     <div class="adm-form-group">
                         <label>FontAwesome Icon (e.g. fa-sitemap)</label>
@@ -869,7 +915,8 @@
                     <textarea id="serviceDesc" class="adm-textarea" required></textarea>
                 </div>
                 <div class="adm-modal-footer">
-                    <button type="button" class="adm-btn-secondary" onclick="AdminCMS.closeModal('serviceModal')">Cancel</button>
+                    <button type="button" class="adm-btn-secondary"
+                        onclick="AdminCMS.closeModal('serviceModal')">Cancel</button>
                     <button type="submit" class="adm-btn-action">Save Service</button>
                 </div>
             </form>
@@ -881,7 +928,8 @@
         <div class="adm-modal">
             <div class="adm-modal-header">
                 <h4 id="insightModalTitle">Add Tech Insight Article</h4>
-                <button type="button" class="adm-modal-close" onclick="AdminCMS.closeModal('insightModal')">&times;</button>
+                <button type="button" class="adm-modal-close"
+                    onclick="AdminCMS.closeModal('insightModal')">&times;</button>
             </div>
             <form id="insightForm" onsubmit="event.preventDefault(); AdminCMS.saveInsightForm();">
                 <input type="hidden" id="insightEditId">
@@ -925,7 +973,8 @@
                     <textarea id="insightContent" class="adm-textarea" style="min-height:120px;"></textarea>
                 </div>
                 <div class="adm-modal-footer">
-                    <button type="button" class="adm-btn-secondary" onclick="AdminCMS.closeModal('insightModal')">Cancel</button>
+                    <button type="button" class="adm-btn-secondary"
+                        onclick="AdminCMS.closeModal('insightModal')">Cancel</button>
                     <button type="submit" class="adm-btn-action">Save Article</button>
                 </div>
             </form>
@@ -937,7 +986,8 @@
         <div class="adm-modal">
             <div class="adm-modal-header">
                 <h4 id="teamModalTitle">Add Leadership Member</h4>
-                <button type="button" class="adm-modal-close" onclick="AdminCMS.closeModal('teamModal')">&times;</button>
+                <button type="button" class="adm-modal-close"
+                    onclick="AdminCMS.closeModal('teamModal')">&times;</button>
             </div>
             <form id="teamForm" onsubmit="event.preventDefault(); AdminCMS.saveTeamForm();">
                 <input type="hidden" id="teamEditId">
@@ -960,7 +1010,8 @@
                     </div>
                 </div>
                 <div class="adm-modal-footer">
-                    <button type="button" class="adm-btn-secondary" onclick="AdminCMS.closeModal('teamModal')">Cancel</button>
+                    <button type="button" class="adm-btn-secondary"
+                        onclick="AdminCMS.closeModal('teamModal')">Cancel</button>
                     <button type="submit" class="adm-btn-action">Save Member</button>
                 </div>
             </form>
@@ -972,7 +1023,8 @@
         <div class="adm-modal">
             <div class="adm-modal-header">
                 <h4 id="testiModalTitle">Add Client Review</h4>
-                <button type="button" class="adm-modal-close" onclick="AdminCMS.closeModal('testimonialModal')">&times;</button>
+                <button type="button" class="adm-modal-close"
+                    onclick="AdminCMS.closeModal('testimonialModal')">&times;</button>
             </div>
             <form id="testimonialForm" onsubmit="event.preventDefault(); AdminCMS.saveTestimonialForm();">
                 <input type="hidden" id="testiEditId">
@@ -1005,7 +1057,8 @@
                     <textarea id="testiComment" class="adm-textarea" required></textarea>
                 </div>
                 <div class="adm-modal-footer">
-                    <button type="button" class="adm-btn-secondary" onclick="AdminCMS.closeModal('testimonialModal')">Cancel</button>
+                    <button type="button" class="adm-btn-secondary"
+                        onclick="AdminCMS.closeModal('testimonialModal')">Cancel</button>
                     <button type="submit" class="adm-btn-action">Save Review</button>
                 </div>
             </form>
@@ -1017,7 +1070,8 @@
         <div class="adm-modal">
             <div class="adm-modal-header">
                 <h4>Partner / Brand Logo</h4>
-                <button type="button" class="adm-modal-close" onclick="AdminCMS.closeModal('logoModal')">&times;</button>
+                <button type="button" class="adm-modal-close"
+                    onclick="AdminCMS.closeModal('logoModal')">&times;</button>
             </div>
             <form id="logoForm" onsubmit="event.preventDefault(); AdminCMS.saveLogoForm();">
                 <input type="hidden" id="logoEditId">
@@ -1030,7 +1084,8 @@
                     <input type="text" id="logoImage" class="adm-input" placeholder="img/bg-img/cisco.png" required>
                 </div>
                 <div class="adm-modal-footer">
-                    <button type="button" class="adm-btn-secondary" onclick="AdminCMS.closeModal('logoModal')">Cancel</button>
+                    <button type="button" class="adm-btn-secondary"
+                        onclick="AdminCMS.closeModal('logoModal')">Cancel</button>
                     <button type="submit" class="adm-btn-action">Save Logo</button>
                 </div>
             </form>
@@ -1044,7 +1099,8 @@
         <div class="adm-modal" style="max-width: 650px;">
             <div class="adm-modal-header">
                 <h4 id="clientModalTitle">💼 Corporate Client &amp; Project</h4>
-                <button type="button" class="adm-modal-close" onclick="AdminCMS.closeModal('clientModal')">&times;</button>
+                <button type="button" class="adm-modal-close"
+                    onclick="AdminCMS.closeModal('clientModal')">&times;</button>
             </div>
             <form id="clientForm" onsubmit="event.preventDefault(); AdminCMS.saveClientForm();">
                 <input type="hidden" id="clientEditId">
@@ -1055,7 +1111,8 @@
                     </div>
                     <div class="adm-form-group">
                         <label>Company / Organization Name</label>
-                        <input type="text" id="clientCompany" class="adm-input" placeholder="e.g. Fintech Solutions Nepal" required>
+                        <input type="text" id="clientCompany" class="adm-input"
+                            placeholder="e.g. Fintech Solutions Nepal" required>
                     </div>
                 </div>
 
@@ -1072,13 +1129,15 @@
 
                 <div class="adm-form-group">
                     <label>Office Address / Location</label>
-                    <input type="text" id="clientAddress" class="adm-input" placeholder="e.g. Naya Baneshwor, Kathmandu">
+                    <input type="text" id="clientAddress" class="adm-input"
+                        placeholder="e.g. Naya Baneshwor, Kathmandu">
                 </div>
 
                 <div class="adm-grid-2">
                     <div class="adm-form-group">
                         <label>Project Title / Scope</label>
-                        <input type="text" id="clientProjectTitle" class="adm-input" placeholder="e.g. Laptops &amp; Server Deployment" required>
+                        <input type="text" id="clientProjectTitle" class="adm-input"
+                            placeholder="e.g. Laptops &amp; Server Deployment" required>
                     </div>
                     <div class="adm-form-group">
                         <label>Project Status</label>
@@ -1093,11 +1152,13 @@
 
                 <div class="adm-form-group">
                     <label>Project Notes / Requirements</label>
-                    <textarea id="clientNotes" class="adm-textarea" placeholder="Details of requirements, delivery timeline, or warranty specifics..."></textarea>
+                    <textarea id="clientNotes" class="adm-textarea"
+                        placeholder="Details of requirements, delivery timeline, or warranty specifics..."></textarea>
                 </div>
 
                 <div class="adm-modal-footer">
-                    <button type="button" class="adm-btn-secondary" onclick="AdminCMS.closeModal('clientModal')">Cancel</button>
+                    <button type="button" class="adm-btn-secondary"
+                        onclick="AdminCMS.closeModal('clientModal')">Cancel</button>
                     <button type="submit" class="adm-btn-action">Save Client Account</button>
                 </div>
             </form>
@@ -1116,15 +1177,18 @@
                     <p id="dossierCompanySub" style="font-size:13px; color:#94a3b8; margin:2px 0 0 0;"></p>
                 </div>
                 <div style="display:flex; gap:8px; align-items:center;">
-                    <button type="button" class="adm-btn-secondary" style="padding:6px 12px; font-size:13px;" onclick="AdminCMS.printCurrentClientSlip()">
+                    <button type="button" class="adm-btn-secondary" style="padding:6px 12px; font-size:13px;"
+                        onclick="AdminCMS.printCurrentClientSlip()">
                         <i class="fa fa-print"></i> Print Dispatch Note
                     </button>
-                    <button type="button" class="adm-modal-close" onclick="AdminCMS.closeModal('clientDossierModal')">&times;</button>
+                    <button type="button" class="adm-modal-close"
+                        onclick="AdminCMS.closeModal('clientDossierModal')">&times;</button>
                 </div>
             </div>
 
             <!-- Client Info Strip -->
-            <div id="dossierInfoStrip" style="background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:14px; margin-bottom:20px; display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:12px; font-size:13px;">
+            <div id="dossierInfoStrip"
+                style="background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:14px; margin-bottom:20px; display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:12px; font-size:13px;">
                 <!-- Dynamically populated -->
             </div>
 
@@ -1158,15 +1222,18 @@
             </div>
 
             <!-- Add Item Form Card -->
-            <div style="background: rgba(212,160,23,0.06); border: 1px solid rgba(212,160,23,0.2); border-radius:8px; padding:18px;">
-                <h5 style="font-size:14px; font-weight:700; color:#d4a017; margin-bottom:14px; display:flex; align-items:center; gap:8px;">
+            <div
+                style="background: rgba(212,160,23,0.06); border: 1px solid rgba(212,160,23,0.2); border-radius:8px; padding:18px;">
+                <h5
+                    style="font-size:14px; font-weight:700; color:#d4a017; margin-bottom:14px; display:flex; align-items:center; gap:8px;">
                     <i class="fa fa-plus-circle"></i> Add Dispatched Hardware / Service Item to this Client
                 </h5>
                 <form id="dossierAddItemForm" onsubmit="event.preventDefault(); AdminCMS.addDossierItem();">
                     <div class="adm-grid-2">
                         <div class="adm-form-group">
                             <label style="font-size:12px;">Hardware / Product Name</label>
-                            <input type="text" id="newItemName" class="adm-input" placeholder="e.g. Dell Latitude 5540 Core i7 13th Gen" required>
+                            <input type="text" id="newItemName" class="adm-input"
+                                placeholder="e.g. Dell Latitude 5540 Core i7 13th Gen" required>
                         </div>
                         <div class="adm-form-group">
                             <label style="font-size:12px;">Category</label>
@@ -1206,7 +1273,8 @@
                     <div class="adm-grid-2">
                         <div class="adm-form-group">
                             <label style="font-size:12px;">Warranty &amp; Support Term</label>
-                            <input type="text" id="newItemWarranty" class="adm-input" placeholder="e.g. 3 Years Commercial On-site Warranty">
+                            <input type="text" id="newItemWarranty" class="adm-input"
+                                placeholder="e.g. 3 Years Commercial On-site Warranty">
                         </div>
                         <div class="adm-form-group">
                             <label style="font-size:12px;">Dispatch / Delivery Date</label>
@@ -1223,7 +1291,8 @@
             </div>
 
             <div class="adm-modal-footer" style="margin-top:20px;">
-                <button type="button" class="adm-btn-secondary" onclick="AdminCMS.closeModal('clientDossierModal')">Close Dossier</button>
+                <button type="button" class="adm-btn-secondary"
+                    onclick="AdminCMS.closeModal('clientDossierModal')">Close Dossier</button>
             </div>
         </div>
     </div>
@@ -1231,13 +1300,15 @@
     <!-- 3. Delivery Slip Printable Modal -->
     <div class="adm-modal-backdrop" id="deliverySlipModal">
         <div class="adm-modal" style="max-width: 800px; width:95%; background:#ffffff; color:#0f172a; padding:35px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;" class="no-print">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;"
+                class="no-print">
                 <span style="font-size:13px; font-weight:700; color:#64748b;">OFFICIAL HARDWARE DISPATCH NOTE</span>
                 <div style="display:flex; gap:10px;">
                     <button type="button" class="adm-btn-action" style="background:#2563eb;" onclick="window.print()">
                         <i class="fa fa-print"></i> Print / Save PDF
                     </button>
-                    <button type="button" class="adm-btn-secondary" style="color:#0f172a; border-color:#cbd5e1;" onclick="AdminCMS.closeModal('deliverySlipModal')">Close</button>
+                    <button type="button" class="adm-btn-secondary" style="color:#0f172a; border-color:#cbd5e1;"
+                        onclick="AdminCMS.closeModal('deliverySlipModal')">Close</button>
                 </div>
             </div>
 
@@ -1250,14 +1321,18 @@
     <!-- 4. Reusable Confirmation Modal -->
     <div class="adm-modal-backdrop" id="admConfirmModal">
         <div class="adm-modal" style="max-width: 440px; text-align: center; padding: 28px;">
-            <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(239, 68, 68, 0.15); color: #ef4444; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 16px auto;">
+            <div
+                style="width: 56px; height: 56px; border-radius: 50%; background: rgba(239, 68, 68, 0.15); color: #ef4444; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 16px auto;">
                 <i class="fa fa-trash"></i>
             </div>
             <h4 id="confirmModalTitle" style="font-size: 18px; margin-bottom: 8px; color: #fff;">Confirm Deletion</h4>
-            <p id="confirmModalDesc" style="color: #94a3b8; font-size: 13px; line-height: 1.5; margin-bottom: 24px;">Are you sure you want to delete this record? This action cannot be undone.</p>
+            <p id="confirmModalDesc" style="color: #94a3b8; font-size: 13px; line-height: 1.5; margin-bottom: 24px;">Are
+                you sure you want to delete this record? This action cannot be undone.</p>
             <div style="display: flex; gap: 12px; justify-content: center;">
-                <button type="button" class="adm-btn-secondary" style="flex: 1; padding: 10px;" onclick="AdminCMS.closeModal('admConfirmModal')">Cancel</button>
-                <button type="button" class="adm-btn-action" id="confirmModalActionBtn" style="flex: 1; background: #ef4444; border-color: #ef4444; padding: 10px;">
+                <button type="button" class="adm-btn-secondary" style="flex: 1; padding: 10px;"
+                    onclick="AdminCMS.closeModal('admConfirmModal')">Cancel</button>
+                <button type="button" class="adm-btn-action" id="confirmModalActionBtn"
+                    style="flex: 1; background: #ef4444; border-color: #ef4444; padding: 10px;">
                     <i class="fa fa-trash"></i> Delete
                 </button>
             </div>
@@ -1275,7 +1350,8 @@
                         <p>Official Website &amp; Management System · <strong>v2.4.0</strong></p>
                     </div>
                 </div>
-                <button type="button" class="adm-modal-close" onclick="AdminCMS.closeModal('aboutAppModal')" aria-label="Close"><i class="fa fa-times"></i></button>
+                <button type="button" class="adm-modal-close" onclick="AdminCMS.closeModal('aboutAppModal')"
+                    aria-label="Close"><i class="fa fa-times"></i></button>
             </div>
 
             <div class="adm-about-stats">
@@ -1288,81 +1364,122 @@
             <div class="adm-changelog-scroll" id="aboutChangelogScroll">
                 <!-- Dec 24, 2026 -->
                 <div class="adm-cl-group">
-                    <div class="adm-cl-date"><span class="adm-cl-ver">v2.4.0</span> December 24, 2026 — Major Upgrade &amp; Launch Polish</div>
+                    <div class="adm-cl-date"><span class="adm-cl-ver">v2.4.0</span> December 24, 2026 — Major Upgrade
+                        &amp; Launch Polish</div>
                     <ul class="adm-cl-list">
-                        <li><code>65dcd16</code> Always send WhatsApp automation messages in Nepali across all pages.</li>
-                        <li><code>1d3f1e3</code> Added WhatsApp pre-filled message automation + 1-click inquiry forward button.</li>
+                        <li><code>65dcd16</code> Always send WhatsApp automation messages in Nepali across all pages.
+                        </li>
+                        <li><code>1d3f1e3</code> Added WhatsApp pre-filled message automation + 1-click inquiry forward
+                            button.</li>
                         <li><code>22a048e</code> Disabled preloader for instant zero-delay page-to-page navigation.</li>
-                        <li><code>ad4966a</code> Replaced crowded banner with clean architectural workspace photo &amp; fixed light-theme banner contrast.</li>
-                        <li><code>33f5859</code> Refined hero copy to sound crisp, concise, and natural in English &amp; Nepali.</li>
-                        <li><code>342149f</code> Removed Connect With Our Team button and tightened MD message card spacing.</li>
-                        <li><code>25517e8</code> Removed GitHub icon links from footer &amp; contact social sections.</li>
+                        <li><code>ad4966a</code> Replaced crowded banner with clean architectural workspace photo &amp;
+                            fixed light-theme banner contrast.</li>
+                        <li><code>33f5859</code> Refined hero copy to sound crisp, concise, and natural in English &amp;
+                            Nepali.</li>
+                        <li><code>342149f</code> Removed Connect With Our Team button and tightened MD message card
+                            spacing.</li>
+                        <li><code>25517e8</code> Removed GitHub icon links from footer &amp; contact social sections.
+                        </li>
                         <li><code>6b30985</code> Temporarily hid hero Request Official Quote button.</li>
-                        <li><code>c94469b</code> Fixed icon contrast &amp; accent matching across all 4 color themes.</li>
+                        <li><code>c94469b</code> Fixed icon contrast &amp; accent matching across all 4 color themes.
+                        </li>
                         <li><code>27a5094</code> Removed left white fade overlay from hero images on light themes.</li>
-                        <li><code>b86bfcd</code> Enlarged navbar &amp; footer logos and shifted right for balance on desktop.</li>
-                        <li><code>558271b</code> Replaced +977-9851185782 with 01-5343718 across all 10 pages, i18n &amp; SEO schema.</li>
-                        <li><code>d8887f8</code> Added live Website Color Theme Switcher (Navy, Corporate Light, Royal Blue, Warm Ivory) inside Admin Settings.</li>
-                        <li><code>89e967b</code> Removed top info bar and restored 72px header offset (<code>6bd9e84</code> fixed 14" laptop overlap).</li>
-                        <li><code>37199ab</code> Generated candid non-eye-contact working photo for hero first slide.</li>
-                        <li><code>4900256</code> Generated realistic hardware photos for all 7 service cards (Computers/Printers, CCTV/Biometrics, Firewall, NAS).</li>
-                        <li><code>a6a0874</code> Added anchor links &amp; gold target glow for Services dropdown items.</li>
-                        <li><code>fcee2d0</code> Built dedicated spacious <code>quote.html</code> with 3-col package cards &amp; custom checklist estimator; linked all CTAs (<code>aa63010</code>).</li>
-                        <li><code>a15128f</code> Generated clean candid Nepali office coordinator photo for Why Us section.</li>
-                        <li><code>5131e8a</code> Added auto-sliding documentary hero showcase with new Cat6 server cabling photo.</li>
+                        <li><code>b86bfcd</code> Enlarged navbar &amp; footer logos and shifted right for balance on
+                            desktop.</li>
+                        <li><code>558271b</code> Replaced +977-9851185782 with 01-5343718 across all 10 pages, i18n
+                            &amp; SEO schema.</li>
+                        <li><code>d8887f8</code> Added live Website Color Theme Switcher (Navy, Corporate Light, Royal
+                            Blue, Warm Ivory) inside Admin Settings.</li>
+                        <li><code>89e967b</code> Removed top info bar and restored 72px header offset
+                            (<code>6bd9e84</code> fixed 14" laptop overlap).</li>
+                        <li><code>37199ab</code> Generated candid non-eye-contact working photo for hero first slide.
+                        </li>
+                        <li><code>4900256</code> Generated realistic hardware photos for all 7 service cards
+                            (Computers/Printers, CCTV/Biometrics, Firewall, NAS).</li>
+                        <li><code>a6a0874</code> Added anchor links &amp; gold target glow for Services dropdown items.
+                        </li>
+                        <li><code>fcee2d0</code> Built dedicated spacious <code>quote.html</code> with 3-col package
+                            cards &amp; custom checklist estimator; linked all CTAs (<code>aa63010</code>).</li>
+                        <li><code>a15128f</code> Generated clean candid Nepali office coordinator photo for Why Us
+                            section.</li>
+                        <li><code>5131e8a</code> Added auto-sliding documentary hero showcase with new Cat6 server
+                            cabling photo.</li>
                         <li><code>9b989ce</code> Removed yellow hover underline from navbar links.</li>
-                        <li><code>75a71c2</code> Cleaned hero right panel (removed sticker, blended seam, anchored 24/7 support bar).</li>
-                        <li><code>0b02a1e</code> Added auto-sliding Interactive Smartboard carousel with classroom &amp; boardroom images.</li>
-                        <li><code>c3a01de</code> Fixed vertical navbar dropdowns &amp; added Smartboards + MD's Message menu items.</li>
+                        <li><code>75a71c2</code> Cleaned hero right panel (removed sticker, blended seam, anchored 24/7
+                            support bar).</li>
+                        <li><code>0b02a1e</code> Added auto-sliding Interactive Smartboard carousel with classroom &amp;
+                            boardroom images.</li>
+                        <li><code>c3a01de</code> Fixed vertical navbar dropdowns &amp; added Smartboards + MD's Message
+                            menu items.</li>
                         <li><code>ecf298f</code> Replaced MD portrait with real photo of Sushil Chandra Paudel.</li>
-                        <li><code>64b8d3e</code> Removed AI-style pill badges, enriched hero copy, fitted marquee above the fold.</li>
-                        <li><code>03f016b</code> Added Pvt. Ltd. positioning, Smartboard spotlight, MD speech, SEO JSON-LD, <code>sitemap.xml</code> &amp; <code>robots.txt</code>.</li>
-                        <li><code>d11e594</code> Built full bilingual English / नेपाली (EN | ने) toggle &amp; complete site translations.</li>
+                        <li><code>64b8d3e</code> Removed AI-style pill badges, enriched hero copy, fitted marquee above
+                            the fold.</li>
+                        <li><code>03f016b</code> Added Pvt. Ltd. positioning, Smartboard spotlight, MD speech, SEO
+                            JSON-LD, <code>sitemap.xml</code> &amp; <code>robots.txt</code>.</li>
+                        <li><code>d11e594</code> Built full bilingual English / नेपाली (EN | ने) toggle &amp; complete
+                            site translations.</li>
                     </ul>
                 </div>
 
                 <!-- Sep 6-7, 2026 -->
                 <div class="adm-cl-group">
-                    <div class="adm-cl-date"><span class="adm-cl-ver">v2.3.0</span> September 6–7, 2026 — Solutions &amp; Performance</div>
+                    <div class="adm-cl-date"><span class="adm-cl-ver">v2.3.0</span> September 6–7, 2026 — Solutions
+                        &amp; Performance</div>
                     <ul class="adm-cl-list">
                         <li><code>ff77327</code> Adjusted Why Us receptionist image width and layout spacing.</li>
-                        <li><code>b2407b8</code> Created dedicated <code>solutions.html</code> page with industry IT architectures &amp; Nepali banners.</li>
-                        <li><code>ed53ce5</code> Performance optimization: caching headers, lazy loading &amp; font preconnect (<code>c2fa6db</code>, <code>8c76766</code>).</li>
+                        <li><code>b2407b8</code> Created dedicated <code>solutions.html</code> page with industry IT
+                            architectures &amp; Nepali banners.</li>
+                        <li><code>ed53ce5</code> Performance optimization: caching headers, lazy loading &amp; font
+                            preconnect (<code>c2fa6db</code>, <code>8c76766</code>).</li>
                     </ul>
                 </div>
 
                 <!-- Sep 1, 2026 -->
                 <div class="adm-cl-group">
-                    <div class="adm-cl-date"><span class="adm-cl-ver">v2.2.0</span> September 1, 2026 — Cloud Sync &amp; Client Dispatches</div>
+                    <div class="adm-cl-date"><span class="adm-cl-ver">v2.2.0</span> September 1, 2026 — Cloud Sync &amp;
+                        Client Dispatches</div>
                     <ul class="adm-cl-list">
-                        <li><code>f75e796</code> Retained local read status &amp; client edits during background sync (<code>75599b5</code>).</li>
+                        <li><code>f75e796</code> Retained local read status &amp; client edits during background sync
+                            (<code>75599b5</code>).</li>
                         <li><code>f25f16b</code> Added sleek in-app confirmation modal for all delete actions.</li>
                         <li><code>deddff1</code> Auto-convert inquiries into Clients &amp; Dispatches module.</li>
-                        <li><code>a67ee53</code> Built Clients &amp; Hardware Dispatches module with analytics &amp; printable delivery slip.</li>
-                        <li><code>ea21c57</code> Enabled bidirectional cloud sync for Hero, Services, Blog, Team, Reviews, Logos &amp; Settings.</li>
-                        <li><code>bdfb3c4</code> Integrated Firebase Cloud Firestore SDK with offline fallback (<code>9ad3e4b</code>, <code>82c8e76</code>).</li>
+                        <li><code>a67ee53</code> Built Clients &amp; Hardware Dispatches module with analytics &amp;
+                            printable delivery slip.</li>
+                        <li><code>ea21c57</code> Enabled bidirectional cloud sync for Hero, Services, Blog, Team,
+                            Reviews, Logos &amp; Settings.</li>
+                        <li><code>bdfb3c4</code> Integrated Firebase Cloud Firestore SDK with offline fallback
+                            (<code>9ad3e4b</code>, <code>82c8e76</code>).</li>
                     </ul>
                 </div>
 
                 <!-- Aug 28, 2026 -->
                 <div class="adm-cl-group">
-                    <div class="adm-cl-date"><span class="adm-cl-ver">v2.1.0</span> August 28, 2026 — Admin Portal &amp; Mobile UX</div>
+                    <div class="adm-cl-date"><span class="adm-cl-ver">v2.1.0</span> August 28, 2026 — Admin Portal &amp;
+                        Mobile UX</div>
                     <ul class="adm-cl-list">
-                        <li><code>edfcee3</code> Fixed root-relative asset paths for <code>/admin</code> cleanUrls on Firebase Hosting.</li>
-                        <li><code>8dc632b</code> Implemented complete Admin Portal, Login with eye toggle, Analytics Dashboard &amp; CMS backend.</li>
-                        <li><code>84a4ec5</code> Updated insight cards with dark navy brand gradient (<code>fb21c49</code>).</li>
+                        <li><code>edfcee3</code> Fixed root-relative asset paths for <code>/admin</code> cleanUrls on
+                            Firebase Hosting.</li>
+                        <li><code>8dc632b</code> Implemented complete Admin Portal, Login with eye toggle, Analytics
+                            Dashboard &amp; CMS backend.</li>
+                        <li><code>84a4ec5</code> Updated insight cards with dark navy brand gradient
+                            (<code>fb21c49</code>).</li>
                         <li><code>bc256eb</code> Added smooth slide-down mobile menu with hamburger-to-X animation.</li>
-                        <li><code>e5f60a2</code> Fixed newsletter form &amp; mobile spacing across small screens (<code>5a902a8</code>, <code>6e5759d</code>).</li>
+                        <li><code>e5f60a2</code> Fixed newsletter form &amp; mobile spacing across small screens
+                            (<code>5a902a8</code>, <code>6e5759d</code>).</li>
                     </ul>
                 </div>
 
                 <!-- Aug 26-27, 2026 -->
                 <div class="adm-cl-group">
-                    <div class="adm-cl-date"><span class="adm-cl-ver">v1.0.0</span> August 26–27, 2026 — Initial Launch</div>
+                    <div class="adm-cl-date"><span class="adm-cl-ver">v1.0.0</span> August 26–27, 2026 — Initial Launch
+                    </div>
                     <ul class="adm-cl-list">
-                        <li><code>200aab4</code> Improved mobile responsiveness across 480px, 767px, 991px &amp; 1199px breakpoints.</li>
-                        <li><code>5b7f53e</code> Added Insights Page 2 (<code>post-2.html</code>) with 6 Nepali IT guides.</li>
-                        <li><code>b4274de</code> Added Kathmandu CTA banner, Google Map embed (<code>db5159a</code>), and Client Logos carousel (<code>fd5ecfc</code>).</li>
+                        <li><code>200aab4</code> Improved mobile responsiveness across 480px, 767px, 991px &amp; 1199px
+                            breakpoints.</li>
+                        <li><code>5b7f53e</code> Added Insights Page 2 (<code>post-2.html</code>) with 6 Nepali IT
+                            guides.</li>
+                        <li><code>b4274de</code> Added Kathmandu CTA banner, Google Map embed (<code>db5159a</code>),
+                            and Client Logos carousel (<code>fd5ecfc</code>).</li>
                         <li><code>0eb7e9d</code> Initial commit: Reliance Infotech website and core IT services.</li>
                     </ul>
                 </div>
@@ -1375,9 +1492,12 @@
                 </div>
             </div>
 
-            <div class="adm-modal-footer" style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;">
-                <span style="font-size:12px;color:#94a3b8;">Hosted on Firebase · <code>reliance-infotech.web.app</code></span>
-                <button type="button" class="adm-btn-secondary" onclick="AdminCMS.closeModal('aboutAppModal')">Close</button>
+            <div class="adm-modal-footer"
+                style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:12px;color:#94a3b8;">Hosted on Firebase ·
+                    <code>reliance-infotech.web.app</code></span>
+                <button type="button" class="adm-btn-secondary"
+                    onclick="AdminCMS.closeModal('aboutAppModal')">Close</button>
             </div>
         </div>
     </div>
@@ -1387,32 +1507,44 @@
         <div class="adm-modal" style="max-width:540px;">
             <div class="adm-about-header" style="margin-bottom:16px;">
                 <div>
-                    <h4 style="margin:0;color:#fff;font-size:19px;"><i class="fa fa-question-circle" style="color:#d4a017;margin-right:8px;"></i>Help &amp; Support</h4>
-                    <p style="margin:4px 0 0;font-size:12.5px;color:#94a3b8;">Quick guide for managing Reliance Infotech Pvt. Ltd.</p>
+                    <h4 style="margin:0;color:#fff;font-size:19px;"><i class="fa fa-question-circle"
+                            style="color:#d4a017;margin-right:8px;"></i>Help &amp; Support</h4>
+                    <p style="margin:4px 0 0;font-size:12.5px;color:#94a3b8;">Quick guide for managing Reliance Infotech
+                        Pvt. Ltd.</p>
                 </div>
-                <button type="button" class="adm-modal-close" onclick="AdminCMS.closeModal('helpSupportModal')" aria-label="Close"><i class="fa fa-times"></i></button>
+                <button type="button" class="adm-modal-close" onclick="AdminCMS.closeModal('helpSupportModal')"
+                    aria-label="Close"><i class="fa fa-times"></i></button>
             </div>
             <div class="adm-help-list">
                 <div class="adm-help-item">
                     <strong><i class="fa fa-paint-brush"></i> Changing Website Theme</strong>
-                    <p>Open <em>Profile → Website Theme</em> to switch between Classic Dark Navy, Corporate Light, Bright Royal Blue, and Warm Ivory.</p>
+                    <p>Open <em>Profile → Website Theme</em> to switch between Classic Dark Navy, Corporate Light,
+                        Bright Royal Blue, and Warm Ivory.</p>
                 </div>
                 <div class="adm-help-item">
                     <strong><i class="fa fa-whatsapp"></i> Quote Inquiries &amp; WhatsApp</strong>
-                    <p>Visitors on <code>/quote</code> can pick packages or build a checklist. Inquiries save to Inbox and also include a 1-click Nepali WhatsApp send button.</p>
+                    <p>Visitors on <code>/quote</code> can pick packages or build a checklist. Inquiries save to Inbox
+                        and also include a 1-click Nepali WhatsApp send button.</p>
                 </div>
                 <div class="adm-help-item">
                     <strong><i class="fa fa-cloud"></i> Real-Time Cloud Sync</strong>
-                    <p>To receive inquiries from other devices in this portal, paste your real <code>firebaseConfig</code> inside <em>Site Settings → Cloud Database</em>.</p>
+                    <p>To receive inquiries from other devices in this portal, paste your real
+                        <code>firebaseConfig</code> inside <em>Site Settings → Cloud Database</em>.
+                    </p>
                 </div>
                 <div class="adm-help-item">
                     <strong><i class="fa fa-phone"></i> Office Contacts</strong>
-                    <p>Putalisadak, Kathmandu · <code>01-5367867 / 01-5343718</code> · <code>info@relianceit.com.np</code></p>
+                    <p>Putalisadak, Kathmandu · <code>01-5367867 / 01-5343718</code> ·
+                        <code>info@relianceit.com.np</code>
+                    </p>
                 </div>
             </div>
             <div class="adm-modal-footer" style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end;">
-                <button type="button" class="adm-btn-secondary" onclick="AdminCMS.closeModal('helpSupportModal')">Close</button>
-                <button type="button" class="adm-btn-action" onclick="AdminCMS.closeModal('helpSupportModal');AdminCMS.openAboutApp();"><i class="fa fa-history"></i> View Changelog</button>
+                <button type="button" class="adm-btn-secondary"
+                    onclick="AdminCMS.closeModal('helpSupportModal')">Close</button>
+                <button type="button" class="adm-btn-action"
+                    onclick="AdminCMS.closeModal('helpSupportModal');AdminCMS.openAboutApp();"><i
+                        class="fa fa-history"></i> View Changelog</button>
             </div>
         </div>
     </div>
@@ -1427,6 +1559,7 @@
     <script src="/js/cms-data.js?v=2.1"></script>
     <script src="/js/cms-bridge.js?v=2.1"></script>
     <script src="/admin/js/admin-charts.js?v=2.1"></script>
-    <script src="/admin/js/admin-cms.js?v=2.4"></script>
+    <script src="/admin/js/admin-cms.js?v=2.5"></script>
 </body>
+
 </html>

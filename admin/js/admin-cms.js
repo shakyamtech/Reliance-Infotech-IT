@@ -445,6 +445,44 @@
     }).join('');
   }
 
+  // Dynamic Topbar Greeting (First visit: Welcome | Returning: Welcome back + Morning/Afternoon/Evening)
+  (function() {
+    var headingEl = document.getElementById('admDynamicGreeting');
+    var subEl = document.getElementById('admTimeGreeting');
+    if (!headingEl && !subEl) return;
+
+    var VISIT_KEY = 'RelianceAdmin_HasVisited';
+    var isReturning = false;
+    try {
+      isReturning = localStorage.getItem(VISIT_KEY) === '1';
+      localStorage.setItem(VISIT_KEY, '1');
+    } catch (e) {}
+
+    if (headingEl) {
+      headingEl.innerHTML = (isReturning ? 'Welcome back, ' : 'Welcome, ') + '<span>Sushil Chandra</span>';
+    }
+
+    function updateTimeGreeting() {
+      if (!subEl) return;
+      var hour = new Date().getHours();
+      var phrase = 'Good Evening';
+      if (hour >= 5 && hour < 12) {
+        phrase = 'Good Morning';
+      } else if (hour >= 12 && hour < 17) {
+        phrase = 'Good Afternoon';
+      } else if (hour >= 17 && hour < 21) {
+        phrase = 'Good Evening';
+      } else {
+        phrase = 'Good Night';
+      }
+      var dateStr = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+      subEl.textContent = phrase + ' · ' + dateStr;
+    }
+
+    updateTimeGreeting();
+    setInterval(updateTimeGreeting, 60000);
+  })();
+
   // About App Changelog Smooth Auto-Scroll (pauses on hover/touch/wheel)
   (function() {
     var scrollRaf = null;
