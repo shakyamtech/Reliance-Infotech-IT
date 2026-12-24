@@ -297,32 +297,52 @@
     }).join('');
   }
 
-  // 7. Client Logos
-  var PARTNER_LOGO_FALLBACKS = {
-    'img/bg-img/cisco.png': '/img/partners/cisco.svg',
-    'img/bg-img/dell.png': '/img/partners/dell.svg',
-    'img/bg-img/hikvision.png': '/img/partners/hikvision.svg',
-    'img/bg-img/hp.png': '/img/partners/hp.svg',
-    'img/bg-img/dlink.png': '/img/partners/dlink.svg',
-    'img/bg-img/mikrotik.png': '/img/partners/mikrotik.svg'
-  };
+  // 7. Client / Partner Logos (real logos from /img/clients/)
+  var DEFAULT_REAL_LOGOS = [
+    { id: "logo-1", name: "CTEVT Nepal", image: "img/clients/1-1.png" },
+    { id: "logo-2", name: "Government of Nepal", image: "img/clients/2-1.png" },
+    { id: "logo-3", name: "Agricultural Development Bank", image: "img/clients/3-1.png" },
+    { id: "logo-4", name: "Pepsi Nepal", image: "img/clients/4.png" },
+    { id: "logo-5", name: "Tribhuvan University Affiliated Institute", image: "img/clients/5.png" },
+    { id: "logo-6", name: "Nepal Telecom", image: "img/clients/6.png" },
+    { id: "logo-7", name: "Professional Training Institute", image: "img/clients/7.png" },
+    { id: "logo-8", name: "Engineering & Tech Partner", image: "img/clients/8.png" },
+    { id: "logo-9", name: "Corporate Enterprise Partner", image: "img/clients/9.png" }
+  ];
+  function needsLegacyLogoUpgrade(logos) {
+    if (!Array.isArray(logos) || logos.length === 0) return true;
+    return logos.every(function(l) {
+      var img = String((l && l.image) || '');
+      return img.indexOf('img/bg-img/cisco') !== -1 ||
+             img.indexOf('img/bg-img/dell') !== -1 ||
+             img.indexOf('img/bg-img/hikvision') !== -1 ||
+             img.indexOf('img/bg-img/hp') !== -1 ||
+             img.indexOf('img/bg-img/dlink') !== -1 ||
+             img.indexOf('img/bg-img/mikrotik') !== -1 ||
+             img.indexOf('img/partners/') !== -1;
+    });
+  }
   function resolvePartnerLogoSrc(raw) {
     if (!raw) return '';
-    var cleaned = String(raw).replace(/^\/+/, '');
-    if (PARTNER_LOGO_FALLBACKS[cleaned]) return PARTNER_LOGO_FALLBACKS[cleaned];
     if (/^(https?:|data:|\/)/i.test(raw)) return raw;
-    return '/' + cleaned;
+    return '/' + String(raw).replace(/^\/+/, '');
   }
   function renderLogosGrid() {
     var grid = document.getElementById('logosGrid');
     if (!grid) return;
+    if (needsLegacyLogoUpgrade(currentData.logos)) {
+      currentData.logos = DEFAULT_REAL_LOGOS.slice();
+      if (window.RelianceCMS && typeof window.RelianceCMS.saveData === 'function') {
+        window.RelianceCMS.saveData(currentData);
+      }
+    }
     grid.innerHTML = (currentData.logos || []).map(function(l) {
       var imgSrc = resolvePartnerLogoSrc(l.image);
       return '<div class="adm-stat-card" style="padding:16px; text-align:center;">' +
         '<div style="background:#f8fafc; border:1px solid rgba(15,23,42,0.08); border-radius:8px; padding:12px; height:84px; display:flex; align-items:center; justify-content:center; margin-bottom:12px;">' +
-          '<img src="' + escapeHtml(imgSrc) + '" style="max-height:52px; max-width:85%; object-fit:contain;" alt="' + escapeHtml(l.name) + '" onerror="this.style.display=\'none\';">' +
+          '<img src="' + escapeHtml(imgSrc) + '" style="max-height:54px; max-width:85%; object-fit:contain;" alt="' + escapeHtml(l.name) + '" onerror="this.style.display=\'none\';">' +
         '</div>' +
-        '<h5 style="font-size:14px; margin-bottom:10px;">' + escapeHtml(l.name) + '</h5>' +
+        '<h5 style="font-size:13.5px; margin-bottom:10px;">' + escapeHtml(l.name) + '</h5>' +
         '<div style="display:flex; justify-content:center; gap:8px;">' +
           '<button class="adm-btn-sm" onclick="AdminCMS.editLogo(\'' + l.id + '\')"><i class="fa fa-pencil"></i></button>' +
           '<button class="adm-btn-sm delete" onclick="AdminCMS.deleteLogo(\'' + l.id + '\')"><i class="fa fa-trash"></i></button>' +

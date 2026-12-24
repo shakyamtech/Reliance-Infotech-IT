@@ -295,12 +295,15 @@ window.RelianceCMS_DefaultData = {
     }
   ],
   logos: [
-    { id: "logo-1", name: "Cisco Systems", image: "img/partners/cisco.svg" },
-    { id: "logo-2", name: "Dell Technologies", image: "img/partners/dell.svg" },
-    { id: "logo-3", name: "Hikvision", image: "img/partners/hikvision.svg" },
-    { id: "logo-4", name: "HP Enterprise", image: "img/partners/hp.svg" },
-    { id: "logo-5", name: "D-Link", image: "img/partners/dlink.svg" },
-    { id: "logo-6", name: "MikroTik", image: "img/partners/mikrotik.svg" }
+    { id: "logo-1", name: "CTEVT Nepal", image: "img/clients/1-1.png" },
+    { id: "logo-2", name: "Government of Nepal", image: "img/clients/2-1.png" },
+    { id: "logo-3", name: "Agricultural Development Bank", image: "img/clients/3-1.png" },
+    { id: "logo-4", name: "Pepsi Nepal", image: "img/clients/4.png" },
+    { id: "logo-5", name: "Tribhuvan University Affiliated Institute", image: "img/clients/5.png" },
+    { id: "logo-6", name: "Nepal Telecom", image: "img/clients/6.png" },
+    { id: "logo-7", name: "Professional Training Institute", image: "img/clients/7.png" },
+    { id: "logo-8", name: "Engineering & Tech Partner", image: "img/clients/8.png" },
+    { id: "logo-9", name: "Corporate Enterprise Partner", image: "img/clients/9.png" }
   ],
   clients: [
     {
