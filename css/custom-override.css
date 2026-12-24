@@ -1690,16 +1690,16 @@ html[lang="ne"] .ve-testi-badge {
 }
 .ve-qpkg-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 16px;
-  margin-bottom: 34px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 42px;
 }
 .ve-qpkg-card {
   background: #ffffff;
   border: 1px solid var(--ve-border);
   border-top: 3px solid var(--ve-dark);
-  border-radius: 10px;
-  padding: 20px 18px;
+  border-radius: 12px;
+  padding: 28px 26px;
   display: flex;
   flex-direction: column;
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;

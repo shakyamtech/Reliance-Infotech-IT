@@ -46,6 +46,7 @@
 
     // --- contact.html ---
     'contact-hero-title': 'तपाईंका <span>आईटी आवश्यकताहरू</span>बारे छलफल गरौं',
+    'quote-hero-title': 'आधिकारिक <span>भ्याट कोटेशन</span> अनुरोध गर्नुहोस्',
     'quote-pkg-title': 'प्याकेज छान्नुहोस् वा <span>आफ्नै कोटेशन सूची बनाउनुहोस्</span>',
     'contact-form-title': '<span>मूल्य उद्धरण वा साइट भिजिट</span> अनुरोध गर्नुहोस्',
     'contact-addr-card': 'पुतलीसडक, काठमाडौं, नेपाल<br><small>स्टार मलको ठीक अपोजिट</small>',
@@ -76,6 +77,7 @@
     'Enterprise IT Solutions — Reliance Infotech Pvt. Ltd.': 'इन्टरप्राइज आईटी समाधान — रिलायन्स इन्फोटेक प्रा. लि.',
     'Enterprise IT Solutions — Reliance Infotech Nepal': 'इन्टरप्राइज आईटी समाधान — रिलायन्स इन्फोटेक नेपाल',
     'Contact Us — Reliance Infotech': 'सम्पर्क गर्नुहोस् — रिलायन्स इन्फोटेक',
+    'Request a Quote & Packages — Reliance Infotech Pvt. Ltd.': 'कोटेशन र प्याकेजहरू — रिलायन्स इन्फोटेक प्रा. लि.',
     'Tech Insights & Articles — Reliance Infotech': 'प्रविधि जानकारी र लेखहरू — रिलायन्स इन्फोटेक',
     'Tech Insights & Articles — Page 2 — Reliance Infotech': 'प्रविधि जानकारी र लेखहरू — पृष्ठ २ — रिलायन्स इन्फोटेक',
     'Guide to Structured Cabling & Wi-Fi 6 — Reliance Infotech': 'स्ट्रक्चर्ड केबलिङ र वाइफाइ ६ गाइड — रिलायन्स इन्फोटेक',
