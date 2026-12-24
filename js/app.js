@@ -74,3 +74,26 @@ document.querySelectorAll('.ve-faq-q').forEach(function(q) {
         if (!wasOpen) item.classList.add('open');
     });
 });
+
+// Desktop navbar click-to-toggle vertical dropdowns
+document.querySelectorAll('.ve-nav .has-drop > a').forEach(function(link) {
+    link.addEventListener('click', function(e) {
+        if (window.innerWidth >= 992) {
+            var parent = this.parentElement;
+            if (!parent.classList.contains('open')) {
+                e.preventDefault();
+                document.querySelectorAll('.ve-nav .has-drop.open').forEach(function(el) {
+                    if (el !== parent) el.classList.remove('open');
+                });
+                parent.classList.add('open');
+            }
+        }
+    });
+});
+document.addEventListener('click', function(e) {
+    if (!e.target.closest('.ve-nav .has-drop')) {
+        document.querySelectorAll('.ve-nav .has-drop.open').forEach(function(el) {
+            el.classList.remove('open');
+        });
+    }
+});

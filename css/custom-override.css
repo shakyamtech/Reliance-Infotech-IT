@@ -78,28 +78,71 @@ h1,h2,h3,h4,h5,h6 { font-family: 'Nunito', sans-serif; color: var(--ve-dark); }
 .ve-logo-text strong { color: var(--ve-gold); font-weight:900; }
 
 /* Nav links */
-.ve-nav ul { list-style:none; margin:0; padding:0; display:flex; gap:6px; }
-.ve-nav ul li { position:relative; }
-.ve-nav ul li a {
-  display:block; padding:8px 14px; color:rgba(255,255,255,0.8);
-  font-size:14px; font-weight:500; text-decoration:none;
-  border-radius:6px; transition:var(--ve-trans);
+.ve-nav > ul { list-style:none; margin:0; padding:0; display:flex; align-items:center; gap:6px; }
+.ve-nav > ul > li { position:relative; }
+.ve-nav > ul > li > a {
+  display:inline-flex; align-items:center; gap:5px;
+  padding:8px 14px; color:rgba(255,255,255,0.82);
+  font-size:14px; font-weight:600; text-decoration:none;
+  border-bottom:2px solid transparent; border-radius:0;
+  transition:var(--ve-trans);
 }
-.ve-nav ul li a:hover, .ve-nav ul li a.active { color:#fff; background:rgba(212,160,23,0.15); }
-.ve-nav ul li a.active { color:var(--ve-gold); }
+.ve-nav > ul > li > a:hover,
+.ve-nav > ul > li > a.active {
+  color: var(--ve-gold);
+  background: transparent;
+  border-bottom-color: var(--ve-gold);
+}
+.ve-nav .has-drop > a .fa-angle-down {
+  font-size: 12px;
+  transition: transform 0.25s ease;
+}
+.ve-nav .has-drop:hover > a .fa-angle-down,
+.ve-nav .has-drop.open > a .fa-angle-down {
+  transform: rotate(180deg);
+}
 
-/* Dropdown */
-.ve-nav .has-drop:hover .ve-dropdown { opacity:1; visibility:visible; transform:translateY(0); }
-.ve-dropdown {
-  position:absolute; top:100%; left:0; min-width:200px;
-  background: var(--ve-dark2); border-radius:10px;
-  padding:10px 0; opacity:0; visibility:hidden;
-  transform:translateY(10px); transition:var(--ve-trans);
-  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-  border:1px solid rgba(255,255,255,0.08);
+/* Dropdown (vertical stack downward — never horizontal!) */
+.ve-nav .has-drop:hover > .ve-dropdown,
+.ve-nav .has-drop.open > .ve-dropdown,
+.ve-nav .has-drop:focus-within > .ve-dropdown {
+  opacity:1; visibility:visible; transform:translateY(0); pointer-events:auto;
 }
-.ve-dropdown li a { padding:10px 20px; border-radius:0; color:rgba(255,255,255,0.7); font-size:13px; }
-.ve-dropdown li a:hover { color:#fff; background:rgba(212,160,23,0.12); }
+.ve-nav .ve-dropdown {
+  position:absolute; top:calc(100% + 6px); left:0; min-width:240px;
+  display:flex; flex-direction:column; gap:0;
+  list-style:none; margin:0; padding:8px 0;
+  background: var(--ve-dark2);
+  border-radius: 6px;
+  opacity:0; visibility:hidden; pointer-events:none;
+  transform:translateY(8px);
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+  box-shadow: 0 20px 45px rgba(0,0,0,0.45);
+  border:1px solid rgba(255,255,255,0.1);
+  border-top:2px solid var(--ve-gold);
+  z-index: 10000;
+}
+.ve-nav .ve-dropdown::before {
+  content:''; position:absolute; top:-10px; left:0; right:0; height:10px;
+}
+.ve-nav .ve-dropdown li { width:100%; display:block; }
+.ve-nav .ve-dropdown li a {
+  display:block; width:100%;
+  padding:10px 18px;
+  border-radius:0;
+  border-left:3px solid transparent;
+  color:rgba(255,255,255,0.8);
+  font-size:13.5px; font-weight:500;
+  white-space:nowrap;
+  text-decoration:none;
+  transition:all 0.2s ease;
+}
+.ve-nav .ve-dropdown li a:hover {
+  color:#fff;
+  background:rgba(212,160,23,0.12);
+  border-left-color:var(--ve-gold);
+  padding-left:22px;
+}
 
 /* CTA button */
 .ve-nav-cta .ve-cta-btn {
