@@ -84,14 +84,14 @@ h1,h2,h3,h4,h5,h6 { font-family: 'Nunito', sans-serif; color: var(--ve-dark); }
   display:inline-flex; align-items:center; gap:5px;
   padding:8px 14px; color:rgba(255,255,255,0.82);
   font-size:14px; font-weight:600; text-decoration:none;
-  border-bottom:2px solid transparent; border-radius:0;
-  transition:var(--ve-trans);
+  border-bottom:none; border-radius:0;
+  transition:color 0.2s ease;
 }
 .ve-nav > ul > li > a:hover,
 .ve-nav > ul > li > a.active {
   color: var(--ve-gold);
   background: transparent;
-  border-bottom-color: var(--ve-gold);
+  text-decoration: none;
 }
 .ve-nav .has-drop > a .fa-angle-down {
   font-size: 12px;
