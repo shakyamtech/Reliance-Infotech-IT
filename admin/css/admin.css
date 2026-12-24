@@ -500,7 +500,8 @@ a:hover {
   padding: 0 30px;
   position: sticky;
   top: 0;
-  z-index: 900;
+  z-index: 950;
+  background-color: var(--adm-topbar-bg, var(--adm-bg));
 }
 
 .adm-topbar-left {
@@ -1190,7 +1191,12 @@ html[data-theme="warm-ivory"] .adm-toast span {
   }
   .adm-wrapper,
   .adm-main {
-    overflow-x: hidden;
+    overflow-x: clip;
+  }
+  .adm-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 950;
   }
   .adm-table-wrap {
     width: 100%;
