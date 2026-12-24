@@ -12,7 +12,7 @@
     <!-- Preconnect for Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
     <link rel="icon" type="image/x-icon" href="img/core-img/favicon.ico">
     <link rel="apple-touch-icon" href="img/core-img/favicon.png">
     <link rel="stylesheet" href="style.css">
@@ -59,15 +59,19 @@
                 </ul>
             </nav>
 
-            <!-- CTA -->
-            <div class="ve-nav-cta">
-                <a href="contact.html" class="ve-cta-btn">Get a Quote <i class="fa fa-arrow-right"></i></a>
+            <!-- Actions: Language Toggle + CTA + Mobile Toggle -->
+            <div class="ve-nav-actions">
+                <button type="button" class="ve-lang-toggle" aria-label="Switch language">
+                    <span class="ve-lang-opt active" data-lang-opt="en">EN</span>
+                    <span class="ve-lang-opt" data-lang-opt="ne">ने</span>
+                </button>
+                <div class="ve-nav-cta">
+                    <a href="contact.html" class="ve-cta-btn">Get a Quote <i class="fa fa-arrow-right"></i></a>
+                </div>
+                <button class="ve-toggler" id="ve-toggle">
+                    <span></span><span></span><span></span>
+                </button>
             </div>
-
-            <!-- Mobile Toggle -->
-            <button class="ve-toggler" id="ve-toggle">
-                <span></span><span></span><span></span>
-            </button>
         </div>
 
         <!-- Mobile Menu -->
@@ -76,7 +80,7 @@
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="services.html">Services</a></li>
-                <li><a href="services.html">Solutions</a></li>
+                <li><a href="solutions.html">Solutions</a></li>
                 <li><a href="post.html">Insights</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
@@ -88,7 +92,7 @@
         <!-- Left Panel -->
         <div class="ve-hero-left">
             <span class="ve-hero-badge">Enterprise IT Services &nbsp;·&nbsp; Hardware Supplies</span>
-            <h1>Reliable <span class="ve-highlight">IT Solutions</span><br>For Modern Business</h1>
+            <h1 data-i18n-html="hero-title">Reliable <span class="ve-highlight">IT Solutions</span><br>For Modern Business</h1>
             <p>Reliance Infotech empowers enterprises, schools, and offices with robust networking, genuine computer hardware supplies, CCTV security, and expert 24/7 maintenance support.</p>
             <div class="ve-hero-btns">
                 <a href="services.html" class="ve-btn-primary">Explore Services</a>
@@ -148,7 +152,7 @@
         <div class="container">
             <div class="ve-section-header text-center">
                 <span class="ve-section-tag">What We Offer</span>
-                <h2>Comprehensive IT <span>Solutions</span></h2>
+                <h2 data-i18n-html="home-services-title">Comprehensive IT <span>Solutions</span></h2>
                 <p>From office network setup to hardware procurement and AMC support — we handle your entire technology lifecycle.</p>
             </div>
             <div class="ve-services-grid">
@@ -210,7 +214,7 @@
                 <div class="col-12 col-lg-6 wow fadeInRight" data-wow-delay="200ms">
                     <div class="ve-whyus-content">
                         <span class="ve-section-tag">Why Reliance Infotech</span>
-                        <h2>Empowering Your Business With <span>Reliable IT</span></h2>
+                        <h2 data-i18n-html="home-whyus-title">Empowering Your Business With <span>Reliable IT</span></h2>
                         <p>We combine deep hardware expertise with experienced networking engineers to keep your office operations smooth, secure, and always connected.</p>
                         <div class="ve-checklist">
                             <div class="ve-check-item">
@@ -266,7 +270,7 @@
         <div class="container">
             <div class="ve-section-header text-center">
                 <span class="ve-section-tag">Client Stories</span>
-                <h2>What Our Partners <span>Say</span></h2>
+                <h2 data-i18n-html="home-testi-title">What Our Partners <span>Say</span></h2>
                 <p>Trusted by corporate enterprises, educational institutions, hospitals, and trading hubs across Nepal.</p>
             </div>
         </div>
@@ -409,7 +413,7 @@
         <div class="container ve-cta-content">
             <div class="row align-items-center">
                 <div class="col-12 col-lg-8">
-                    <h2>Looking for Reliable <span>IT Support &amp; Supplies?</span></h2>
+                    <h2 data-i18n-html="home-cta-title">Looking for Reliable <span>IT Support &amp; Supplies?</span></h2>
                     <p>Get in touch with our tech specialists today for a free IT consultation and hardware quotation.</p>
                 </div>
                 <div class="col-12 col-lg-4 text-lg-right">
@@ -424,7 +428,7 @@
         <div class="container">
             <div class="ve-section-header text-center">
                 <span class="ve-section-tag">Blog &amp; Tech Guides</span>
-                <h2>Latest Technology <span>Insights</span></h2>
+                <h2 data-i18n-html="home-insights-title">Latest Technology <span>Insights</span></h2>
                 <p>Stay updated with expert tips on office networking, cybersecurity, hardware maintenance, and IT management.</p>
             </div>
             <div class="row">
@@ -478,7 +482,7 @@
     <section class="ve-section ve-clients-section">
         <div class="container">
             <div class="ve-section-header text-center">
-                <h2 class="ve-clients-title"><span class="text-danger-red">Who Love</span> Our Service</h2>
+                <h2 class="ve-clients-title" data-i18n-html="clients-title"><span class="text-danger-red">Who Love</span> Our Service</h2>
                 <p>Trusted by leading institutions, corporations, colleges, and commercial enterprises across Nepal.</p>
             </div>
             <div class="ve-clients-slider-wrap">
@@ -614,6 +618,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
     <script src="js/firebase-config.js"></script>
+    <script src="js/i18n.js"></script>
     <script src="js/cms-bridge.js"></script>
     <script src="js/app.js"></script>
 </body>

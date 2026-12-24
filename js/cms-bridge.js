@@ -112,8 +112,11 @@
         }
       }
 
-      // 2. Update Hero Section on Homepage
-      if (data.hero && document.querySelector('.ve-hero-title, .hero-area')) {
+      // 2. Update Hero Section on Homepage (only in English so Nepali translations stay intact)
+      var currentLang = (window.RelianceI18n && typeof window.RelianceI18n.getLang === 'function')
+        ? window.RelianceI18n.getLang()
+        : 'en';
+      if (currentLang === 'en' && data.hero && document.querySelector('.ve-hero-title, .hero-area, .ve-hero')) {
         var hero = data.hero;
         var hTitle = document.querySelector('.ve-hero-title h1, .hero-content h2, .ve-hero-heading');
         if (hTitle && hero.title) {
@@ -181,15 +184,19 @@
           message: message
         });
 
-        // Show thank you message
+        // Show thank you message (bilingual)
+        var isNepali = window.RelianceI18n && window.RelianceI18n.getLang() === 'ne';
+        var successMsg = isNepali
+          ? '<i class="fa fa-check-circle"></i> धन्यवाद! तपाईंको सोधपुछ हाम्रो आईटी टोलीमा पठाइएको छ।'
+          : '<i class="fa fa-check-circle"></i> Thank you! Your inquiry has been sent to our IT team.';
         var successNotice = form.querySelector('.ve-form-success');
         if (!successNotice) {
           successNotice = document.createElement('div');
           successNotice.className = 've-form-success';
           successNotice.style.cssText = 'background: rgba(212,160,23,0.15); color: #d4a017; border: 1px solid #d4a017; padding: 14px 20px; border-radius: 8px; margin-top: 15px; font-weight: 700; text-align: center;';
-          successNotice.innerHTML = '<i class="fa fa-check-circle"></i> Thank you! Your inquiry has been sent to our IT team.';
           form.appendChild(successNotice);
         }
+        successNotice.innerHTML = successMsg;
         successNotice.style.display = 'block';
         form.reset();
         setTimeout(function() {

@@ -9,7 +9,7 @@
     <!-- Preconnect for Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
     <link rel="icon" type="image/x-icon" href="img/core-img/favicon.ico">
     <link rel="apple-touch-icon" href="img/core-img/favicon.png">
     <link rel="stylesheet" href="style.css">
@@ -46,8 +46,14 @@
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
             </nav>
-            <div class="ve-nav-cta"><a href="contact.html" class="ve-cta-btn">Get a Quote <i class="fa fa-arrow-right"></i></a></div>
-            <button class="ve-toggler" id="ve-toggle"><span></span><span></span><span></span></button>
+            <div class="ve-nav-actions">
+                <button type="button" class="ve-lang-toggle" aria-label="Switch language">
+                    <span class="ve-lang-opt active" data-lang-opt="en">EN</span>
+                    <span class="ve-lang-opt" data-lang-opt="ne">ने</span>
+                </button>
+                <div class="ve-nav-cta"><a href="contact.html" class="ve-cta-btn">Get a Quote <i class="fa fa-arrow-right"></i></a></div>
+                <button class="ve-toggler" id="ve-toggle"><span></span><span></span><span></span></button>
+            </div>
         </div>
         <div class="ve-mobile-menu" id="ve-mobile-menu">
             <ul>
@@ -64,7 +70,7 @@
         <div class="ve-page-hero-overlay"></div>
         <div class="container ve-page-hero-content">
             <span class="ve-section-tag">What We Offer</span>
-            <h1>Comprehensive <span>IT Services &amp; Supplies</span></h1>
+            <h1 data-i18n-html="services-hero-title">Comprehensive <span>IT Services &amp; Supplies</span></h1>
             <nav aria-label="breadcrumb"><ol class="ve-breadcrumb"><li><a href="index.html">Home</a></li><li class="active">Services</li></ol></nav>
         </div>
     </section>
@@ -73,7 +79,7 @@
         <div class="container">
             <div class="ve-section-header text-center">
                 <span class="ve-section-tag">Our Core Offerings</span>
-                <h2>End-to-End Solutions for <span>Modern Infrastructure</span></h2>
+                <h2 data-i18n-html="services-core-title">End-to-End Solutions for <span>Modern Infrastructure</span></h2>
                 <p>From initial office networking and hardware procurement to 24/7 AMC support and maintenance.</p>
             </div>
             <div class="ve-services-grid">
@@ -121,7 +127,7 @@
         <div class="container">
             <div class="ve-section-header text-center">
                 <span class="ve-section-tag">Our Workflow</span>
-                <h2>How We Deliver <span>Excellence</span></h2>
+                <h2 data-i18n-html="services-workflow-title">How We Deliver <span>Excellence</span></h2>
             </div>
             <div class="ve-process-grid">
                 <div class="ve-process-step wow fadeInUp" data-wow-delay="100ms">
@@ -156,8 +162,8 @@
             <div class="row align-items-start">
                 <div class="col-12 col-lg-5 wow fadeInLeft" data-wow-delay="100ms">
                     <span class="ve-section-tag">Common Questions</span>
-                    <h2>Frequently Asked <span>Questions</span></h2>
-                    <p>Need custom requirements or on-site inspections? <a href="contact.html" style="color:var(--ve-gold);">Contact our engineers</a> and we will assist promptly.</p>
+                    <h2 data-i18n-html="services-faq-title">Frequently Asked <span>Questions</span></h2>
+                    <p data-i18n-html="services-faq-desc">Need custom requirements or on-site inspections? <a href="contact.html" style="color:var(--ve-gold);">Contact our engineers</a> and we will assist promptly.</p>
                     <a href="contact.html" class="ve-btn-primary mt-30">Inquire Now</a>
                 </div>
                 <div class="col-12 col-lg-7 wow fadeInRight" data-wow-delay="200ms">
@@ -189,7 +195,7 @@
         <div class="container ve-cta-content">
             <div class="row align-items-center">
                 <div class="col-12 col-lg-8">
-                    <h2>Upgrade Your Office <span>Technology Infrastructure</span></h2>
+                    <h2 data-i18n-html="services-cta-title">Upgrade Your Office <span>Technology Infrastructure</span></h2>
                     <p>Request a free site assessment and quotation from Reliance Infotech today.</p>
                 </div>
                 <div class="col-12 col-lg-4 text-lg-right">
@@ -203,7 +209,7 @@
     <section class="ve-section ve-clients-section">
         <div class="container">
             <div class="ve-section-header text-center">
-                <h2 class="ve-clients-title"><span class="text-danger-red">Who Love</span> Our Service</h2>
+                <h2 class="ve-clients-title" data-i18n-html="clients-title"><span class="text-danger-red">Who Love</span> Our Service</h2>
                 <p>Trusted by leading institutions, corporations, colleges, and commercial enterprises across Nepal.</p>
             </div>
             <div class="ve-clients-slider-wrap">
@@ -295,6 +301,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
     <script src="js/firebase-config.js"></script>
+    <script src="js/i18n.js"></script>
     <script src="js/cms-bridge.js"></script>
     <script src="js/app.js"></script>
 </body>

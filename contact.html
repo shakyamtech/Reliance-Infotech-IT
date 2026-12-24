@@ -9,7 +9,7 @@
     <!-- Preconnect for Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
     <link rel="icon" type="image/x-icon" href="img/core-img/favicon.ico">
     <link rel="apple-touch-icon" href="img/core-img/favicon.png">
     <link rel="stylesheet" href="style.css">
@@ -46,8 +46,14 @@
                     <li><a href="contact.html" class="active">Contact</a></li>
                 </ul>
             </nav>
-            <div class="ve-nav-cta"><a href="contact.html" class="ve-cta-btn">Get a Quote <i class="fa fa-arrow-right"></i></a></div>
-            <button class="ve-toggler" id="ve-toggle"><span></span><span></span><span></span></button>
+            <div class="ve-nav-actions">
+                <button type="button" class="ve-lang-toggle" aria-label="Switch language">
+                    <span class="ve-lang-opt active" data-lang-opt="en">EN</span>
+                    <span class="ve-lang-opt" data-lang-opt="ne">ने</span>
+                </button>
+                <div class="ve-nav-cta"><a href="contact.html" class="ve-cta-btn">Get a Quote <i class="fa fa-arrow-right"></i></a></div>
+                <button class="ve-toggler" id="ve-toggle"><span></span><span></span><span></span></button>
+            </div>
         </div>
         <div class="ve-mobile-menu" id="ve-mobile-menu">
             <ul>
@@ -64,7 +70,7 @@
         <div class="ve-page-hero-overlay"></div>
         <div class="container ve-page-hero-content">
             <span class="ve-section-tag">Get In Touch</span>
-            <h1>Let's Discuss Your <span>IT Requirements</span></h1>
+            <h1 data-i18n-html="contact-hero-title">Let's Discuss Your <span>IT Requirements</span></h1>
             <nav aria-label="breadcrumb"><ol class="ve-breadcrumb"><li><a href="index.html">Home</a></li><li class="active">Contact</li></ol></nav>
         </div>
     </section>
@@ -72,9 +78,9 @@
     <section class="ve-contact-cards-section">
         <div class="container">
             <div class="ve-contact-cards-grid">
-                <div class="ve-contact-info-card wow fadeInUp" data-wow-delay="100ms"><div class="ve-ci-icon"><i class="fa fa-map-marker"></i></div><h5>Visit Our Office</h5><p>Putalisadak, Kathmandu, Nepal<br><small>Opposite of Star Mall</small></p></div>
-                <div class="ve-contact-info-card wow fadeInUp" data-wow-delay="250ms"><div class="ve-ci-icon"><i class="fa fa-phone"></i></div><h5>Call Us</h5><p>01-5367867 / +977-9851185782<br><small>Sun–Fri, 9:30am – 6:00pm</small></p></div>
-                <div class="ve-contact-info-card wow fadeInUp" data-wow-delay="400ms"><div class="ve-ci-icon"><i class="fa fa-envelope"></i></div><h5>Email Us</h5><p>info@relianceit.com.np<br><small>Quick quotation within 4 hours</small></p></div>
+                <div class="ve-contact-info-card wow fadeInUp" data-wow-delay="100ms"><div class="ve-ci-icon"><i class="fa fa-map-marker"></i></div><h5>Visit Our Office</h5><p data-i18n-html="contact-addr-card">Putalisadak, Kathmandu, Nepal<br><small>Opposite of Star Mall</small></p></div>
+                <div class="ve-contact-info-card wow fadeInUp" data-wow-delay="250ms"><div class="ve-ci-icon"><i class="fa fa-phone"></i></div><h5>Call Us</h5><p data-i18n-html="contact-phone-card">01-5367867 / +977-9851185782<br><small>Sun–Fri, 9:30am – 6:00pm</small></p></div>
+                <div class="ve-contact-info-card wow fadeInUp" data-wow-delay="400ms"><div class="ve-ci-icon"><i class="fa fa-envelope"></i></div><h5>Email Us</h5><p data-i18n-html="contact-email-card">info@relianceit.com.np<br><small>Quick quotation within 4 hours</small></p></div>
             </div>
         </div>
     </section>
@@ -85,7 +91,7 @@
                 <div class="col-12 col-lg-7 wow fadeInLeft" data-wow-delay="100ms">
                     <div class="ve-contact-form-wrap">
                         <span class="ve-section-tag">Direct Inquiry</span>
-                        <h2>Request a <span>Price Quote or Site Visit</span></h2>
+                        <h2 data-i18n-html="contact-form-title">Request a <span>Price Quote or Site Visit</span></h2>
                         <p>Fill out the form below and our technical team will reach out with a customized hardware or service estimate.</p>
                         <form class="ve-contact-form" action="#" method="post">
                             <div class="ve-form-row">
@@ -157,7 +163,7 @@
     <section class="ve-section ve-clients-section">
         <div class="container">
             <div class="ve-section-header text-center">
-                <h2 class="ve-clients-title"><span class="text-danger-red">Who Love</span> Our Service</h2>
+                <h2 class="ve-clients-title" data-i18n-html="clients-title"><span class="text-danger-red">Who Love</span> Our Service</h2>
                 <p>Trusted by leading institutions, corporations, colleges, and commercial enterprises across Nepal.</p>
             </div>
             <div class="ve-clients-slider-wrap">
@@ -249,6 +255,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
     <script src="js/firebase-config.js?v=2.1"></script>
+    <script src="js/i18n.js"></script>
     <script src="js/cms-bridge.js?v=2.1"></script>
     <script src="js/app.js?v=2.1"></script>
 </body>

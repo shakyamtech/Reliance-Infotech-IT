@@ -1341,4 +1341,118 @@ body { padding-top:0; }
   margin-bottom: 0;
 }
 
+/* ============================================================
+   BILINGUAL (EN / ने) LANGUAGE TOGGLE & NEPALI TYPOGRAPHY
+   ============================================================ */
+.ve-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ve-lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+  cursor: pointer;
+  user-select: none;
+  transition: var(--ve-trans);
+  flex-shrink: 0;
+}
+.ve-lang-toggle:hover {
+  border-color: rgba(212,160,23,0.65);
+  background: rgba(255,255,255,0.12);
+}
+.ve-lang-opt {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-family: 'Nunito', 'Noto Sans Devanagari', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  line-height: 1.1;
+  color: rgba(255,255,255,0.78);
+  transition: all 0.25s ease;
+}
+.ve-lang-opt.active {
+  background: var(--ve-gold);
+  color: var(--ve-dark);
+  box-shadow: 0 2px 8px rgba(212,160,23,0.35);
+}
+
+/* Mobile menu language row */
+.ve-mobile-lang-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 28px 16px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.ve-mobile-lang-label {
+  color: rgba(255,255,255,0.68);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'DM Sans', 'Noto Sans Devanagari', sans-serif;
+}
+
+/* Clean Devanagari typography when Nepali is active */
+html[lang="ne"] body,
+html.lang-ne body {
+  font-family: 'Noto Sans Devanagari', 'DM Sans', sans-serif;
+  line-height: 1.75;
+}
+html[lang="ne"] h1,
+html[lang="ne"] h2,
+html[lang="ne"] h3,
+html[lang="ne"] h4,
+html[lang="ne"] h5,
+html[lang="ne"] h6,
+html.lang-ne h1,
+html.lang-ne h2,
+html.lang-ne h3,
+html.lang-ne h4,
+html.lang-ne h5,
+html.lang-ne h6 {
+  font-family: 'Noto Sans Devanagari', 'Nunito', sans-serif;
+  line-height: 1.32;
+}
+html[lang="ne"] .ve-hero-left h1 {
+  font-size: 52px;
+  line-height: 1.25;
+}
+html[lang="ne"] .ve-nav ul li a {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 11px;
+}
+
+@media (max-width: 991px) {
+  .ve-nav-actions {
+    gap: 10px;
+  }
+  .ve-nav-cta {
+    display: none;
+  }
+  .ve-lang-toggle .ve-lang-opt {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+  html[lang="ne"] .ve-hero-left h1 {
+    font-size: 38px;
+  }
+}
+
+@media (max-width: 575px) {
+  .ve-nav-wrap {
+    padding: 0 16px;
+  }
+  html[lang="ne"] .ve-hero-left h1 {
+    font-size: 32px;
+  }
+}
+
 

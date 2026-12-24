@@ -9,7 +9,7 @@
     <!-- Preconnect for Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
     <link rel="icon" type="image/x-icon" href="img/core-img/favicon.ico">
     <link rel="apple-touch-icon" href="img/core-img/favicon.png">
     <link rel="stylesheet" href="style.css">
@@ -44,8 +44,14 @@
                 <li><a href="post.html" class="active">Insights</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul></nav>
-            <div class="ve-nav-cta"><a href="contact.html" class="ve-cta-btn">Get a Quote <i class="fa fa-arrow-right"></i></a></div>
-            <button class="ve-toggler" id="ve-toggle"><span></span><span></span><span></span></button>
+            <div class="ve-nav-actions">
+                <button type="button" class="ve-lang-toggle" aria-label="Switch language">
+                    <span class="ve-lang-opt active" data-lang-opt="en">EN</span>
+                    <span class="ve-lang-opt" data-lang-opt="ne">ने</span>
+                </button>
+                <div class="ve-nav-cta"><a href="contact.html" class="ve-cta-btn">Get a Quote <i class="fa fa-arrow-right"></i></a></div>
+                <button class="ve-toggler" id="ve-toggle"><span></span><span></span><span></span></button>
+            </div>
         </div>
         <div class="ve-mobile-menu" id="ve-mobile-menu"><ul>
             <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
@@ -57,7 +63,7 @@
         <div class="ve-page-hero-overlay"></div>
         <div class="container ve-page-hero-content">
             <span class="ve-section-tag">Knowledge Hub</span>
-            <h1>Technology <span>Insights &amp; Guides</span></h1>
+            <h1 data-i18n-html="post-hero-title">Technology <span>Insights &amp; Guides</span></h1>
             <nav aria-label="breadcrumb"><ol class="ve-breadcrumb"><li><a href="index.html">Home</a></li><li><a href="post.html">Insights</a></li><li class="active">Page 2</li></ol></nav>
         </div>
     </section>
@@ -173,7 +179,7 @@
     <section class="ve-section ve-clients-section">
         <div class="container">
             <div class="ve-section-header text-center">
-                <h2 class="ve-clients-title"><span class="text-danger-red">Who Love</span> Our Service</h2>
+                <h2 class="ve-clients-title" data-i18n-html="clients-title"><span class="text-danger-red">Who Love</span> Our Service</h2>
                 <p>Trusted by leading institutions, corporations, colleges, and commercial enterprises across Nepal.</p>
             </div>
             <div class="ve-clients-slider-wrap">
@@ -255,6 +261,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
     <script src="js/firebase-config.js"></script>
+    <script src="js/i18n.js"></script>
     <script src="js/cms-bridge.js"></script>
     <script src="js/app.js"></script>
 </body></html>
