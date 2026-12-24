@@ -508,7 +508,10 @@ h1,h2,h3,h4,h5,h6 { font-family: 'Nunito', sans-serif; color: var(--ve-dark); }
 /* ============================================================
    SERVICES GRID
    ============================================================ */
-.ve-services-section { background: var(--ve-light); }
+.ve-services-section {
+  background: var(--ve-light);
+  padding-top: 44px;
+}
 .ve-services-grid {
   display:grid; grid-template-columns:repeat(3, 1fr);
   gap:28px;
@@ -2329,6 +2332,7 @@ html[lang="ne"] .ve-qpkg-kicker {
    ============================================================ */
 .ve-md-section {
   background: var(--ve-light);
+  padding: 68px 0 32px;
 }
 .ve-md-card {
   background: #ffffff;
