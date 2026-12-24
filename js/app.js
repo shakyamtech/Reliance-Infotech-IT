@@ -97,3 +97,43 @@ document.addEventListener('click', function(e) {
         });
     }
 });
+
+// Interactive Smartboard Spotlight Carousel
+(function() {
+    var box = document.querySelector('.ve-sb-visual');
+    if (!box) return;
+    var slides = box.querySelectorAll('.ve-sb-slide');
+    var dots = box.querySelectorAll('.ve-sb-dot');
+    var prevBtn = box.querySelector('.ve-sb-prev');
+    var nextBtn = box.querySelector('.ve-sb-next');
+    if (slides.length <= 1) return;
+
+    var current = 0;
+    var timer = null;
+
+    function showSlide(idx) {
+        current = (idx + slides.length) % slides.length;
+        slides.forEach(function(s, i) { s.classList.toggle('active', i === current); });
+        dots.forEach(function(d, i) { d.classList.toggle('active', i === current); });
+    }
+
+    function startAuto() {
+        stopAuto();
+        timer = setInterval(function() { showSlide(current + 1); }, 4200);
+    }
+
+    function stopAuto() {
+        if (timer) { clearInterval(timer); timer = null; }
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', function() { showSlide(current - 1); startAuto(); });
+    if (nextBtn) nextBtn.addEventListener('click', function() { showSlide(current + 1); startAuto(); });
+    dots.forEach(function(d, i) {
+        d.addEventListener('click', function() { showSlide(i); startAuto(); });
+    });
+
+    box.addEventListener('mouseenter', stopAuto);
+    box.addEventListener('mouseleave', startAuto);
+
+    startAuto();
+})();

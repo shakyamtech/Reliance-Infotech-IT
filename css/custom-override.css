@@ -1728,18 +1728,86 @@ html[lang="ne"] .ve-testi-badge {
   overflow: hidden;
   border: 2px solid rgba(212,160,23,0.35);
   box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  background: #0d1b2a;
 }
-.ve-sb-img {
+.ve-sb-carousel {
+  position: relative;
   width: 100%;
   height: 410px;
+  overflow: hidden;
+}
+.ve-sb-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   background-size: cover;
   background-position: center;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 0.8s ease, transform 4.5s ease;
+  pointer-events: none;
+}
+.ve-sb-slide.active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+  z-index: 1;
+}
+.ve-sb-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.28);
+  background: rgba(13,27,42,0.72);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(6px);
+}
+.ve-sb-nav:hover {
+  background: var(--ve-gold);
+  color: var(--ve-dark);
+  border-color: var(--ve-gold);
+}
+.ve-sb-prev { left: 14px; }
+.ve-sb-next { right: 14px; }
+.ve-sb-dots {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ve-sb-dot {
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+  border: none;
+  background: rgba(255,255,255,0.4);
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+.ve-sb-dot.active {
+  width: 30px;
+  background: var(--ve-gold);
 }
 .ve-sb-badge-float {
   position: absolute;
   bottom: 18px;
   left: 18px;
   right: 18px;
+  z-index: 4;
   background: rgba(13,27,42,0.92);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(212,160,23,0.4);
@@ -1876,7 +1944,7 @@ html[lang="ne"] .ve-testi-badge {
   .ve-smartboard-content h2 {
     font-size: 30px;
   }
-  .ve-sb-img {
+  .ve-sb-carousel {
     height: 320px;
   }
 }
