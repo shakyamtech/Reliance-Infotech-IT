@@ -50,7 +50,7 @@
     'quote-pkg-title': 'प्याकेज छान्नुहोस् वा <span>आफ्नै कोटेशन सूची बनाउनुहोस्</span>',
     'contact-form-title': '<span>मूल्य उद्धरण वा साइट भिजिट</span> अनुरोध गर्नुहोस्',
     'contact-addr-card': 'पुतलीसडक, काठमाडौं, नेपाल<br><small>स्टार मलको ठीक अपोजिट</small>',
-    'contact-phone-card': '०१-५३६७८६७ / +९७७-९८५११८५७८२<br><small>आइत–शुक्र, बिहान ९:३० – बेलुका ६:००</small>',
+    'contact-phone-card': '०१-५३६७८६७ / ०१-५३४३७१८<br><small>आइत–शुक्र, बिहान ९:३० – बेलुका ६:००</small>',
     'contact-email-card': 'info@relianceit.com.np<br><small>४ घण्टाभित्र छिटो कोटेशन</small>',
 
     // --- post.html / post-2.html ---
@@ -293,7 +293,7 @@
     'Get In Touch': 'सम्पर्क गर्नुहोस्',
     'Putalisadak, Kathmandu, Nepal (Opposite Star Mall)': 'पुतलीसडक, काठमाडौं, नेपाल (स्टार मलको अपोजिट)',
     'Putalisadak, Kathmandu': 'पुतलीसडक, काठमाडौं',
-    '01-5367867 / +977-9851185782': '०१-५३६७८६७ / +९७७-९८५११८५७८२',
+    '01-5367867 / 01-5343718': '०१-५३६७८६७ / ०१-५३४३७१८',
     'Sun–Fri, 9:30am – 6:00pm': 'आइत–शुक्र, बिहान ९:३० – बेलुका ६:००',
     'Privacy Policy': 'गोपनीयता नीति',
     'Terms of Service': 'सेवाका सर्तहरू',
