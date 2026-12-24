@@ -758,6 +758,14 @@
       if (targetNav) targetNav.classList.add('active');
       if (targetPanel) targetPanel.classList.add('active');
 
+      // Persist active tab across refreshes (sessionStorage + URL hash)
+      try {
+        sessionStorage.setItem('Reliance_Admin_ActiveTab', tabName);
+        if (window.location.hash !== '#' + tabName) {
+          history.replaceState(null, '', '#' + tabName);
+        }
+      } catch(e) {}
+
       // Close mobile sidebar
       document.getElementById('admSidebar')?.classList.remove('open');
 
@@ -1840,5 +1848,12 @@
   document.addEventListener('DOMContentLoaded', function() {
     loadData();
     initRealtimeCloudListener();
+    try {
+      var hashTab = (window.location.hash || '').replace(/^#/, '');
+      var savedTab = hashTab || sessionStorage.getItem('Reliance_Admin_ActiveTab') || '';
+      if (savedTab && document.getElementById('tab-' + savedTab)) {
+        window.AdminCMS.switchTab(savedTab);
+      }
+    } catch(e) {}
   });
 })();
