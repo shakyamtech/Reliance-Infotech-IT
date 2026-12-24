@@ -172,3 +172,120 @@ document.addEventListener('click', function(e) {
 
     start();
 })();
+
+// Package-Wise Quote Cards & Custom Checklist Estimator (contact.html)
+(function() {
+    var pkgCards = document.querySelectorAll('.ve-qpkg-card');
+    var formSection = document.getElementById('quote-form');
+    var subjectEl = document.getElementById('contactSubject');
+    var messageEl = document.getElementById('contactMessage');
+    var applyBtn = document.getElementById('estApplyBtn');
+    var summaryEl = document.getElementById('estSummary');
+    var orgEl = document.getElementById('estOrgType');
+    var estItems = document.querySelectorAll('.ve-est-item');
+
+    function scrollToForm() {
+        if (formSection) {
+            formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setTimeout(function() {
+                var nameInput = document.getElementById('contactName');
+                if (nameInput) nameInput.focus();
+            }, 600);
+        }
+    }
+
+    // One-click package selection
+    pkgCards.forEach(function(card) {
+        var btn = card.querySelector('.ve-qpkg-btn');
+        if (!btn) return;
+        btn.addEventListener('click', function() {
+            pkgCards.forEach(function(c) { c.classList.remove('selected'); });
+            card.classList.add('selected');
+
+            var subj = card.getAttribute('data-pkg-subject') || '';
+            var detail = card.getAttribute('data-pkg-detail') || '';
+            if (subjectEl && subj) {
+                for (var i = 0; i < subjectEl.options.length; i++) {
+                    if (subjectEl.options[i].value === subj) {
+                        subjectEl.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+            if (messageEl && detail) {
+                messageEl.value = detail;
+            }
+            scrollToForm();
+        });
+    });
+
+    // Checklist state & live summary
+    function updateChecklistSummary() {
+        if (!summaryEl) return;
+        var selected = [];
+        estItems.forEach(function(item) {
+            var chk = item.querySelector('.ve-est-check');
+            var qty = item.querySelector('.ve-est-qty');
+            var isChecked = chk && chk.checked;
+            item.classList.toggle('checked', isChecked);
+            if (isChecked) {
+                var q = Math.max(1, parseInt(qty ? qty.value : '1', 10) || 1);
+                selected.push(chk.value + ' x ' + q);
+            }
+        });
+        var isNe = window.RelianceI18n && window.RelianceI18n.getLang() === 'ne';
+        if (selected.length === 0) {
+            summaryEl.textContent = isNe
+                ? 'कोटेशन सूची बनाउन माथिबाट सामान छान्नुहोस्।'
+                : 'Select items above to build your quotation list.';
+        } else {
+            summaryEl.textContent = isNe
+                ? 'छानिएका सामग्री (' + selected.length + '): ' + selected.join(', ')
+                : 'Selected (' + selected.length + '): ' + selected.join(', ');
+        }
+        return selected;
+    }
+
+    estItems.forEach(function(item) {
+        var chk = item.querySelector('.ve-est-check');
+        var qty = item.querySelector('.ve-est-qty');
+        if (chk) chk.addEventListener('change', updateChecklistSummary);
+        if (qty) {
+            qty.addEventListener('click', function(e) { e.stopPropagation(); });
+            qty.addEventListener('input', function() {
+                if (chk && !chk.checked) chk.checked = true;
+                updateChecklistSummary();
+            });
+        }
+    });
+
+    if (applyBtn) {
+        applyBtn.addEventListener('click', function() {
+            var selected = updateChecklistSummary() || [];
+            if (selected.length === 0) {
+                var isNe = window.RelianceI18n && window.RelianceI18n.getLang() === 'ne';
+                alert(isNe ? 'कृपया पहिला कम्तीमा एक सामग्री छान्नुहोस्।' : 'Please tick at least one item to add to your quote.');
+                return;
+            }
+            var org = orgEl ? orgEl.value : 'Organization';
+            var lines = [
+                'Custom Quotation Request',
+                'Organization Type: ' + org,
+                'Required Items:'
+            ];
+            selected.forEach(function(s) { lines.push('- ' + s); });
+            lines.push('');
+            lines.push('Additional notes / location / preferred brands: ');
+
+            if (subjectEl) {
+                subjectEl.value = 'Hardware & Laptop Bulk Procurement';
+            }
+            if (messageEl) {
+                messageEl.value = lines.join('\n');
+            }
+            scrollToForm();
+        });
+    }
+
+    window.addEventListener('reliance:langchange', updateChecklistSummary);
+})();
