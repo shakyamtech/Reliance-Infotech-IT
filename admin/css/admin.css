@@ -315,6 +315,7 @@ a:hover {
 }
 
 .adm-sidebar-brand {
+  position: relative;
   height: 76px;
   display: flex;
   align-items: center;
@@ -1041,8 +1042,31 @@ html[data-theme="warm-ivory"] .adm-toast span {
   .adm-sidebar.open {
     transform: translateX(0);
   }
+  .adm-sidebar-brand {
+    justify-content: flex-start;
+    padding: 0 52px 0 18px;
+  }
+  .adm-sidebar-brand img {
+    max-width: 150px;
+  }
   .adm-sidebar-close {
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    color: #e2e8f0;
+    cursor: pointer;
+    z-index: 2;
+  }
+  .adm-sidebar-close:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
   }
   .adm-main {
     margin-left: 0;
