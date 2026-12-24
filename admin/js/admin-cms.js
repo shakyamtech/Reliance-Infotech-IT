@@ -446,6 +446,35 @@
   }
 
   // Website Color Theme Picker
+  // Top-Right Admin Profile Dropdown Toggle
+  (function() {
+    var menu = document.getElementById('admProfileMenu');
+    var btn = document.getElementById('admProfileBtn');
+    if (menu && btn) {
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        var isOpen = menu.classList.toggle('open');
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+      document.addEventListener('click', function(e) {
+        if (!e.target.closest('#admProfileMenu')) {
+          menu.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          menu.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+          ['aboutAppModal', 'helpSupportModal'].forEach(function(id) {
+            var m = document.getElementById(id);
+            if (m) m.classList.remove('open');
+          });
+        }
+      });
+    }
+  })();
+
   function renderThemePicker(activeTheme) {
     var theme = activeTheme || 'navy';
     document.querySelectorAll('#themePickerGrid .adm-theme-card').forEach(function(card) {
@@ -578,6 +607,34 @@
     openModal: function(modalId) {
       var modal = document.getElementById(modalId);
       if (modal) modal.classList.add('open');
+    },
+    openModal: function(modalId) {
+      var modal = document.getElementById(modalId);
+      if (modal) modal.classList.add('open');
+    },
+    openProfileSettings: function() {
+      var menu = document.getElementById('admProfileMenu');
+      if (menu) menu.classList.remove('open');
+      this.switchTab('settings');
+    },
+    openThemeSettings: function() {
+      var menu = document.getElementById('admProfileMenu');
+      if (menu) menu.classList.remove('open');
+      this.switchTab('settings');
+      setTimeout(function() {
+        var grid = document.getElementById('themePickerGrid');
+        if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 150);
+    },
+    openAboutApp: function() {
+      var menu = document.getElementById('admProfileMenu');
+      if (menu) menu.classList.remove('open');
+      this.openModal('aboutAppModal');
+    },
+    openHelpSupport: function() {
+      var menu = document.getElementById('admProfileMenu');
+      if (menu) menu.classList.remove('open');
+      this.openModal('helpSupportModal');
     },
     closeModal: function(modalId) {
       var modal = document.getElementById(modalId);

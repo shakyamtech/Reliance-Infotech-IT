@@ -92,15 +92,9 @@
             </div>
 
             <div class="adm-sidebar-footer">
-                <div class="adm-user-snippet">
-                    <div class="adm-user-avatar">SP</div>
-                    <div>
-                        <div class="adm-user-name">Sushil Poudel</div>
-                        <div class="adm-user-role">Administrator</div>
-                    </div>
-                </div>
-                <button class="adm-btn-logout" onclick="AdminAuth.logout()" title="Sign Out">
-                    <i class="fa fa-sign-out"></i>
+                <button type="button" class="adm-version-chip" onclick="AdminCMS.openModal('aboutAppModal')" title="View About App &amp; Full Changelog">
+                    <i class="fa fa-info-circle"></i>
+                    <span>Reliance CMS <strong>v2.4.0</strong></span>
                 </button>
             </div>
         </aside>
@@ -122,6 +116,40 @@
                     <a href="../index.html" target="_blank" class="adm-btn-live">
                         <i class="fa fa-external-link"></i> <span>View Live Site</span>
                     </a>
+
+                    <!-- Profile Corner Menu -->
+                    <div class="adm-profile-menu" id="admProfileMenu">
+                        <button type="button" class="adm-profile-trigger" id="admProfileBtn" aria-expanded="false" aria-haspopup="true">
+                            <span class="adm-profile-avatar">SC</span>
+                            <span class="adm-profile-meta">
+                                <strong>Sushil Chandra Paudel</strong>
+                                <small>Administrator</small>
+                            </span>
+                            <i class="fa fa-angle-down adm-profile-caret"></i>
+                        </button>
+                        <div class="adm-profile-dropdown" id="admProfileDropdown" role="menu">
+                            <div class="adm-pd-head">
+                                <strong>Sushil Chandra Paudel</strong>
+                                <span>admin@relianceinfotech.com.np</span>
+                            </div>
+                            <button type="button" class="adm-pd-item" onclick="AdminCMS.openProfileSettings()">
+                                <i class="fa fa-user-circle"></i> Profile Settings
+                            </button>
+                            <button type="button" class="adm-pd-item" onclick="AdminCMS.openThemeSettings()">
+                                <i class="fa fa-paint-brush"></i> Website Theme
+                            </button>
+                            <button type="button" class="adm-pd-item" onclick="AdminCMS.openAboutApp()">
+                                <i class="fa fa-info-circle"></i> About App &amp; Log
+                            </button>
+                            <button type="button" class="adm-pd-item" onclick="AdminCMS.openHelpSupport()">
+                                <i class="fa fa-question-circle"></i> Help &amp; Support
+                            </button>
+                            <div class="adm-pd-sep"></div>
+                            <button type="button" class="adm-pd-item adm-pd-exit" onclick="AdminAuth.logout()">
+                                <i class="fa fa-sign-out"></i> Exit / Sign Out
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </header>
 
@@ -1232,6 +1260,152 @@
                 <button type="button" class="adm-btn-action" id="confirmModalActionBtn" style="flex: 1; background: #ef4444; border-color: #ef4444; padding: 10px;">
                     <i class="fa fa-trash"></i> Delete
                 </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. About App & Complete Development Log Modal (Scrollable) -->
+    <div class="adm-modal-backdrop" id="aboutAppModal">
+        <div class="adm-modal adm-modal-lg adm-about-modal">
+            <div class="adm-about-header">
+                <div class="adm-about-brand">
+                    <img src="../img/core-img/logo.jpg" alt="Reliance Infotech Logo">
+                    <div>
+                        <h4>Reliance Infotech <span>CMS Portal</span></h4>
+                        <p>Official Website &amp; Management System · <strong>v2.4.0</strong></p>
+                    </div>
+                </div>
+                <button type="button" class="adm-modal-close" onclick="AdminCMS.closeModal('aboutAppModal')" aria-label="Close"><i class="fa fa-times"></i></button>
+            </div>
+
+            <div class="adm-about-stats">
+                <div class="adm-about-stat"><strong>v2.4.0</strong><span>Current Version</span></div>
+                <div class="adm-about-stat"><strong>94+</strong><span>Total Updates</span></div>
+                <div class="adm-about-stat"><strong>10 Pages</strong><span>Bilingual (EN / ने)</span></div>
+                <div class="adm-about-stat"><strong>4 Themes</strong><span>Live Switchable</span></div>
+            </div>
+
+            <div class="adm-changelog-scroll" id="aboutChangelogScroll">
+                <!-- Dec 24, 2026 -->
+                <div class="adm-cl-group">
+                    <div class="adm-cl-date"><span class="adm-cl-ver">v2.4.0</span> December 24, 2026 — Major Upgrade &amp; Launch Polish</div>
+                    <ul class="adm-cl-list">
+                        <li><code>65dcd16</code> Always send WhatsApp automation messages in Nepali across all pages.</li>
+                        <li><code>1d3f1e3</code> Added WhatsApp pre-filled message automation + 1-click inquiry forward button.</li>
+                        <li><code>22a048e</code> Disabled preloader for instant zero-delay page-to-page navigation.</li>
+                        <li><code>ad4966a</code> Replaced crowded banner with clean architectural workspace photo &amp; fixed light-theme banner contrast.</li>
+                        <li><code>33f5859</code> Refined hero copy to sound crisp, concise, and natural in English &amp; Nepali.</li>
+                        <li><code>342149f</code> Removed Connect With Our Team button and tightened MD message card spacing.</li>
+                        <li><code>25517e8</code> Removed GitHub icon links from footer &amp; contact social sections.</li>
+                        <li><code>6b30985</code> Temporarily hid hero Request Official Quote button.</li>
+                        <li><code>c94469b</code> Fixed icon contrast &amp; accent matching across all 4 color themes.</li>
+                        <li><code>27a5094</code> Removed left white fade overlay from hero images on light themes.</li>
+                        <li><code>b86bfcd</code> Enlarged navbar &amp; footer logos and shifted right for balance on desktop.</li>
+                        <li><code>558271b</code> Replaced +977-9851185782 with 01-5343718 across all 10 pages, i18n &amp; SEO schema.</li>
+                        <li><code>d8887f8</code> Added live Website Color Theme Switcher (Navy, Corporate Light, Royal Blue, Warm Ivory) inside Admin Settings.</li>
+                        <li><code>89e967b</code> Removed top info bar and restored 72px header offset (<code>6bd9e84</code> fixed 14" laptop overlap).</li>
+                        <li><code>37199ab</code> Generated candid non-eye-contact working photo for hero first slide.</li>
+                        <li><code>4900256</code> Generated realistic hardware photos for all 7 service cards (Computers/Printers, CCTV/Biometrics, Firewall, NAS).</li>
+                        <li><code>a6a0874</code> Added anchor links &amp; gold target glow for Services dropdown items.</li>
+                        <li><code>fcee2d0</code> Built dedicated spacious <code>quote.html</code> with 3-col package cards &amp; custom checklist estimator; linked all CTAs (<code>aa63010</code>).</li>
+                        <li><code>a15128f</code> Generated clean candid Nepali office coordinator photo for Why Us section.</li>
+                        <li><code>5131e8a</code> Added auto-sliding documentary hero showcase with new Cat6 server cabling photo.</li>
+                        <li><code>9b989ce</code> Removed yellow hover underline from navbar links.</li>
+                        <li><code>75a71c2</code> Cleaned hero right panel (removed sticker, blended seam, anchored 24/7 support bar).</li>
+                        <li><code>0b02a1e</code> Added auto-sliding Interactive Smartboard carousel with classroom &amp; boardroom images.</li>
+                        <li><code>c3a01de</code> Fixed vertical navbar dropdowns &amp; added Smartboards + MD's Message menu items.</li>
+                        <li><code>ecf298f</code> Replaced MD portrait with real photo of Sushil Chandra Paudel.</li>
+                        <li><code>64b8d3e</code> Removed AI-style pill badges, enriched hero copy, fitted marquee above the fold.</li>
+                        <li><code>03f016b</code> Added Pvt. Ltd. positioning, Smartboard spotlight, MD speech, SEO JSON-LD, <code>sitemap.xml</code> &amp; <code>robots.txt</code>.</li>
+                        <li><code>d11e594</code> Built full bilingual English / नेपाली (EN | ने) toggle &amp; complete site translations.</li>
+                    </ul>
+                </div>
+
+                <!-- Sep 6-7, 2026 -->
+                <div class="adm-cl-group">
+                    <div class="adm-cl-date"><span class="adm-cl-ver">v2.3.0</span> September 6–7, 2026 — Solutions &amp; Performance</div>
+                    <ul class="adm-cl-list">
+                        <li><code>ff77327</code> Adjusted Why Us receptionist image width and layout spacing.</li>
+                        <li><code>b2407b8</code> Created dedicated <code>solutions.html</code> page with industry IT architectures &amp; Nepali banners.</li>
+                        <li><code>ed53ce5</code> Performance optimization: caching headers, lazy loading &amp; font preconnect (<code>c2fa6db</code>, <code>8c76766</code>).</li>
+                    </ul>
+                </div>
+
+                <!-- Sep 1, 2026 -->
+                <div class="adm-cl-group">
+                    <div class="adm-cl-date"><span class="adm-cl-ver">v2.2.0</span> September 1, 2026 — Cloud Sync &amp; Client Dispatches</div>
+                    <ul class="adm-cl-list">
+                        <li><code>f75e796</code> Retained local read status &amp; client edits during background sync (<code>75599b5</code>).</li>
+                        <li><code>f25f16b</code> Added sleek in-app confirmation modal for all delete actions.</li>
+                        <li><code>deddff1</code> Auto-convert inquiries into Clients &amp; Dispatches module.</li>
+                        <li><code>a67ee53</code> Built Clients &amp; Hardware Dispatches module with analytics &amp; printable delivery slip.</li>
+                        <li><code>ea21c57</code> Enabled bidirectional cloud sync for Hero, Services, Blog, Team, Reviews, Logos &amp; Settings.</li>
+                        <li><code>bdfb3c4</code> Integrated Firebase Cloud Firestore SDK with offline fallback (<code>9ad3e4b</code>, <code>82c8e76</code>).</li>
+                    </ul>
+                </div>
+
+                <!-- Aug 28, 2026 -->
+                <div class="adm-cl-group">
+                    <div class="adm-cl-date"><span class="adm-cl-ver">v2.1.0</span> August 28, 2026 — Admin Portal &amp; Mobile UX</div>
+                    <ul class="adm-cl-list">
+                        <li><code>edfcee3</code> Fixed root-relative asset paths for <code>/admin</code> cleanUrls on Firebase Hosting.</li>
+                        <li><code>8dc632b</code> Implemented complete Admin Portal, Login with eye toggle, Analytics Dashboard &amp; CMS backend.</li>
+                        <li><code>84a4ec5</code> Updated insight cards with dark navy brand gradient (<code>fb21c49</code>).</li>
+                        <li><code>bc256eb</code> Added smooth slide-down mobile menu with hamburger-to-X animation.</li>
+                        <li><code>e5f60a2</code> Fixed newsletter form &amp; mobile spacing across small screens (<code>5a902a8</code>, <code>6e5759d</code>).</li>
+                    </ul>
+                </div>
+
+                <!-- Aug 26-27, 2026 -->
+                <div class="adm-cl-group">
+                    <div class="adm-cl-date"><span class="adm-cl-ver">v1.0.0</span> August 26–27, 2026 — Initial Launch</div>
+                    <ul class="adm-cl-list">
+                        <li><code>200aab4</code> Improved mobile responsiveness across 480px, 767px, 991px &amp; 1199px breakpoints.</li>
+                        <li><code>5b7f53e</code> Added Insights Page 2 (<code>post-2.html</code>) with 6 Nepali IT guides.</li>
+                        <li><code>b4274de</code> Added Kathmandu CTA banner, Google Map embed (<code>db5159a</code>), and Client Logos carousel (<code>fd5ecfc</code>).</li>
+                        <li><code>0eb7e9d</code> Initial commit: Reliance Infotech website and core IT services.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="adm-modal-footer" style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:12px;color:#94a3b8;">Hosted on Firebase · <code>reliance-infotech.web.app</code></span>
+                <button type="button" class="adm-btn-secondary" onclick="AdminCMS.closeModal('aboutAppModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. Help & Support Modal -->
+    <div class="adm-modal-backdrop" id="helpSupportModal">
+        <div class="adm-modal" style="max-width:540px;">
+            <div class="adm-about-header" style="margin-bottom:16px;">
+                <div>
+                    <h4 style="margin:0;color:#fff;font-size:19px;"><i class="fa fa-question-circle" style="color:#d4a017;margin-right:8px;"></i>Help &amp; Support</h4>
+                    <p style="margin:4px 0 0;font-size:12.5px;color:#94a3b8;">Quick guide for managing Reliance Infotech Pvt. Ltd.</p>
+                </div>
+                <button type="button" class="adm-modal-close" onclick="AdminCMS.closeModal('helpSupportModal')" aria-label="Close"><i class="fa fa-times"></i></button>
+            </div>
+            <div class="adm-help-list">
+                <div class="adm-help-item">
+                    <strong><i class="fa fa-paint-brush"></i> Changing Website Theme</strong>
+                    <p>Open <em>Profile → Website Theme</em> to switch between Classic Dark Navy, Corporate Light, Bright Royal Blue, and Warm Ivory.</p>
+                </div>
+                <div class="adm-help-item">
+                    <strong><i class="fa fa-whatsapp"></i> Quote Inquiries &amp; WhatsApp</strong>
+                    <p>Visitors on <code>/quote</code> can pick packages or build a checklist. Inquiries save to Inbox and also include a 1-click Nepali WhatsApp send button.</p>
+                </div>
+                <div class="adm-help-item">
+                    <strong><i class="fa fa-cloud"></i> Real-Time Cloud Sync</strong>
+                    <p>To receive inquiries from other devices in this portal, paste your real <code>firebaseConfig</code> inside <em>Site Settings → Cloud Database</em>.</p>
+                </div>
+                <div class="adm-help-item">
+                    <strong><i class="fa fa-phone"></i> Office Contacts</strong>
+                    <p>Putalisadak, Kathmandu · <code>01-5367867 / 01-5343718</code> · <code>info@relianceit.com.np</code></p>
+                </div>
+            </div>
+            <div class="adm-modal-footer" style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end;">
+                <button type="button" class="adm-btn-secondary" onclick="AdminCMS.closeModal('helpSupportModal')">Close</button>
+                <button type="button" class="adm-btn-action" onclick="AdminCMS.closeModal('helpSupportModal');AdminCMS.openAboutApp();"><i class="fa fa-history"></i> View Changelog</button>
             </div>
         </div>
     </div>
