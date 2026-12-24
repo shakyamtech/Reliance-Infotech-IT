@@ -1302,41 +1302,71 @@ a:hover {
   color: #fca5a5;
 }
 
-/* Inline expandable Theme Submenu inside Profile Dropdown */
+/* Left-side Flyout Theme Submenu inside Profile Dropdown */
+.adm-pd-subwrap {
+  position: relative;
+}
 .adm-pd-theme-toggle span {
   flex: 1;
 }
 .adm-pd-subcaret {
   width: auto !important;
-  font-size: 13px !important;
-  opacity: 0.75;
-  transition: transform 0.2s ease;
+  font-size: 14px !important;
+  opacity: 0.7;
+  margin-right: -2px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
+.adm-pd-subwrap:hover .adm-pd-subcaret,
 .adm-pd-theme-toggle.open .adm-pd-subcaret {
-  transform: rotate(180deg);
+  opacity: 1;
+  transform: translateX(-2px);
 }
 .adm-pd-theme-sub {
-  display: none;
+  position: absolute;
+  top: -6px;
+  right: calc(100% + 12px);
+  min-width: 224px;
+  display: flex;
   flex-direction: column;
   gap: 3px;
-  padding: 6px;
-  margin: 2px 2px 6px;
-  border-radius: 8px;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
+  padding: 8px;
+  border-radius: 10px;
+  background: #0f1d2e;
+  border: 1px solid rgba(255,255,255,0.14);
+  border-top: 2px solid #d4a017;
+  box-shadow: 0 22px 50px rgba(0,0,0,0.48);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(8px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+  z-index: 2010;
 }
-.adm-pd-theme-sub.open {
-  display: flex;
+/* Invisible hover bridge so moving mouse left into the flyout never closes it */
+.adm-pd-theme-sub::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -14px;
+  width: 14px;
+  height: 100%;
+}
+.adm-pd-theme-sub.open,
+.adm-pd-subwrap:hover > .adm-pd-theme-sub {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0);
 }
 .adm-pd-theme-opt {
   width: 100%;
   background: transparent;
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: 7px;
   color: #cbd5e1;
   font-size: 12.5px;
   font-weight: 600;
-  padding: 7px 9px;
+  padding: 8px 10px;
   display: flex;
   align-items: center;
   gap: 9px;
@@ -1381,8 +1411,13 @@ a:hover {
 }
 html[data-theme="corporate-light"] .adm-pd-theme-sub,
 html[data-theme="warm-ivory"] .adm-pd-theme-sub {
-  background: rgba(15,23,42,0.03);
-  border-color: rgba(15,23,42,0.10);
+  background: #ffffff;
+  border-color: rgba(15,23,42,0.12);
+  border-top: 2px solid #c9930e;
+  box-shadow: 0 18px 42px rgba(15,23,42,0.16);
+}
+html[data-theme="corporate-light"] .adm-pd-theme-sub {
+  border-top-color: #0f4c81;
 }
 html[data-theme="corporate-light"] .adm-pd-theme-opt,
 html[data-theme="warm-ivory"] .adm-pd-theme-opt {
@@ -1412,6 +1447,25 @@ html[data-theme="warm-ivory"] .adm-pd-check {
 html[data-theme="corporate-light"] .adm-pd-dots i,
 html[data-theme="warm-ivory"] .adm-pd-dots i {
   border-color: rgba(15,23,42,0.18);
+}
+@media (max-width: 640px) {
+  .adm-pd-theme-sub {
+    position: static;
+    display: none;
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    box-shadow: none;
+    margin: 4px 2px 6px;
+    border-top-width: 1px;
+  }
+  .adm-pd-theme-sub::after {
+    display: none;
+  }
+  .adm-pd-theme-sub.open {
+    display: flex;
+  }
 }
 
 /* Plain Linkable Sidebar Version Text (no card/box) */

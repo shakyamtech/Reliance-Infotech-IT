@@ -8,7 +8,7 @@
 
     <link rel="icon" type="image/x-icon" href="/img/core-img/favicon.ico?v=2">
     <link rel="stylesheet" href="/css/font-awesome.min.css">
-    <link rel="stylesheet" href="/admin/css/admin.css?v=3.6">
+    <link rel="stylesheet" href="/admin/css/admin.css?v=3.7">
     <script src="/js/theme-loader.js"></script>
 
     <!-- Chart.js for beautiful interactive analytics -->
@@ -133,50 +133,52 @@
                             <button type="button" class="adm-pd-item" onclick="AdminCMS.openProfileSettings()">
                                 <i class="fa fa-user-circle"></i> Profile Settings
                             </button>
-                            <button type="button" class="adm-pd-item adm-pd-theme-toggle" id="admPdThemeToggle"
-                                aria-expanded="false" aria-controls="admPdThemeSub"
-                                onclick="AdminCMS.toggleThemeSubmenu(event)">
-                                <i class="fa fa-paint-brush"></i>
-                                <span>Website Theme</span>
-                                <i class="fa fa-angle-down adm-pd-subcaret"></i>
-                            </button>
-                            <div class="adm-pd-theme-sub" id="admPdThemeSub" role="group" aria-label="Choose website theme">
-                                <button type="button" class="adm-pd-theme-opt" data-theme-choice="navy">
-                                    <span class="adm-pd-dots">
-                                        <i style="background:#0d1b2a;"></i>
-                                        <i style="background:#1a2f4b;"></i>
-                                        <i style="background:#d4a017;"></i>
-                                    </span>
-                                    <span class="adm-pd-tname">Classic Dark Navy</span>
-                                    <i class="fa fa-check adm-pd-check"></i>
+                            <div class="adm-pd-subwrap">
+                                <button type="button" class="adm-pd-item adm-pd-theme-toggle" id="admPdThemeToggle"
+                                    aria-expanded="false" aria-controls="admPdThemeSub"
+                                    onclick="AdminCMS.toggleThemeSubmenu(event)">
+                                    <i class="fa fa-angle-left adm-pd-subcaret"></i>
+                                    <i class="fa fa-paint-brush"></i>
+                                    <span>Website Theme</span>
                                 </button>
-                                <button type="button" class="adm-pd-theme-opt" data-theme-choice="corporate-light">
-                                    <span class="adm-pd-dots">
-                                        <i style="background:#f4f8fc;"></i>
-                                        <i style="background:#0f4c81;"></i>
-                                        <i style="background:#d62828;"></i>
-                                    </span>
-                                    <span class="adm-pd-tname">Corporate Light</span>
-                                    <i class="fa fa-check adm-pd-check"></i>
-                                </button>
-                                <button type="button" class="adm-pd-theme-opt" data-theme-choice="royal-blue">
-                                    <span class="adm-pd-dots">
-                                        <i style="background:#143d73;"></i>
-                                        <i style="background:#1e5aa8;"></i>
-                                        <i style="background:#eab308;"></i>
-                                    </span>
-                                    <span class="adm-pd-tname">Sapphire Royal Blue</span>
-                                    <i class="fa fa-check adm-pd-check"></i>
-                                </button>
-                                <button type="button" class="adm-pd-theme-opt" data-theme-choice="warm-ivory">
-                                    <span class="adm-pd-dots">
-                                        <i style="background:#f8f6f0;"></i>
-                                        <i style="background:#1e293b;"></i>
-                                        <i style="background:#c9930e;"></i>
-                                    </span>
-                                    <span class="adm-pd-tname">Warm Ivory</span>
-                                    <i class="fa fa-check adm-pd-check"></i>
-                                </button>
+                                <div class="adm-pd-theme-sub" id="admPdThemeSub" role="group" aria-label="Choose website theme">
+                                    <button type="button" class="adm-pd-theme-opt" data-theme-choice="navy">
+                                        <span class="adm-pd-dots">
+                                            <i style="background:#0d1b2a;"></i>
+                                            <i style="background:#1a2f4b;"></i>
+                                            <i style="background:#d4a017;"></i>
+                                        </span>
+                                        <span class="adm-pd-tname">Classic Dark Navy</span>
+                                        <i class="fa fa-check adm-pd-check"></i>
+                                    </button>
+                                    <button type="button" class="adm-pd-theme-opt" data-theme-choice="corporate-light">
+                                        <span class="adm-pd-dots">
+                                            <i style="background:#f4f8fc;"></i>
+                                            <i style="background:#0f4c81;"></i>
+                                            <i style="background:#d62828;"></i>
+                                        </span>
+                                        <span class="adm-pd-tname">Corporate Light</span>
+                                        <i class="fa fa-check adm-pd-check"></i>
+                                    </button>
+                                    <button type="button" class="adm-pd-theme-opt" data-theme-choice="royal-blue">
+                                        <span class="adm-pd-dots">
+                                            <i style="background:#143d73;"></i>
+                                            <i style="background:#1e5aa8;"></i>
+                                            <i style="background:#eab308;"></i>
+                                        </span>
+                                        <span class="adm-pd-tname">Sapphire Royal Blue</span>
+                                        <i class="fa fa-check adm-pd-check"></i>
+                                    </button>
+                                    <button type="button" class="adm-pd-theme-opt" data-theme-choice="warm-ivory">
+                                        <span class="adm-pd-dots">
+                                            <i style="background:#f8f6f0;"></i>
+                                            <i style="background:#1e293b;"></i>
+                                            <i style="background:#c9930e;"></i>
+                                        </span>
+                                        <span class="adm-pd-tname">Warm Ivory</span>
+                                        <i class="fa fa-check adm-pd-check"></i>
+                                    </button>
+                                </div>
                             </div>
                             <button type="button" class="adm-pd-item" onclick="AdminCMS.openAboutApp()">
                                 <i class="fa fa-info-circle"></i> About App &amp; Log
