@@ -2404,14 +2404,14 @@ html[lang="ne"] .ve-qpkg-kicker {
   margin-bottom: 16px;
 }
 .ve-md-signature {
-  margin-top: 22px;
-  padding-top: 18px;
+  margin-top: 18px;
+  padding-top: 14px;
   border-top: 1px dashed var(--ve-border);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 14px;
+  justify-content: flex-start;
+  gap: 10px;
 }
 .ve-md-sig-block strong {
   display: block;
