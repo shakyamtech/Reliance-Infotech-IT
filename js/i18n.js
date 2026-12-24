@@ -117,9 +117,9 @@
     'Reliance Infotech empowers enterprises, schools, and offices with robust networking, genuine computer hardware supplies, CCTV security, and expert 24/7 maintenance support.': 'रिलायन्स इन्फोटेकले व्यवसाय, विद्यालय र कार्यालयहरूलाई भरपर्दो नेटवर्किङ, मौलिक कम्प्युटर हार्डवेयर आपूर्ति, सीसीटीभी सुरक्षा र २४/७ विशेषज्ञ मर्मत सहयोग प्रदान गर्दछ।',
     'Explore Services': 'सेवाहरू हेर्नुहोस्',
     'Learn More': 'थप जान्नुहोस्',
-    'Businesses Supported': 'सपोर्ट गरिएका व्यवसाय',
-    'Uptime SLA': 'अपटाइम एसएलए',
-    'Years Experience': 'वर्षको अनुभव',
+    'Businesses Supported': 'सपोर्ट गरिएका संस्था तथा व्यवसाय',
+    'Uptime SLA': 'निरन्तर सेवा विश्वसनीयता',
+    'Years Experience': 'वर्षको विश्वसनीय अनुभव',
     'Active IT Support': 'सक्रिय आईटी सपोर्ट',
     '24/7': '२४/७',
     '500+': '५००+',
@@ -295,7 +295,8 @@
 
     // --- Hero Pvt. Ltd. & Govt/Private Positioning ---
     'Reliance Infotech Pvt. Ltd. · Govt. & Enterprise IT Supplier': 'रिलायन्स इन्फोटेक प्रा. लि. · सरकारी र इन्टरप्राइज आईटी आपूर्तिकर्ता',
-    'A registered Pvt. Ltd. partner serving Government institutions, schools, colleges, and private offices with genuine computers, printers, CCTV, servers, networking, and Interactive Smartboards for modern learning.': 'सरकारी निकाय, विद्यालय, कलेज र निजी कार्यालयहरूमा मौलिक कम्प्युटर, प्रिन्टर, सीसीटीभी, सर्भर, नेटवर्किङ र आधुनिक सिकाइका लागि इन्टर्‍याक्टिभ स्मार्टबोर्ड आपूर्ति गर्ने दर्ता प्राप्त प्रा. लि. साझेदार।',
+    'A government-registered Pvt. Ltd. IT partner serving ministries, municipalities, schools, colleges, banks, hospitals, and private offices across Nepal with genuine computers, laptops, printers, CCTV surveillance, enterprise servers, structured networking, and Interactive Smartboards — backed by VAT billing, authorized OEM warranty, on-site installation, and dedicated after-sales support.': 'नेपालका मन्त्रालय, स्थानीय तह, सरकारी कार्यालय, विद्यालय, कलेज, बैंक, अस्पताल तथा निजी क्षेत्रका सम्पूर्ण संस्थाहरूका लागि मौलिक कम्प्युटर, ल्यापटप, प्रिन्टर, सीसीटीभी सुरक्षा प्रणाली, इन्टरप्राइज सर्भर, स्ट्रक्चर्ड नेटवर्किङ र आधुनिक सिकाइका लागि इन्टर्‍याक्टिभ स्मार्टबोर्ड आपूर्ति गर्ने दर्ता प्राप्त प्रा. लि. विश्वसनीय साझेदार — पारदर्शी भ्याट बिलिङ, आधिकारिक ओईएम वारेन्टी, अन-साइट जडान र दीर्घकालीन प्राविधिक सपोर्टसहित।',
+    'A registered Pvt. Ltd. partner serving Government institutions, schools, colleges, and private offices with genuine computers, printers, CCTV, servers, networking, and Interactive Smartboards for modern learning.': 'नेपालका सरकारी निकाय, विद्यालय, कलेज तथा निजी कार्यालयहरूमा मौलिक कम्प्युटर, प्रिन्टर, सीसीटीभी, सर्भर, नेटवर्किङ र आधुनिक सिकाइका लागि इन्टर्‍याक्टिभ स्मार्टबोर्ड आपूर्ति गर्ने दर्ता प्राप्त प्रा. लि. विश्वसनीय साझेदार।',
     'Explore Supplies & Services': 'सामग्री र सेवाहरू हेर्नुहोस्',
     'Request Official Quote': 'आधिकारिक कोटेशन माग्नुहोस्',
 

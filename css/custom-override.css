@@ -153,26 +153,36 @@ h1,h2,h3,h4,h5,h6 { font-family: 'Nunito', sans-serif; color: var(--ve-dark); }
 .ve-hero-badge {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   align-self: flex-start;
   width: fit-content;
   max-width: 100%;
-  background: rgba(212,160,23,0.15);
+  background: transparent;
   color: var(--ve-gold);
-  border: 1px solid rgba(212,160,23,0.35);
-  border-radius: 50px;
-  padding: 6px 18px;
-  font-size: 13px;
+  border: none;
+  border-radius: 0;
+  padding: 0 0 8px 0;
+  border-bottom: 1px solid rgba(212,160,23,0.45);
+  font-size: 12.5px;
   font-weight: 700;
+  text-transform: uppercase;
   margin-bottom: 24px;
-  letter-spacing: 0.4px;
+  letter-spacing: 1.4px;
+}
+.ve-hero-badge::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 2px;
+  background: var(--ve-gold);
+  flex-shrink: 0;
 }
 .ve-hero-left h1 {
   font-size:62px; line-height:1.1; color:#fff; font-weight:900;
   margin-bottom:22px;
 }
 .ve-hero-left h1 .ve-highlight { color:var(--ve-gold); }
-.ve-hero-left p { font-size:17px; color:rgba(255,255,255,0.65); line-height:1.7; margin-bottom:40px; max-width:480px; }
+.ve-hero-left p { font-size:16.5px; color:rgba(255,255,255,0.72); line-height:1.8; margin-bottom:36px; max-width:580px; }
 
 /* Hero buttons */
 .ve-hero-btns { display:flex; gap:16px; flex-wrap:wrap; margin-bottom:50px; }
@@ -226,8 +236,11 @@ h1,h2,h3,h4,h5,h6 { font-family: 'Nunito', sans-serif; color: var(--ve-dark); }
    ============================================================ */
 .ve-trust-bar {
   background: var(--ve-gold);
-  padding: 14px 0;
-  overflow:hidden;
+  height: 48px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
   white-space:nowrap;
 }
 .ve-trust-inner {
@@ -244,10 +257,27 @@ h1,h2,h3,h4,h5,h6 { font-family: 'Nunito', sans-serif; color: var(--ve-dark); }
 .ve-section { padding: 100px 0; }
 .ve-section-header { margin-bottom:60px; }
 .ve-section-tag {
-  display:inline-block; background:rgba(212,160,23,0.1);
-  color:var(--ve-gold); border:1px solid rgba(212,160,23,0.25);
-  border-radius:50px; padding:5px 16px; font-size:12px; font-weight:700;
-  text-transform:uppercase; letter-spacing:1.5px; margin-bottom:14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  color: #b8860b;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+.ve-section-tag::before {
+  content: '';
+  display: inline-block;
+  width: 22px;
+  height: 2px;
+  background: var(--ve-gold);
+  flex-shrink: 0;
 }
 .ve-section-header h2 { font-size:42px; font-weight:900; color:var(--ve-dark); margin-bottom:14px; line-height:1.2; }
 .ve-section-header h2 span { color:var(--ve-gold); }
@@ -359,14 +389,15 @@ h1,h2,h3,h4,h5,h6 { font-family: 'Nunito', sans-serif; color: var(--ve-dark); }
 .ve-testi-badge {
   display: inline-block;
   font-size: 11px;
-  font-weight: 700;
-  color: var(--ve-gold);
-  background: rgba(212,160,23,0.1);
-  padding: 3px 10px;
-  border-radius: 20px;
+  font-weight: 800;
+  color: #9c7208;
+  background: transparent;
+  padding: 0 0 0 10px;
+  border-left: 2px solid var(--ve-gold);
+  border-radius: 0;
   margin-bottom: 12px;
   text-transform: uppercase;
-  letter-spacing: 0.8px;
+  letter-spacing: 1px;
 }
 .ve-testi-stars { font-size:18px; color:var(--ve-gold); margin-bottom:12px; letter-spacing:2px; }
 .ve-testi-card > p { font-size:14px; line-height:1.75; color:var(--ve-text); margin-bottom:22px; font-style:italic; }
@@ -419,17 +450,18 @@ h1,h2,h3,h4,h5,h6 { font-family: 'Nunito', sans-serif; color: var(--ve-dark); }
 .ve-insight-img { height:220px; background-size:cover; background-position:center 20%; }
 .ve-insight-body { padding:26px; }
 .ve-insight-cat {
-  display:inline-block;
-  background:rgba(212,160,23,0.15);
-  color:var(--ve-gold);
-  border:1px solid rgba(212,160,23,0.3);
-  font-size:11px;
-  font-weight:700;
-  text-transform:uppercase;
-  letter-spacing:1.5px;
-  border-radius:4px;
-  padding:4px 10px;
-  margin-bottom:12px;
+  display: inline-block;
+  background: transparent;
+  color: #9c7208;
+  border: none;
+  border-left: 3px solid var(--ve-gold);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  border-radius: 0;
+  padding: 1px 0 1px 9px;
+  margin-bottom: 12px;
 }
 .ve-insight-body h5 a {
   font-size:17px;
@@ -587,7 +619,7 @@ h1,h2,h3,h4,h5,h6 { font-family: 'Nunito', sans-serif; color: var(--ve-dark); }
 }
 @media (max-width:480px) {
   .ve-hero-left h1 { font-size:26px; }
-  .ve-hero-badge { font-size:11px; padding:5px 14px; }
+  .ve-hero-badge { font-size:11px; padding:0 0 6px 0; }
   .ve-page-hero-content h1 { font-size:22px; }
   .ve-nav-wrap { padding:0 14px; }
   .ve-logo img { height:36px; }
@@ -1177,14 +1209,15 @@ body { padding-top:0; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(212,160,23,0.12);
-  color: #b8860b;
+  background: transparent;
+  color: #9c7208;
+  border-left: 3px solid var(--ve-gold);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.8px;
-  padding: 6px 14px;
-  border-radius: 30px;
+  letter-spacing: 1.2px;
+  padding: 2px 0 2px 10px;
+  border-radius: 0;
   margin-bottom: 16px;
 }
 .ve-sol-title {
@@ -1226,13 +1259,13 @@ body { padding-top:0; }
   margin-bottom: 25px;
 }
 .ve-sol-tech-pill {
-  background: var(--ve-light);
-  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--ve-navy);
-  padding: 4px 12px;
-  border-radius: 6px;
+  padding: 4px 11px;
+  border-radius: 2px;
 }
 .ve-sol-visual-box {
   background: linear-gradient(135deg, var(--ve-dark) 0%, var(--ve-navy) 100%);
@@ -1432,13 +1465,82 @@ html.lang-ne h6 {
   line-height: 1.32;
 }
 html[lang="ne"] .ve-hero-left h1 {
-  font-size: 52px;
-  line-height: 1.25;
+  font-size: clamp(30px, 3.15vw, 44px);
+  line-height: 1.28;
 }
 html[lang="ne"] .ve-nav ul li a {
   font-size: 14px;
   font-weight: 600;
   padding: 8px 11px;
+}
+html[lang="ne"] .ve-hero-badge,
+html[lang="ne"] .ve-section-tag,
+html[lang="ne"] .ve-sol-badge,
+html[lang="ne"] .ve-insight-cat,
+html[lang="ne"] .ve-testi-badge {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 13px;
+}
+
+@media (min-width: 992px) {
+  .ve-hero {
+    min-height: 540px;
+    height: calc(100vh - 48px);
+    height: calc(100svh - 48px);
+    max-height: 920px;
+  }
+  .ve-hero-left {
+    padding: 40px 48px 36px 64px;
+  }
+  .ve-hero-badge {
+    margin-bottom: 18px;
+  }
+  .ve-hero-left h1 {
+    font-size: clamp(38px, 3.6vw, 56px);
+    margin-bottom: 16px;
+  }
+  .ve-hero-left p {
+    font-size: clamp(14.5px, 1.05vw, 16.5px);
+    line-height: 1.65;
+    margin-bottom: 26px;
+  }
+  .ve-hero-btns {
+    margin-bottom: 30px;
+  }
+}
+
+@media (min-width: 992px) and (max-height: 760px) {
+  .ve-hero-left {
+    padding: 26px 40px 24px 56px;
+  }
+  .ve-hero-badge {
+    margin-bottom: 14px;
+  }
+  .ve-hero-left h1 {
+    font-size: clamp(32px, 3.1vw, 44px);
+    margin-bottom: 12px;
+  }
+  html[lang="ne"] .ve-hero-left h1 {
+    font-size: clamp(28px, 2.75vw, 38px);
+    line-height: 1.24;
+  }
+  .ve-hero-left p {
+    font-size: 14.5px;
+    line-height: 1.55;
+    margin-bottom: 20px;
+  }
+  .ve-hero-btns {
+    margin-bottom: 22px;
+  }
+  .ve-hero-btns .ve-btn-primary,
+  .ve-hero-btns .ve-btn-ghost {
+    padding: 11px 24px;
+    font-size: 14px;
+  }
+  .ve-stat strong {
+    font-size: 28px;
+  }
 }
 
 @media (max-width: 991px) {
@@ -1528,10 +1630,11 @@ html[lang="ne"] .ve-nav ul li a {
   position: relative;
   overflow: hidden;
 }
-.ve-smartboard-section .ve-section-tag {
-  background: rgba(212,160,23,0.18);
+.ve-smartboard-section .ve-section-tag,
+.ve-page-hero .ve-section-tag {
+  background: transparent;
   color: var(--ve-gold2);
-  border: 1px solid rgba(212,160,23,0.35);
+  border: none;
 }
 .ve-smartboard-content h2 {
   color: #ffffff;
