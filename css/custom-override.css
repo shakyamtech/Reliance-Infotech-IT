@@ -24,6 +24,9 @@
 body { font-family: 'DM Sans', sans-serif; color: var(--ve-text); }
 h1,h2,h3,h4,h5,h6 { font-family: 'Nunito', sans-serif; color: var(--ve-dark); }
 
+/* Disable preloader completely for instant page navigation */
+.preloader { display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+
 /* ============================================================
    TOP INFO BAR (Deep Navy + Gold)
    ============================================================ */
