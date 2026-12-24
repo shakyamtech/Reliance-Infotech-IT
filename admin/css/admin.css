@@ -877,7 +877,7 @@ a:hover {
   border-radius: var(--adm-radius-sm);
   padding: 12px 14px;
   font-size: 14px;
-  color: #ffffff;
+  color: var(--adm-text);
   font-family: 'DM Sans', sans-serif;
   transition: var(--adm-trans);
   outline: none;
@@ -1725,8 +1725,23 @@ html[data-theme="corporate-light"] .adm-table tr:hover td {
   background: #f8fafc;
 }
 html[data-theme="corporate-light"] .adm-label,
-html[data-theme="corporate-light"] .adm-form-group label {
-  color: #1e293b;
+html[data-theme="corporate-light"] .adm-form-group label,
+html[data-theme="corporate-light"] label {
+  color: #1e293b !important;
+  font-weight: 700;
+}
+html[data-theme="corporate-light"] .adm-section-card p,
+html[data-theme="corporate-light"] .adm-section-header p {
+  color: #475569 !important;
+}
+html[data-theme="corporate-light"] .adm-textarea {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+html[data-theme="corporate-light"] .adm-input::placeholder,
+html[data-theme="corporate-light"] .adm-textarea::placeholder {
+  color: #64748b;
 }
 
 /* --- 2. ROYAL BLUE --- */
@@ -1899,8 +1914,23 @@ html[data-theme="warm-ivory"] .adm-table tr:hover td {
   background: #faf8f3;
 }
 html[data-theme="warm-ivory"] .adm-label,
-html[data-theme="warm-ivory"] .adm-form-group label {
+html[data-theme="warm-ivory"] .adm-form-group label,
+html[data-theme="warm-ivory"] label {
+  color: #1e293b !important;
+  font-weight: 700;
+}
+html[data-theme="warm-ivory"] .adm-section-card p,
+html[data-theme="warm-ivory"] .adm-section-header p {
+  color: #475569 !important;
+}
+html[data-theme="warm-ivory"] .adm-textarea {
+  background: #faf8f3;
+  border-color: #d6cfbe;
   color: #1e293b;
+}
+html[data-theme="warm-ivory"] .adm-input::placeholder,
+html[data-theme="warm-ivory"] .adm-textarea::placeholder {
+  color: #64748b;
 }
 html[data-theme="warm-ivory"] .adm-version-chip {
   color: rgba(255,255,255,0.85);
