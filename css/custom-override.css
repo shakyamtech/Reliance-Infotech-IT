@@ -25,6 +25,102 @@ body { font-family: 'DM Sans', sans-serif; color: var(--ve-text); }
 h1,h2,h3,h4,h5,h6 { font-family: 'Nunito', sans-serif; color: var(--ve-dark); }
 
 /* ============================================================
+   TOP INFO BAR (Deep Navy + Gold)
+   ============================================================ */
+.ve-topbar {
+  background: #091420;
+  border-bottom: 1px solid rgba(212,160,23,0.22);
+  height: 34px;
+  display: flex;
+  align-items: center;
+  font-size: 12.5px;
+  color: rgba(255,255,255,0.78);
+}
+.ve-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  width: 100%;
+  gap: 16px;
+}
+.ve-topbar-left,
+.ve-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+.ve-topbar a,
+.ve-topbar span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+.ve-topbar a:hover {
+  color: var(--ve-gold);
+}
+.ve-topbar i {
+  color: var(--ve-gold);
+  font-size: 12px;
+}
+.ve-topbar-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 14px;
+  border-left: 1px solid rgba(255,255,255,0.14);
+}
+.ve-topbar-social a {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: rgba(255,255,255,0.85);
+}
+.ve-topbar-social a i {
+  color: inherit;
+  font-size: 10.5px;
+}
+.ve-topbar-social a:hover {
+  background: var(--ve-gold);
+  border-color: var(--ve-gold);
+  color: var(--ve-dark);
+}
+@media (max-width: 991px) {
+  .ve-topbar-inner {
+    padding: 0 20px;
+  }
+  .ve-topbar-right,
+  .ve-topbar-addr {
+    display: none;
+  }
+  .ve-topbar-left {
+    justify-content: center;
+    width: 100%;
+    gap: 16px;
+    font-size: 11.5px;
+  }
+}
+@media (max-width: 480px) {
+  .ve-topbar {
+    height: 30px;
+  }
+  .ve-topbar-left {
+    gap: 12px;
+    font-size: 11px;
+  }
+}
+
+/* ============================================================
    NAVBAR
    ============================================================ */
 .ve-header {
@@ -185,7 +281,7 @@ h1,h2,h3,h4,h5,h6 { font-family: 'Nunito', sans-serif; color: var(--ve-dark); }
    ============================================================ */
 .ve-hero {
   display:flex; min-height:100vh;
-  padding-top:72px; background:var(--ve-dark);
+  padding-top:106px; background:var(--ve-dark);
   overflow:hidden;
 }
 .ve-hero-left {
@@ -1025,7 +1121,7 @@ body { padding-top:0; }
 .ve-page-hero {
   min-height: 380px; background-size:cover; background-position:center;
   position:relative; display:flex; align-items:flex-end; padding-bottom:60px;
-  margin-top:72px;
+  margin-top:106px;
 }
 .ve-page-hero-sm { min-height:460px; }
 .ve-page-hero-overlay { position:absolute; inset:0; background:linear-gradient(180deg, rgba(13,27,42,0.5) 0%, rgba(13,27,42,0.85) 100%); }
