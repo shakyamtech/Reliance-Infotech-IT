@@ -187,15 +187,15 @@
           message: message
         });
 
-        // Show thank you message (bilingual) + 1-click WhatsApp forward button
+        // Show thank you message + 1-click WhatsApp forward button (always Nepali message)
         var isNepali = window.RelianceI18n && window.RelianceI18n.getLang() === 'ne';
         var waLines = [
-          isNepali ? 'नमस्ते रिलायन्स इन्फोटेक प्रा. लि.,' : 'Hello Reliance Infotech Pvt. Ltd.,',
-          isNepali ? 'नयाँ वेबसाइट सोधपुछ:' : 'New Website Inquiry:',
-          (isNepali ? 'नाम: ' : 'Name: ') + (name || 'Website Visitor'),
-          phone ? (isNepali ? 'फोन: ' : 'Phone: ') + phone : '',
-          email ? (isNepali ? 'इमेल: ' : 'Email: ') + email : '',
-          (isNepali ? 'सेवा/प्याकेज: ' : 'Subject: ') + (subject || 'General IT Inquiry'),
+          'नमस्ते रिलायन्स इन्फोटेक प्रा. लि.,',
+          'नयाँ वेबसाइट सोधपुछ:',
+          'नाम: ' + (name || 'Website Visitor'),
+          phone ? 'फोन: ' + phone : '',
+          email ? 'इमेल: ' + email : '',
+          'सेवा/प्याकेज: ' + (subject || 'General IT Inquiry'),
           message ? '\n' + message : ''
         ].filter(Boolean).join('\n');
         var waHref = 'https://wa.me/9779851185782?text=' + encodeURIComponent(waLines);
