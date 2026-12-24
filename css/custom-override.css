@@ -256,23 +256,36 @@ h1,h2,h3,h4,h5,h6 { font-family: 'Nunito', sans-serif; color: var(--ve-dark); }
   position:absolute; inset:0;
   background-size:cover; background-position:center;
 }
-.ve-hero-img-main::after { content:''; position:absolute; inset:0; background:linear-gradient(120deg, var(--ve-dark) 0%, transparent 40%); }
+.ve-hero-img-main::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--ve-dark) 0%, rgba(13,27,42,0.55) 14%, rgba(13,27,42,0.08) 38%, transparent 55%),
+    linear-gradient(0deg, rgba(13,27,42,0.45) 0%, transparent 28%);
+}
 .ve-hero-img-accent {
-  position:absolute; bottom:40px; right:40px;
-  width:200px; height:140px; border-radius:14px;
-  background-size:cover; background-position:center;
-  border:3px solid var(--ve-gold); box-shadow:0 20px 50px rgba(0,0,0,0.4);
-  z-index:3;
+  display: none;
 }
 .ve-float-card {
-  position:absolute; top:60px; right:60px; z-index:4;
-  background:rgba(255,255,255,0.95); border-radius:14px;
-  padding:16px 20px; display:flex; align-items:center; gap:14px;
-  box-shadow:0 20px 50px rgba(0,0,0,0.35); backdrop-filter:blur(10px);
+  position: absolute;
+  bottom: 24px;
+  right: 28px;
+  z-index: 4;
+  background: rgba(13,27,42,0.86);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-left: 3px solid var(--ve-gold);
+  border-radius: 4px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+  backdrop-filter: blur(10px);
 }
-.ve-float-card i { font-size:28px; color:var(--ve-gold); }
-.ve-float-card strong { display:block; font-size:22px; font-family:'Nunito',sans-serif; font-weight:900; color:var(--ve-dark); }
-.ve-float-card span { font-size:12px; color:var(--ve-text); }
+.ve-float-card i { font-size: 20px; color: var(--ve-gold); }
+.ve-float-card strong { display: block; font-size: 17px; font-family: 'Nunito', 'Noto Sans Devanagari', sans-serif; font-weight: 800; color: #ffffff; line-height: 1.1; }
+.ve-float-card span { font-size: 11.5px; color: rgba(255,255,255,0.78); letter-spacing: 0.3px; }
 
 /* ============================================================
    TRUST BAR
