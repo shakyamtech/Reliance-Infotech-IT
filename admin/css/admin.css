@@ -315,27 +315,32 @@ a:hover {
 }
 
 .adm-sidebar-brand {
-  height: 72px;
+  height: 76px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 20px;
+  justify-content: center;
+  padding: 0 18px;
   border-bottom: 1px solid var(--adm-card-border);
+  position: relative;
 }
 
 .adm-sidebar-brand a {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  width: 100%;
   background: #ffffff;
-  padding: 5px 10px;
+  padding: 6px 14px;
   border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.12);
 }
 
 .adm-sidebar-brand img {
-  height: 34px;
-  max-width: 140px;
+  height: 44px;
+  width: 100%;
+  max-width: 100%;
   object-fit: contain;
+  display: block;
 }
 
 .adm-sidebar-close {
