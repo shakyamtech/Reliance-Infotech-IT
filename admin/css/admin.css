@@ -1770,22 +1770,36 @@ html[data-theme="corporate-light"] .adm-textarea::placeholder {
   color: #64748b;
 }
 
-/* --- 2. ROYAL BLUE --- */
+/* --- 2. ROYAL BLUE (Refined Sapphire Royal Blue + Amber Gold) --- */
 html[data-theme="royal-blue"] {
-  --adm-bg: #082a5c;
-  --adm-sidebar: #0d47a1;
-  --adm-card: #0f3a7a;
-  --adm-card-hover: #144691;
-  --adm-card-border: rgba(255, 255, 255, 0.12);
-  --adm-gold: #f5b700;
-  --adm-gold-light: #ffc928;
-  --adm-text: #ffffff;
-  --adm-text-muted: #b9d1f2;
-  --adm-navy-light: #1a54ad;
+  --adm-bg: #0c2240;
+  --adm-sidebar: #143d73;
+  --adm-card: #122d54;
+  --adm-card-hover: #183a6b;
+  --adm-card-border: rgba(255, 255, 255, 0.11);
+  --adm-gold: #eab308;
+  --adm-gold-light: #facc15;
+  --adm-text: #f8fafc;
+  --adm-text-muted: #a8c2e0;
+  --adm-navy-light: #1e4b87;
 }
 html[data-theme="royal-blue"] .adm-topbar {
-  background: #0b3c8a;
-  border-bottom: 1px solid rgba(255,255,255,0.12);
+  background: #102e59;
+  border-bottom: 1px solid rgba(255,255,255,0.11);
+}
+html[data-theme="royal-blue"] .adm-table th {
+  background: #0d274a !important;
+  color: #facc15 !important;
+}
+html[data-theme="royal-blue"] .adm-nav-icon {
+  color: rgba(255,255,255,0.8);
+}
+html[data-theme="royal-blue"] .adm-nav-item.active {
+  background: #eab308;
+  color: #0d1b2a;
+}
+html[data-theme="royal-blue"] .adm-nav-item.active .adm-nav-icon {
+  color: #0d1b2a;
 }
 
 /* --- 3. WARM IVORY --- */
