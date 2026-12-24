@@ -409,6 +409,14 @@ h1,h2,h3,h4,h5,h6 { font-family: 'Nunito', sans-serif; color: var(--ve-dark); }
   padding:36px 30px; transition:var(--ve-trans);
   border:1px solid var(--ve-border);
   position:relative; overflow:hidden;
+  scroll-margin-top: 100px;
+}
+.ve-service-card:target {
+  border-color: var(--ve-gold);
+  box-shadow: 0 0 0 3px rgba(212,160,23,0.22), 0 18px 40px rgba(13,27,42,0.12);
+}
+#smartboard, #md-message, #corporate, #banking, #education, #healthcare, #retail {
+  scroll-margin-top: 84px;
 }
 .ve-service-card::before {
   content:''; position:absolute; bottom:0; left:0; right:0; height:3px;
