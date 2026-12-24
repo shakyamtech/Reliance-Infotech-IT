@@ -1118,6 +1118,43 @@ html[data-theme="warm-ivory"] .adm-toast span {
     flex-wrap: wrap;
     gap: 8px;
   }
+  .adm-charts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .adm-charts-grid .adm-chart-card {
+    padding: 12px 10px;
+    border-radius: 10px;
+  }
+  .adm-charts-grid .adm-chart-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    margin-bottom: 10px;
+  }
+  .adm-charts-grid .adm-chart-header h4 {
+    font-size: 12.5px;
+    line-height: 1.25;
+  }
+  .adm-charts-grid .adm-chart-header span {
+    font-size: 10px;
+  }
+  .adm-charts-grid .adm-chart-body,
+  .adm-charts-grid .adm-chart-container {
+    height: 175px !important;
+  }
+  .adm-charts-row2 {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .adm-charts-row2 .adm-chart-card {
+    padding: 14px 12px;
+  }
+  .adm-charts-row2 .adm-chart-body,
+  .adm-charts-row2 .adm-chart-container {
+    height: 200px !important;
+  }
   .adm-login-card { padding: 30px 20px; }
 }
 

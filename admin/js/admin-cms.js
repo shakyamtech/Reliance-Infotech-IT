@@ -649,6 +649,9 @@
       window.RelianceCMS.saveData(currentData);
     }
     renderThemePicker(theme);
+    if (window.AdminCharts && typeof window.AdminCharts.init === 'function') {
+      setTimeout(function() { window.AdminCharts.init(); }, 60);
+    }
     showToast('Website theme updated to "' + theme + '"!', 'success');
   }
   document.querySelectorAll('#themePickerGrid .adm-theme-card, #admPdThemeSub .adm-pd-theme-opt').forEach(function(el) {

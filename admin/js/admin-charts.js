@@ -62,6 +62,11 @@ window.AdminCharts = {
     this.renderProjectDistribution(dynamicProjectDist);
   },
 
+  isLightTheme: function() {
+    var t = document.documentElement.getAttribute('data-theme') || 'navy';
+    return t === 'corporate-light' || t === 'warm-ivory';
+  },
+
   renderClientGrowth: function(growthData) {
     var ctx = document.getElementById('clientGrowthCanvas');
     if (!ctx) return;
@@ -69,6 +74,13 @@ window.AdminCharts = {
     if (this.clientGrowthChart) {
       this.clientGrowthChart.destroy();
     }
+
+    var isLight = this.isLightTheme();
+    var isMobile = window.innerWidth <= 767;
+    var legendColor = isLight ? '#334155' : '#d1d9e6';
+    var tickColor = isLight ? '#475569' : '#8e9bb0';
+    var gridColor = isLight ? 'rgba(15, 23, 42, 0.08)' : 'rgba(255, 255, 255, 0.05)';
+    var pointBorder = isLight ? '#ffffff' : '#0d1b2a';
 
     var labels = growthData.map(function(d) { return d.month; });
     var totalClients = growthData.map(function(d) { return d.clients; });
@@ -84,30 +96,30 @@ window.AdminCharts = {
         labels: labels,
         datasets: [
           {
-            label: 'Total Active Clients',
+            label: isMobile ? 'Active' : 'Total Active Clients',
             data: totalClients,
             borderColor: '#d4a017',
             backgroundColor: gradientGold,
             fill: true,
             tension: 0.4,
-            borderWidth: 3,
+            borderWidth: isMobile ? 2 : 3,
             pointBackgroundColor: '#e8b84b',
-            pointBorderColor: '#0d1b2a',
-            pointBorderWidth: 2,
-            pointRadius: 4,
-            pointHoverRadius: 6
+            pointBorderColor: pointBorder,
+            pointBorderWidth: 1.5,
+            pointRadius: isMobile ? 2.5 : 4,
+            pointHoverRadius: 5
           },
           {
-            label: 'New Corporate Clients Added',
+            label: isMobile ? 'New' : 'New Corporate Clients Added',
             data: newClients,
-            borderColor: '#38bdf8',
-            backgroundColor: 'rgba(56, 189, 248, 0.1)',
+            borderColor: '#0ea5e9',
+            backgroundColor: 'rgba(14, 165, 233, 0.1)',
             fill: false,
             tension: 0.3,
-            borderWidth: 2,
-            borderDash: [5, 5],
-            pointBackgroundColor: '#38bdf8',
-            pointRadius: 3
+            borderWidth: isMobile ? 1.5 : 2,
+            borderDash: [4, 4],
+            pointBackgroundColor: '#0ea5e9',
+            pointRadius: isMobile ? 2 : 3
           }
         ]
       },
@@ -118,8 +130,10 @@ window.AdminCharts = {
           legend: {
             position: 'top',
             labels: {
-              color: '#d1d9e6',
-              font: { family: "'DM Sans', sans-serif", size: 12, weight: '600' },
+              color: legendColor,
+              font: { family: "'DM Sans', sans-serif", size: isMobile ? 10 : 12, weight: '600' },
+              boxWidth: isMobile ? 8 : 12,
+              padding: isMobile ? 8 : 12,
               usePointStyle: true
             }
           },
@@ -129,18 +143,18 @@ window.AdminCharts = {
             bodyColor: '#ffffff',
             borderColor: 'rgba(212, 160, 23, 0.3)',
             borderWidth: 1,
-            padding: 12,
-            boxPadding: 6
+            padding: 10,
+            boxPadding: 5
           }
         },
         scales: {
           x: {
-            grid: { color: 'rgba(255, 255, 255, 0.05)' },
-            ticks: { color: '#8e9bb0', font: { family: "'DM Sans', sans-serif" } }
+            grid: { color: gridColor },
+            ticks: { color: tickColor, font: { family: "'DM Sans', sans-serif", size: isMobile ? 9 : 11 } }
           },
           y: {
-            grid: { color: 'rgba(255, 255, 255, 0.05)' },
-            ticks: { color: '#8e9bb0', font: { family: "'DM Sans', sans-serif" } }
+            grid: { color: gridColor },
+            ticks: { color: tickColor, font: { family: "'DM Sans', sans-serif", size: isMobile ? 9 : 11 }, maxTicksLimit: isMobile ? 5 : 7 }
           }
         }
       }
@@ -197,11 +211,11 @@ window.AdminCharts = {
         scales: {
           x: {
             grid: { display: false },
-            ticks: { color: '#8e9bb0', font: { family: "'DM Sans', sans-serif", size: 11 } }
+            ticks: { color: this.isLightTheme() ? '#475569' : '#8e9bb0', font: { family: "'DM Sans', sans-serif", size: 11 } }
           },
           y: {
-            grid: { color: 'rgba(255, 255, 255, 0.05)' },
-            ticks: { color: '#8e9bb0', font: { family: "'DM Sans', sans-serif" } }
+            grid: { color: this.isLightTheme() ? 'rgba(15, 23, 42, 0.08)' : 'rgba(255, 255, 255, 0.05)' },
+            ticks: { color: this.isLightTheme() ? '#475569' : '#8e9bb0', font: { family: "'DM Sans', sans-serif" } }
           }
         }
       }
@@ -216,6 +230,8 @@ window.AdminCharts = {
       this.projectDistChart.destroy();
     }
 
+    var isLight = this.isLightTheme();
+    var isMobile = window.innerWidth <= 767;
     var labels = distData.map(function(d) { return d.type; });
     var counts = distData.map(function(d) { return d.count; });
 
@@ -231,8 +247,8 @@ window.AdminCharts = {
             '#10b981',
             '#f59e0b'
           ],
-          borderColor: '#132238',
-          borderWidth: 3,
+          borderColor: isLight ? '#ffffff' : '#132238',
+          borderWidth: 2,
           hoverOffset: 6
         }]
       },
@@ -243,9 +259,10 @@ window.AdminCharts = {
           legend: {
             position: 'bottom',
             labels: {
-              color: '#d1d9e6',
-              font: { family: "'DM Sans', sans-serif", size: 11 },
-              padding: 14,
+              color: isLight ? '#334155' : '#d1d9e6',
+              font: { family: "'DM Sans', sans-serif", size: isMobile ? 9 : 11, weight: '600' },
+              boxWidth: isMobile ? 7 : 10,
+              padding: isMobile ? 6 : 14,
               usePointStyle: true
             }
           },
