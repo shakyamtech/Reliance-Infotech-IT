@@ -1298,28 +1298,33 @@ a:hover {
   color: #fca5a5;
 }
 
-/* Compact Sidebar Version Chip */
+/* Plain Linkable Sidebar Version Text (no card/box) */
 .adm-version-chip {
   width: 100%;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.10);
-  border-radius: 8px;
-  padding: 9px 12px;
-  color: #94a3b8;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 6px 4px;
+  color: rgba(255,255,255,0.68);
   font-size: 12px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, opacity 0.2s ease;
 }
 .adm-version-chip:hover {
-  border-color: #d4a017;
-  color: #f8fafc;
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .adm-version-chip strong {
   color: #d4a017;
+  transition: color 0.2s ease;
+}
+.adm-version-chip:hover strong {
+  color: #f5c542;
 }
 
 /* About App Scrollable Changelog Modal */
@@ -1695,8 +1700,11 @@ html[data-theme="corporate-light"] .adm-stat-icon {
   color: #0f4c81;
 }
 html[data-theme="corporate-light"] .adm-version-chip {
-  background: rgba(255,255,255,0.12);
-  border-color: rgba(255,255,255,0.22);
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.8);
+}
+html[data-theme="corporate-light"] .adm-version-chip:hover {
   color: #ffffff;
 }
 html[data-theme="corporate-light"] .adm-version-chip strong {
