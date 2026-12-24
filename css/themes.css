@@ -276,9 +276,7 @@ html[data-theme="royal-blue"] .ve-nav-cta .ve-cta-btn {
 }
 html[data-theme="royal-blue"] .ve-hero-slides::after,
 html[data-theme="royal-blue"] .ve-hero-img-main::after {
-  background:
-    linear-gradient(90deg, rgba(20,61,115,0.45) 0%, rgba(20,61,115,0.08) 22%, transparent 40%),
-    linear-gradient(0deg, rgba(13,39,74,0.40) 0%, transparent 25%);
+  background: linear-gradient(0deg, rgba(13,39,74,0.30) 0%, transparent 20%);
 }
 html[data-theme="royal-blue"] .ve-trust-bar {
   background: #eab308;
