@@ -445,6 +445,63 @@
     }).join('');
   }
 
+  // About App Changelog Smooth Auto-Scroll (pauses on hover/touch/wheel)
+  (function() {
+    var scrollRaf = null;
+    var startTimer = null;
+    var paused = false;
+
+    function stop() {
+      if (startTimer) { clearTimeout(startTimer); startTimer = null; }
+      if (scrollRaf) { cancelAnimationFrame(scrollRaf); scrollRaf = null; }
+    }
+
+    function start() {
+      stop();
+      var box = document.getElementById('aboutChangelogScroll');
+      if (!box) return;
+      box.scrollTop = 0;
+      paused = false;
+
+      if (!box.dataset.autoScrollBound) {
+        box.dataset.autoScrollBound = '1';
+        box.addEventListener('mouseenter', function() { paused = true; });
+        box.addEventListener('mouseleave', function() { paused = false; });
+        box.addEventListener('wheel', function() { paused = true; }, { passive: true });
+        box.addEventListener('touchstart', function() { paused = true; }, { passive: true });
+      }
+
+      var lastTs = null;
+      var SPEED = 28; // px per second (gentle readable credits)
+      function step(ts) {
+        if (!document.getElementById('aboutAppModal')?.classList.contains('open')) {
+          stop();
+          return;
+        }
+        if (lastTs === null) lastTs = ts;
+        var dt = (ts - lastTs) / 1000;
+        lastTs = ts;
+
+        if (!paused) {
+          var maxScroll = box.scrollHeight - box.clientHeight;
+          if (box.scrollTop >= maxScroll - 1) {
+            stop();
+            return;
+          }
+          box.scrollTop += SPEED * dt;
+        }
+        scrollRaf = requestAnimationFrame(step);
+      }
+
+      startTimer = setTimeout(function() {
+        scrollRaf = requestAnimationFrame(step);
+      }, 900);
+    }
+
+    window.__startAboutAutoScroll = start;
+    window.__stopAboutAutoScroll = stop;
+  })();
+
   // Website Color Theme Picker
   // Top-Right Admin Profile Dropdown Toggle
   (function() {
@@ -635,6 +692,9 @@
       var menu = document.getElementById('admProfileMenu');
       if (menu) menu.classList.remove('open');
       this.openModal('aboutAppModal');
+      if (typeof window.__startAboutAutoScroll === 'function') {
+        window.__startAboutAutoScroll();
+      }
     },
     openHelpSupport: function() {
       var menu = document.getElementById('admProfileMenu');
@@ -644,6 +704,9 @@
     closeModal: function(modalId) {
       var modal = document.getElementById(modalId);
       if (modal) modal.classList.remove('open');
+      if (modalId === 'aboutAppModal' && typeof window.__stopAboutAutoScroll === 'function') {
+        window.__stopAboutAutoScroll();
+      }
       if (modalId === 'clientModal') {
         convertingInquiryId = null;
       }
