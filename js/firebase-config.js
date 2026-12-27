@@ -10,12 +10,12 @@
   // Default Firebase configuration for Reliance Infotech
   // Admin can also override or update these credentials from the Admin Portal Settings.
   var DEFAULT_CONFIG = {
-    apiKey: "AIzaSyRelianceInfotechClientConfigKey2026",
+    apiKey: "AIzaSyA8_fSFIPyQlulNaFxgymyDpPhOaQtjsIg",
     authDomain: "reliance-infotech-it.firebaseapp.com",
     projectId: "reliance-infotech-it",
-    storageBucket: "reliance-infotech-it.appspot.com",
-    messagingSenderId: "847291038291",
-    appId: "1:847291038291:web:9f8a7b6c5d4e3f2a1b"
+    storageBucket: "reliance-infotech-it.firebasestorage.app",
+    messagingSenderId: "588721946315",
+    appId: "1:588721946315:web:7c7d0ae964189f867da54e"
   };
 
   // Retrieve saved config or default
@@ -24,7 +24,7 @@
       var saved = localStorage.getItem(STORAGE_CONFIG_KEY);
       if (saved) {
         var parsed = JSON.parse(saved);
-        if (parsed && parsed.projectId) return parsed;
+        if (parsed && parsed.projectId && parsed.apiKey !== 'AIzaSyRelianceInfotechClientConfigKey2026') return parsed;
       }
     } catch (e) {
       // safe fallback
