@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
-Sitemap: https://reliance-infotech.web.app/sitemap.xml
+Sitemap: https://relianceit.com.np/sitemap.xml
