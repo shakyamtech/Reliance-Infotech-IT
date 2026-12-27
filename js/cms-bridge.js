@@ -145,6 +145,14 @@
         var local = window.RelianceCMS.getData();
         var merged = Object.assign({}, local, cloudData);
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(merged)); } catch(e) {}
+        if (merged.settings && merged.settings.theme) {
+          try { localStorage.setItem('Reliance_Site_Theme', merged.settings.theme); } catch(e) {}
+          if (window.RelianceTheme && typeof window.RelianceTheme.apply === 'function') {
+            window.RelianceTheme.apply(merged.settings.theme);
+          } else {
+            document.documentElement.setAttribute('data-theme', merged.settings.theme);
+          }
+        }
         window.RelianceCMS.renderPublicContent(merged);
       }
     }).catch(function() {});
