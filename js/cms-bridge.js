@@ -203,16 +203,34 @@
         var escT = function(s) {
           return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
         };
-        var resolveTAvatar = function(src) {
-          if (!src) return 'img/bg-img/client-ramesh.jpg?v=2';
-          var str = String(src).trim();
-          if (/^(https?:|data:|\/)/i.test(str)) return str;
-          return str;
+        var resolveTAvatar = function(t, idx) {
+          var src = t && (t.avatar || t.image);
+          if (src) {
+            var str = String(src).trim();
+            if (/^(https?:|data:|\/)/i.test(str)) return str;
+            return str;
+          }
+          var name = String((t && t.name) || '').toLowerCase();
+          if (name.indexOf('sunita') !== -1) return 'img/bg-img/client-sunita.jpg?v=2';
+          if (name.indexOf('pooja') !== -1 || name.indexOf('puja') !== -1 || name.indexOf('rina') !== -1 || name.indexOf('sita') !== -1) return 'img/bg-img/client-pooja.jpg?v=2';
+          if (name.indexOf('bikash') !== -1 || name.indexOf('prakash') !== -1) return 'img/bg-img/client-bikash.jpg?v=2';
+          if (name.indexOf('suman') !== -1) return 'img/bg-img/client-suman.jpg?v=2';
+          if (name.indexOf('anup') !== -1) return 'img/bg-img/client-anup.jpg?v=2';
+          if (name.indexOf('rajesh') !== -1 || name.indexOf('ramesh') !== -1) return 'img/bg-img/client-ramesh.jpg?v=2';
+          var pool = [
+            'img/bg-img/client-ramesh.jpg?v=2',
+            'img/bg-img/client-sunita.jpg?v=2',
+            'img/bg-img/client-bikash.jpg?v=2',
+            'img/bg-img/client-pooja.jpg?v=2',
+            'img/bg-img/client-suman.jpg?v=2',
+            'img/bg-img/client-anup.jpg?v=2'
+          ];
+          return pool[(idx || 0) % pool.length];
         };
         var buildCards = function(items) {
-          return items.map(function(t) {
+          return items.map(function(t, idx) {
             var stars = '&#9733;'.repeat(Math.max(1, Math.min(5, Number(t.stars || t.rating) || 5)));
-            var avatar = resolveTAvatar(t.avatar || t.image);
+            var avatar = resolveTAvatar(t, idx);
             return '<div class="ve-testi-card">' +
               '<span class="ve-testi-badge">' + escT(t.badge || t.category || 'Client Review') + '</span>' +
               '<div class="ve-testi-stars">' + stars + '</div>' +
