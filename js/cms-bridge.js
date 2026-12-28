@@ -130,6 +130,36 @@
           hSubtitle.textContent = hero.subtitle;
         }
       }
+
+      // 3. Render Leadership Team dynamically from Firestore CMS (about.html)
+      var teamRow = document.getElementById('dynamicTeamRow');
+      if (teamRow && Array.isArray(data.team) && data.team.length > 0) {
+        var esc = function(s) {
+          return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        };
+        var resolveImg = function(src) {
+          if (!src) return 'img/bg-img/team-sushil.jpg?v=2';
+          var str = String(src).trim();
+          if (/^(https?:|data:|\/)/i.test(str)) return str;
+          if (str === 'img/bg-img/team-sushil.jpg') return 'img/bg-img/team-sushil.jpg?v=2';
+          return str;
+        };
+        var sortedTeam = data.team.slice().sort(function(a, b) {
+          return (Number(a.order) || 99) - (Number(b.order) || 99);
+        });
+        teamRow.innerHTML = sortedTeam.map(function(m) {
+          var imgUrl = resolveImg(m.image).replace(/'/g, '%27');
+          return '<div class="col-12 col-sm-6 col-lg-3">' +
+            '<div class="ve-team-card">' +
+              '<div class="ve-team-img bg-img" style="background-image:url(\'' + esc(imgUrl) + '\');"></div>' +
+              '<div class="ve-team-info">' +
+                '<h5>' + esc(m.name) + '</h5>' +
+                '<span>' + esc(m.role) + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
     }
   };
 
