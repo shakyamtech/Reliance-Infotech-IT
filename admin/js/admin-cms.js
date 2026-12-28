@@ -1267,7 +1267,10 @@
           renderDashboardStats();
           showToast('Inquiry deleted.', 'info');
 
-          if (window.RelianceFirebase && typeof window.RelianceFirebase.deleteInquiry === 'function') {
+          // Soft-delete legacy demo IDs (inq-101..103) so any old cached tab won't re-seed them
+          if (/^inq-10[1-3]$/.test(id) && window.RelianceFirebase && window.RelianceFirebase.isReady && window.RelianceFirebase.db) {
+            window.RelianceFirebase.db.collection('inquiries').doc(id).set({ deleted: true, status: 'deleted' }, { merge: true }).catch(function() {});
+          } else if (window.RelianceFirebase && typeof window.RelianceFirebase.deleteInquiry === 'function') {
             window.RelianceFirebase.deleteInquiry(id).catch(function() {});
           }
         }
@@ -1787,7 +1790,9 @@
         var inqInitialized = false;
         var seenInqIds = {};
         fbUnsubscribe = window.RelianceFirebase.listenToInquiries(function(cloudInquiries) {
-          var list = Array.isArray(cloudInquiries) ? cloudInquiries.slice() : [];
+          var list = (Array.isArray(cloudInquiries) ? cloudInquiries.slice() : []).filter(function(item) {
+            return item && !item.deleted && item.status !== 'deleted';
+          });
           list.sort(function(a, b) {
             return (b.date || '').localeCompare(a.date || '');
           });
@@ -1819,7 +1824,9 @@
       // 2. Real-time Corporate Clients & Dispatches Listener (Firestore is the single source of truth)
       if (typeof window.RelianceFirebase.listenToClients === 'function') {
         fbClientsUnsubscribe = window.RelianceFirebase.listenToClients(function(cloudClients) {
-          var list = Array.isArray(cloudClients) ? cloudClients.slice() : [];
+          var list = (Array.isArray(cloudClients) ? cloudClients.slice() : []).filter(function(item) {
+            return item && !item.deleted;
+          });
           currentData.clients = list;
           try { localStorage.setItem(STORAGE_KEY, JSON.stringify(currentData)); } catch(e) {}
           renderClientsTable();
