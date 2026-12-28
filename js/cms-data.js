@@ -9,7 +9,7 @@ window.RelianceCMS_DefaultData = {
     tagline: "IT Solutions & Hardware Supplies",
     phone1: "+977-1-4268000",
     phone2: "+977-9851000000",
-    email: "info@relianceinfotech.com.np",
+    email: "info@relianceit.com.np",
     address: "Putalisadak, Kathmandu, Nepal",
     addressSub: "Opposite of Star Mall, Computer Market",
     workingHours: "Sun - Fri: 9:30 AM - 6:30 PM (Sat Closed)",
