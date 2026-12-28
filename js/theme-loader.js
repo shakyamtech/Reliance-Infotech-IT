@@ -1,7 +1,7 @@
 /**
  * Reliance Infotech Pvt. Ltd. — Live Theme Loader
  * Applies saved website color theme immediately to avoid flash of unstyled content.
- * Presets: 'navy' (default) | 'corporate-light' | 'royal-blue' | 'warm-ivory'
+ * Presets: 'warm-ivory' (default) | 'navy' | 'corporate-light' | 'royal-blue'
  */
 (function () {
   'use strict';
@@ -11,7 +11,7 @@
   var VALID = ['navy', 'corporate-light', 'royal-blue', 'warm-ivory'];
 
   function sanitize(theme) {
-    return VALID.indexOf(theme) !== -1 ? theme : 'navy';
+    return VALID.indexOf(theme) !== -1 ? theme : 'warm-ivory';
   }
 
   function getStoredTheme() {
@@ -26,7 +26,7 @@
         }
       }
     } catch (e) {}
-    return 'navy';
+    return 'warm-ivory';
   }
 
   function applyTheme(theme) {

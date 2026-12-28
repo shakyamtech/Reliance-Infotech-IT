@@ -630,13 +630,13 @@
   })();
 
   function renderThemePicker(activeTheme) {
-    var theme = activeTheme || 'navy';
+    var theme = activeTheme || 'warm-ivory';
     document.querySelectorAll('#themePickerGrid .adm-theme-card, #admPdThemeSub .adm-pd-theme-opt').forEach(function(el) {
       el.classList.toggle('active', el.getAttribute('data-theme-choice') === theme);
     });
   }
   function applySiteTheme(chosen) {
-    var theme = chosen || 'navy';
+    var theme = chosen || 'warm-ivory';
     if (!currentData.settings) currentData.settings = {};
     currentData.settings.theme = theme;
     try { localStorage.setItem('Reliance_Site_Theme', theme); } catch(e) {}
@@ -657,10 +657,10 @@
   document.querySelectorAll('#themePickerGrid .adm-theme-card, #admPdThemeSub .adm-pd-theme-opt').forEach(function(el) {
     el.addEventListener('click', function(e) {
       e.stopPropagation();
-      applySiteTheme(el.getAttribute('data-theme-choice') || 'navy');
+      applySiteTheme(el.getAttribute('data-theme-choice') || 'warm-ivory');
     });
   });
-  renderThemePicker(localStorage.getItem('Reliance_Site_Theme') || 'navy');
+  renderThemePicker(localStorage.getItem('Reliance_Site_Theme') || 'warm-ivory');
 
   // 9. Site Settings
   function renderSettingsForm() {
@@ -673,7 +673,7 @@
     setVal('setAddress', s.address);
     setVal('setAddressSub', s.addressSub);
     setVal('setHours', s.workingHours);
-    renderThemePicker(s.theme || localStorage.getItem('Reliance_Site_Theme') || 'navy');
+    renderThemePicker(s.theme || localStorage.getItem('Reliance_Site_Theme') || 'warm-ivory');
     setVal('setFb', s.facebook);
     setVal('setTw', s.twitter);
     setVal('setLi', s.linkedin);
@@ -699,7 +699,7 @@
 
   document.getElementById('settingsForm')?.addEventListener('submit', function(e) {
     e.preventDefault();
-    var existingTheme = (currentData.settings && currentData.settings.theme) || localStorage.getItem('Reliance_Site_Theme') || 'navy';
+    var existingTheme = (currentData.settings && currentData.settings.theme) || localStorage.getItem('Reliance_Site_Theme') || 'warm-ivory';
     currentData.settings = {
       companyName: getVal('setCompanyName'),
       tagline: getVal('setTagline'),
@@ -800,7 +800,7 @@
       var isOpen = sub.classList.toggle('open');
       tog.classList.toggle('open', isOpen);
       tog.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      renderThemePicker((currentData.settings && currentData.settings.theme) || localStorage.getItem('Reliance_Site_Theme') || 'navy');
+      renderThemePicker((currentData.settings && currentData.settings.theme) || localStorage.getItem('Reliance_Site_Theme') || 'warm-ivory');
     },
     openThemeSettings: function() {
       var menu = document.getElementById('admProfileMenu');

@@ -63,7 +63,7 @@ window.AdminCharts = {
   },
 
   isLightTheme: function() {
-    var t = document.documentElement.getAttribute('data-theme') || 'navy';
+    var t = document.documentElement.getAttribute('data-theme') || 'warm-ivory';
     return t === 'corporate-light' || t === 'warm-ivory';
   },
 

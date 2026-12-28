@@ -4,6 +4,7 @@
  */
 window.RelianceCMS_DefaultData = {
   settings: {
+    theme: "warm-ivory",
     companyName: "Reliance Infotech",
     tagline: "IT Solutions & Hardware Supplies",
     phone1: "+977-1-4268000",
