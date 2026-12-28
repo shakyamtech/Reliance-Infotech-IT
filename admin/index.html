@@ -99,7 +99,7 @@
                 <button type="button" class="adm-version-chip" onclick="AdminCMS.openModal('aboutAppModal')"
                     title="View About App &amp; Full Changelog">
                     <i class="fa fa-info-circle"></i>
-                    <span>Reliance CMS <strong>v2.4.0</strong></span>
+                    <span>Reliance CMS <strong>v2.5.0</strong></span>
                 </button>
             </div>
         </aside>
@@ -1383,7 +1383,7 @@
                     <img src="../img/core-img/logo.jpg" alt="Reliance Infotech Logo">
                     <div>
                         <h4>Reliance Infotech <span>CMS Portal</span></h4>
-                        <p>Official Website &amp; Management System · <strong>v2.4.0</strong></p>
+                        <p>Official Website &amp; Management System · <strong>v2.5.0</strong></p>
                     </div>
                 </div>
                 <button type="button" class="adm-modal-close" onclick="AdminCMS.closeModal('aboutAppModal')"
@@ -1391,13 +1391,55 @@
             </div>
 
             <div class="adm-about-stats">
-                <div class="adm-about-stat"><strong>v2.4.0</strong><span>Current Version</span></div>
-                <div class="adm-about-stat"><strong>94+</strong><span>Total Updates</span></div>
+                <div class="adm-about-stat"><strong>v2.5.0</strong><span>Current Version</span></div>
+                <div class="adm-about-stat"><strong>118+</strong><span>Total Updates</span></div>
                 <div class="adm-about-stat"><strong>10 Pages</strong><span>Bilingual (EN / ने)</span></div>
                 <div class="adm-about-stat"><strong>4 Themes</strong><span>Live Switchable</span></div>
             </div>
 
             <div class="adm-changelog-scroll" id="aboutChangelogScroll">
+                <!-- Dec 27-28, 2026 -->
+                <div class="adm-cl-group">
+                    <div class="adm-cl-date"><span class="adm-cl-ver">v2.5.0</span> December 24–28, 2026 — Custom
+                        Domain, Cloud Firestore &amp; Mobile Polish</div>
+                    <ul class="adm-cl-list">
+                        <li><code>3be59c5</code> Added developer/creator attribution metadata (Mahesh Shakya).</li>
+                        <li><code>8402bde</code> Matched language toggle shadow to Corporate Light blue theme.</li>
+                        <li><code>8197694</code> Updated default CMS settings email to
+                            <code>info@relianceit.com.np</code>.</li>
+                        <li><code>38a5324</code> Set <strong>Warm Ivory</strong> as default website &amp; admin theme.
+                        </li>
+                        <li><code>81f5504</code> Launched live custom domain <code>relianceit.com.np</code> with SSL
+                            and updated sitemap, <code>robots.txt</code>, canonical, OG &amp; JSON-LD schema URLs.</li>
+                        <li><code>3dbf1d1</code> Synced live website theme from Cloud Firestore on page load across all
+                            visitor devices.</li>
+                        <li><code>b3b5bbd</code> Connected real Firebase Web App config &amp; Cloud Firestore
+                            (<code>asia-south1</code>) with active security rules.</li>
+                        <li><code>8f89847</code> Centered SC profile avatar cleanly inside mobile border.</li>
+                        <li><code>396ab10</code> Stretched mobile sidebar logo cleanly near close button
+                            (<code>c74fa8a</code>).</li>
+                        <li><code>ccb8197</code> Turned Services &amp; Insights tables into clean mobile stacked cards.
+                        </li>
+                        <li><code>90e2bcb</code> Kept admin topbar cleanly sticky on scroll without mobile overlap.</li>
+                        <li><code>1c79738</code> Fixed horizontal overflow on Clients &amp; Dispatches &amp; admin
+                            tables on mobile.</li>
+                        <li><code>d143665</code> Made dashboard charts 2-column on mobile &amp; fixed light-theme legend
+                            contrast.</li>
+                        <li><code>bb5441f</code> Made admin stats, partner logos &amp; theme picker 2-column on mobile.
+                        </li>
+                        <li><code>7706fcf</code> Persisted active admin tab across page refreshes (sessionStorage +
+                            URL hash).</li>
+                        <li><code>6e13efa</code> Connected real client/partner logos from <code>img/clients/</code> in
+                            Admin Partner Logos.</li>
+                        <li><code>4544da0</code> Fixed toast notification text contrast in light themes.</li>
+                        <li><code>4644a69</code> Built clean left-side flyout Website Theme picker in admin profile
+                            dropdown (<code>88c24bd</code>).</li>
+                        <li><code>c469cb6</code> Updated admin profile email to <code>avicoolpaudel@gmail.com</code>,
+                            removed View Live Site (<code>fa9d492</code>), switched to icon-only SC button
+                            (<code>d4252b7</code>).</li>
+                    </ul>
+                </div>
+
                 <!-- Dec 24, 2026 -->
                 <div class="adm-cl-group">
                     <div class="adm-cl-date"><span class="adm-cl-ver">v2.4.0</span> December 24, 2026 — Major Upgrade
@@ -1530,7 +1572,7 @@
             <div class="adm-modal-footer"
                 style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;">
                 <span style="font-size:12px;color:#94a3b8;">Hosted on Firebase ·
-                    <code>reliance-infotech.web.app</code></span>
+                    <code>relianceit.com.np</code></span>
                 <button type="button" class="adm-btn-secondary"
                     onclick="AdminCMS.closeModal('aboutAppModal')">Close</button>
             </div>
