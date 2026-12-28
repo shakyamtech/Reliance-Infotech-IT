@@ -59,6 +59,7 @@ html[data-theme="corporate-light"] .ve-lang-opt {
 html[data-theme="corporate-light"] .ve-lang-opt.active {
   background: #0f4c81;
   color: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 76, 129, 0.28);
 }
 html[data-theme="corporate-light"] .ve-nav-cta .ve-cta-btn {
   background: #0f4c81;
