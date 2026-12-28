@@ -8,7 +8,7 @@
 
     <link rel="icon" type="image/x-icon" href="/img/core-img/favicon.ico?v=2">
     <link rel="stylesheet" href="/css/font-awesome.min.css">
-    <link rel="stylesheet" href="/admin/css/admin.css?v=4.6">
+    <link rel="stylesheet" href="/admin/css/admin.css?v=4.7">
     <script src="/js/theme-loader.js?v=1.2"></script>
 
     <!-- Chart.js for beautiful interactive analytics -->
@@ -996,8 +996,18 @@
                         <input type="text" id="insightDate" class="adm-input" placeholder="e.g. August 2026">
                     </div>
                     <div class="adm-form-group">
-                        <label>Image Path / URL</label>
-                        <input type="text" id="insightImage" class="adm-input">
+                        <label>Image Path / URL or Upload</label>
+                        <div class="adm-upload-row">
+                            <input type="text" id="insightImage" class="adm-input" placeholder="img/bg-img/... or upload">
+                            <label class="adm-upload-btn" title="Upload photo from device">
+                                <i class="fa fa-upload"></i> Upload
+                                <input type="file" accept="image/*" style="display:none;"
+                                    onchange="AdminCMS.handleImageUpload(this, 'insightImage', 'insightImgPreview', {maxSize:800, quality:0.78, format:'image/jpeg'})">
+                            </label>
+                        </div>
+                        <div class="adm-upload-preview" id="insightImgPreviewWrap">
+                            <img id="insightImgPreview" alt="Article preview">
+                        </div>
                     </div>
                 </div>
                 <div class="adm-form-group">
@@ -1037,8 +1047,18 @@
                 </div>
                 <div class="adm-grid-2">
                     <div class="adm-form-group">
-                        <label>Portrait Image Path</label>
-                        <input type="text" id="teamImage" class="adm-input">
+                        <label>Portrait Photo Path or Upload</label>
+                        <div class="adm-upload-row">
+                            <input type="text" id="teamImage" class="adm-input" placeholder="img/bg-img/... or upload">
+                            <label class="adm-upload-btn" title="Upload portrait photo from device">
+                                <i class="fa fa-upload"></i> Upload
+                                <input type="file" accept="image/*" style="display:none;"
+                                    onchange="AdminCMS.handleImageUpload(this, 'teamImage', 'teamImgPreview', {maxSize:480, quality:0.82, format:'image/jpeg'})">
+                            </label>
+                        </div>
+                        <div class="adm-upload-preview adm-upload-preview-round" id="teamImgPreviewWrap">
+                            <img id="teamImgPreview" alt="Portrait preview">
+                        </div>
                     </div>
                     <div class="adm-form-group">
                         <label>Display Sort Order</label>
@@ -1116,8 +1136,18 @@
                     <input type="text" id="logoName" class="adm-input" required>
                 </div>
                 <div class="adm-form-group">
-                    <label>Logo Image Path (PNG recommended)</label>
-                    <input type="text" id="logoImage" class="adm-input" placeholder="img/bg-img/cisco.png" required>
+                    <label>Logo Image Path or Upload (PNG recommended)</label>
+                    <div class="adm-upload-row">
+                        <input type="text" id="logoImage" class="adm-input" placeholder="img/clients/1-1.png or upload" required>
+                        <label class="adm-upload-btn" title="Upload logo from device">
+                            <i class="fa fa-upload"></i> Upload
+                            <input type="file" accept="image/*" style="display:none;"
+                                onchange="AdminCMS.handleImageUpload(this, 'logoImage', 'logoImgPreview', {maxSize:420, quality:0.9, format:'image/png'})">
+                        </label>
+                    </div>
+                    <div class="adm-upload-preview adm-upload-preview-logo" id="logoImgPreviewWrap">
+                        <img id="logoImgPreview" alt="Logo preview">
+                    </div>
                 </div>
                 <div class="adm-modal-footer">
                     <button type="button" class="adm-btn-secondary"
@@ -1636,7 +1666,7 @@
     <script src="/js/cms-data.js?v=2.4"></script>
     <script src="/js/cms-bridge.js?v=2.2"></script>
     <script src="/admin/js/admin-charts.js?v=2.3"></script>
-    <script src="/admin/js/admin-cms.js?v=3.4"></script>
+    <script src="/admin/js/admin-cms.js?v=3.5"></script>
 </body>
 
 </html>

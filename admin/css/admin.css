@@ -1971,6 +1971,72 @@ html[data-theme="warm-ivory"] .adm-pd-dots i {
   .adm-about-stats { grid-template-columns: repeat(2, 1fr); }
 }
 
+/* Photo Upload Row & Live Preview inside Admin Modals */
+.adm-upload-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+.adm-upload-row .adm-input {
+  flex: 1;
+  min-width: 0;
+}
+.adm-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: var(--adm-gold, #d4a017);
+  color: #0d1b2a !important;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+  margin: 0 !important;
+}
+.adm-upload-btn:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+.adm-upload-preview {
+  display: none;
+  margin-top: 8px;
+  padding: 6px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--adm-card-border);
+  width: fit-content;
+}
+.adm-upload-preview.has-img {
+  display: block;
+}
+.adm-upload-preview img {
+  display: block;
+  max-height: 92px;
+  max-width: 180px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.adm-upload-preview-round img {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.adm-upload-preview-logo {
+  background: #ffffff;
+  padding: 8px 12px;
+}
+.adm-upload-preview-logo img {
+  max-height: 54px;
+  max-width: 160px;
+  object-fit: contain;
+}
+
 /* ============================================================
    SYNCED ADMIN PANEL THEMES (zero text/logo inversion)
    ============================================================ */

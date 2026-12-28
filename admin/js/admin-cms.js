@@ -247,7 +247,7 @@
     if (!tbody) return;
     tbody.innerHTML = (currentData.insights || []).map(function(art) {
       return '<tr>' +
-        '<td><img src="/' + art.image + '" class="adm-thumb-preview" alt="Thumb" onerror="this.src=\'/img/bg-img/server-room.jpg\'"></td>' +
+        '<td><img src="' + escapeHtml(resolvePartnerLogoSrc(art.image)) + '" class="adm-thumb-preview" alt="Thumb" onerror="this.src=\'/img/bg-img/server-room.jpg\'"></td>' +
         '<td><strong>' + escapeHtml(art.title) + '</strong><br><small style="color:#8e9bb0;">By ' + escapeHtml(art.author) + '</small></td>' +
         '<td><span class="adm-badge adm-badge-gold">' + escapeHtml(art.category) + '</span></td>' +
         '<td><span class="adm-badge" style="background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid rgba(56,189,248,0.3);">Page ' + (art.page || 1) + '</span></td>' +
@@ -266,7 +266,7 @@
     if (!tbody) return;
     tbody.innerHTML = (currentData.team || []).map(function(t) {
       return '<tr>' +
-        '<td><img src="/' + t.image + '" class="adm-thumb-preview" style="width:42px;height:42px;border-radius:50%;object-fit:cover;" alt="' + t.name + '"></td>' +
+        '<td><img src="' + escapeHtml(resolvePartnerLogoSrc(t.image)) + '" class="adm-thumb-preview" style="width:42px;height:42px;border-radius:50%;object-fit:cover;" alt="' + escapeHtml(t.name) + '"></td>' +
         '<td><strong>' + escapeHtml(t.name) + '</strong></td>' +
         '<td><span class="adm-badge adm-badge-gold">' + escapeHtml(t.role) + '</span></td>' +
         '<td>Order: #' + (t.order || 1) + '</td>' +
@@ -833,6 +833,70 @@
       if (modalId === 'clientModal') {
         convertingInquiryId = null;
       }
+    },
+
+    // Reusable client-side compressed image uploader (safe for Firestore 1 MB doc limit)
+    handleImageUpload: function(fileInput, targetInputId, previewId, opts) {
+      var file = fileInput && fileInput.files && fileInput.files[0];
+      if (!file) return;
+      if (!file.type || file.type.indexOf('image/') !== 0) {
+        showToast('Please select a valid image file (JPG, PNG, WebP).', 'error');
+        fileInput.value = '';
+        return;
+      }
+      opts = opts || {};
+      var maxSize = opts.maxSize || 640;
+      var quality = opts.quality || 0.8;
+      var format = opts.format || 'image/jpeg';
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        var img = new Image();
+        img.onload = function() {
+          var w = img.width;
+          var h = img.height;
+          if (w > maxSize || h > maxSize) {
+            if (w >= h) {
+              h = Math.round(h * (maxSize / w));
+              w = maxSize;
+            } else {
+              w = Math.round(w * (maxSize / h));
+              h = maxSize;
+            }
+          }
+          var canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          var ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          var dataUrl = canvas.toDataURL(format, quality);
+          // Fallback to JPEG if PNG data URL is too big for Firestore doc budget
+          if (format === 'image/png' && dataUrl.length > 160000) {
+            ctx.globalCompositeOperation = 'destination-over';
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+            dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          }
+          var kb = Math.round((dataUrl.length * 0.75) / 1024);
+          if (kb > 220) {
+            showToast('Image is still too large (' + kb + ' KB). Please use a smaller photo.', 'error');
+            fileInput.value = '';
+            return;
+          }
+          setVal(targetInputId, dataUrl);
+          var prev = document.getElementById(previewId);
+          var wrap = document.getElementById(previewId + 'Wrap');
+          if (prev) prev.src = dataUrl;
+          if (wrap) wrap.classList.add('has-img');
+          showToast('Photo uploaded & compressed (' + kb + ' KB)! Click Save to sync.', 'success');
+          fileInput.value = '';
+        };
+        img.onerror = function() {
+          showToast('Could not read image file.', 'error');
+          fileInput.value = '';
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
     },
 
     // Service CRUD
