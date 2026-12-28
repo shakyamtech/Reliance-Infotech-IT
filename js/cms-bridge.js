@@ -119,13 +119,13 @@
       var currentLang = (window.RelianceI18n && typeof window.RelianceI18n.getLang === 'function')
         ? window.RelianceI18n.getLang()
         : 'en';
-      if (currentLang === 'en' && data.hero && document.querySelector('.ve-hero-title, .hero-area, .ve-hero')) {
+      if (currentLang === 'en' && data.hero && document.querySelector('.ve-hero-left, .ve-hero-title, .hero-area, .ve-hero')) {
         var hero = data.hero;
-        var hTitle = document.querySelector('.ve-hero-title h1, .hero-content h2, .ve-hero-heading');
+        var hTitle = document.querySelector('.ve-hero-left h1, .ve-hero-title h1, .hero-content h2, .ve-hero-heading');
         if (hTitle && hero.title) {
           hTitle.innerHTML = hero.title;
         }
-        var hSubtitle = document.querySelector('.ve-hero-sub, .hero-content p, .ve-hero-p');
+        var hSubtitle = document.querySelector('.ve-hero-left > p, .ve-hero-sub, .hero-content p, .ve-hero-p');
         if (hSubtitle && hero.subtitle) {
           hSubtitle.textContent = hero.subtitle;
         }
