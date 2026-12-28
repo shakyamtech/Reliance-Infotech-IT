@@ -6,6 +6,12 @@
 (function () {
   'use strict';
 
+  // Redirect legacy Firebase Hosting domains to primary custom domain (preserving path/query/hash)
+  if (/(^|\.)reliance-infotech\.(web\.app|firebaseapp\.com)$/i.test(window.location.hostname)) {
+    window.location.replace('https://relianceit.com.np' + window.location.pathname + window.location.search + window.location.hash);
+    return;
+  }
+
   var THEME_KEY = 'Reliance_Site_Theme';
   var CMS_KEY = 'RelianceCMS_Data';
   var VALID = ['navy', 'corporate-light', 'royal-blue', 'warm-ivory'];
