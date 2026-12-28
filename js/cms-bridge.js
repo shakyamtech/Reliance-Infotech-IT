@@ -160,6 +160,113 @@
           '</div>';
         }).join('');
       }
+
+      // 4. Render Tech Insights & Blog dynamically from Firestore CMS (post.html & post-2.html)
+      var insRow = document.getElementById('dynamicInsightsRow');
+      if (insRow && Array.isArray(data.insights) && data.insights.length > 0) {
+        var pageNum = Number(insRow.getAttribute('data-page')) || 1;
+        var escI = function(s) {
+          return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        };
+        var resolveInsImg = function(src) {
+          if (!src) return 'img/bg-img/server-room.jpg';
+          var str = String(src).trim();
+          if (/^(https?:|data:|\/)/i.test(str)) return str;
+          return str;
+        };
+        var pageItems = data.insights.filter(function(art) {
+          return (Number(art.page) || 1) === pageNum;
+        });
+        if (pageItems.length > 0) {
+          insRow.innerHTML = pageItems.map(function(art) {
+            var imgUrl = resolveInsImg(art.image).replace(/'/g, '%27');
+            return '<div class="col-12 col-md-6">' +
+              '<div class="ve-insight-card">' +
+                '<div class="ve-insight-img bg-img" style="background-image:url(\'' + escI(imgUrl) + '\');"></div>' +
+                '<div class="ve-insight-body">' +
+                  '<span class="ve-insight-cat">' + escI(art.category) + '</span>' +
+                  '<h5><a href="single-post.html">' + escI(art.title) + '</a></h5>' +
+                  '<p>' + escI(art.summary) + '</p>' +
+                  '<div class="ve-insight-meta"><span><i class="fa fa-calendar"></i> ' + escI(art.date) + '</span><a href="single-post.html">Read More <i class="fa fa-arrow-right"></i></a></div>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+        } else {
+          insRow.innerHTML = '<div class="col-12"><p style="text-align:center;color:#64748b;padding:40px 0;">No articles published on this page yet.</p></div>';
+        }
+      }
+
+      // 5. Render Client Reviews marquee dynamically from Firestore CMS (index.html)
+      var testiTrack = document.querySelector('.ve-testi-marquee-track');
+      if (testiTrack && Array.isArray(data.testimonials) && data.testimonials.length > 0) {
+        var escT = function(s) {
+          return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        };
+        var resolveTAvatar = function(src) {
+          if (!src) return 'img/bg-img/client-ramesh.jpg?v=2';
+          var str = String(src).trim();
+          if (/^(https?:|data:|\/)/i.test(str)) return str;
+          return str;
+        };
+        var buildCards = function(items) {
+          return items.map(function(t) {
+            var stars = '&#9733;'.repeat(Math.max(1, Math.min(5, Number(t.stars || t.rating) || 5)));
+            var avatar = resolveTAvatar(t.avatar || t.image);
+            return '<div class="ve-testi-card">' +
+              '<span class="ve-testi-badge">' + escT(t.badge || t.category || 'Client Review') + '</span>' +
+              '<div class="ve-testi-stars">' + stars + '</div>' +
+              '<p>&ldquo;' + escT(t.comment || t.quote || t.text || t.review) + '&rdquo;</p>' +
+              '<div class="ve-testi-author">' +
+                '<div class="ve-testi-avatar"><img src="' + escT(avatar) + '" alt="' + escT(t.name) + '"></div>' +
+                '<div><strong>' + escT(t.name) + '</strong><span>' + escT(t.role || t.company) + '</span></div>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+        };
+        // Duplicate once so infinite CSS marquee loops seamlessly
+        var cardsHtml = buildCards(data.testimonials);
+        testiTrack.innerHTML = cardsHtml + cardsHtml;
+      }
+
+      // 6. Render Partner Logos dynamically from Firestore CMS (index.html)
+      var logosSlider = document.querySelector('.ve-clients-slider');
+      if (logosSlider && Array.isArray(data.logos) && data.logos.length > 0 && window.jQuery && window.jQuery.fn && window.jQuery.fn.owlCarousel) {
+        var escL = function(s) {
+          return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        };
+        var resolveLImg = function(src) {
+          if (!src) return '';
+          var str = String(src).trim();
+          if (/^(https?:|data:|\/)/i.test(str)) return str;
+          return str;
+        };
+        var validLogos = data.logos.filter(function(l) {
+          var img = String((l && l.image) || '');
+          return img && img.indexOf('img/bg-img/cisco') === -1 && img.indexOf('img/partners/') === -1;
+        });
+        if (validLogos.length > 0) {
+          var $s = window.jQuery(logosSlider);
+          if ($s.hasClass('owl-loaded')) {
+            $s.trigger('destroy.owl.carousel');
+          }
+          logosSlider.innerHTML = validLogos.map(function(l) {
+            return '<div class="ve-client-card" title="' + escL(l.name) + '">' +
+              '<img src="' + escL(resolveLImg(l.image)) + '" alt="' + escL(l.name) + '" loading="lazy" decoding="async">' +
+            '</div>';
+          }).join('');
+          $s.owlCarousel({
+            loop: validLogos.length > 4,
+            margin: 20,
+            nav: false,
+            dots: false,
+            autoplay: true,
+            autoplayTimeout: 2500,
+            smartSpeed: 600,
+            responsive: { 0: { items: 2 }, 576: { items: 3 }, 992: { items: 5 }, 1200: { items: 6 } }
+          });
+        }
+      }
     }
   };
 
