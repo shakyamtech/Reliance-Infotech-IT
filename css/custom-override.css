@@ -2574,6 +2574,10 @@ html[lang="ne"] .ve-hero-left .ve-hero-rot-h {
   line-height: 1.28;
 }
 
+.ve-service-card[id] {
+  scroll-margin-top: 100px;
+}
+
 .ve-sb-digital-note {
   margin: -14px 0 24px;
   display: flex;
