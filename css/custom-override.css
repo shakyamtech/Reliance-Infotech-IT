@@ -2762,6 +2762,83 @@ html[lang="ne"] .ve-hero-left .ve-hero-rot-h {
   }
 }
 @media (max-width: 767px) {
+  .ve-hero-left {
+    padding: 24px 20px 28px;
+  }
+  .ve-hero-text-rotator {
+    align-items: start;
+  }
+  .ve-hero-text-slide .ve-hero-badge {
+    margin-bottom: 12px;
+    font-size: 10.5px;
+    letter-spacing: 0.9px;
+  }
+  .ve-hero-left h1,
+  .ve-hero-left .ve-hero-rot-h {
+    font-size: 27px;
+    line-height: 1.16;
+    margin-bottom: 12px;
+  }
+  html[lang="ne"] .ve-hero-left h1,
+  html[lang="ne"] .ve-hero-left .ve-hero-rot-h {
+    font-size: 24px;
+    line-height: 1.28;
+  }
+  .ve-hero-left p {
+    font-size: 14.5px;
+    line-height: 1.58;
+    margin-bottom: 18px;
+  }
+  .ve-hero-btns {
+    margin-bottom: 24px;
+  }
+  .ve-hero-btns .ve-btn-primary {
+    width: 100%;
+    padding: 13px 20px;
+    font-size: 14.5px;
+  }
+  .ve-hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(15, 23, 42, 0.08);
+    text-align: center;
+  }
+  .ve-stat-divider {
+    display: none;
+  }
+  .ve-stat {
+    min-width: 0;
+  }
+  .ve-stat strong {
+    font-size: 21px;
+    line-height: 1.15;
+    margin-bottom: 3px;
+  }
+  .ve-stat span {
+    font-size: 9.5px;
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+    display: block;
+  }
+  .ve-sb-digital-note {
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 11px 13px;
+    font-size: 13px;
+    margin: -10px 0 20px;
+  }
+  .ve-sb-digital-note a {
+    display: inline-block;
+    margin-top: 2px;
+  }
+  .ve-hero-right {
+    height: 240px;
+  }
+}
+
+@media (max-width: 767px) {
   .ve-contact-section .ve-form-row,
   .ve-contact-form .ve-form-row {
     grid-template-columns: 1fr;
