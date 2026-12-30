@@ -70,13 +70,32 @@
     renderAll();
   }
 
-  // Save active data
+  // Save active data (with honest Firestore sync confirmation)
   function saveData(quiet, syncCloud) {
-    var success = RelianceCMS.saveData(currentData, syncCloud !== undefined ? syncCloud : true);
-    if (success && !quiet) {
-      showToast('Changes saved and synchronized with live site!', 'success');
+    var shouldSync = syncCloud !== undefined ? syncCloud : true;
+    var success = RelianceCMS.saveData(currentData, false);
+    if (!success) {
+      if (!quiet) showToast('Could not save changes locally.', 'error');
+      return false;
     }
-    return success;
+    if (shouldSync && window.RelianceFirebase && typeof window.RelianceFirebase.saveCMSData === 'function' && window.RelianceFirebase.isReady) {
+      window.RelianceFirebase.saveCMSData(currentData).then(function(res) {
+        if (res && res.success) {
+          if (!quiet) showToast('Changes saved to Cloud Database & live site!', 'success');
+        } else {
+          var errMsg = (res && res.errorMessage) ? res.errorMessage : 'Cloud database save failed.';
+          if (/exceeds the maximum allowed size|maximum size|1048576/i.test(errMsg)) {
+            errMsg = 'Cloud save failed: total data exceeds Firestore 1 MB limit. Try a smaller image.';
+          }
+          showToast('Cloud Save Error: ' + errMsg, 'error');
+        }
+      }).catch(function(e) {
+        showToast('Cloud Save Error: ' + ((e && e.message) || String(e)), 'error');
+      });
+    } else if (!quiet) {
+      showToast('Saved locally (Firebase not connected).', 'info');
+    }
+    return true;
   }
 
   // Render all modules
@@ -1193,6 +1212,10 @@
     addLogo: function() {
       document.getElementById('logoForm').reset();
       setVal('logoEditId', '');
+      var prev = document.getElementById('logoImgPreview');
+      var wrap = document.getElementById('logoImgPreviewWrap');
+      if (prev) prev.src = '';
+      if (wrap) wrap.classList.remove('has-img');
       this.openModal('logoModal');
     },
     editLogo: function(id) {
@@ -1201,6 +1224,10 @@
       setVal('logoEditId', l.id);
       setVal('logoName', l.name);
       setVal('logoImage', l.image);
+      var prev = document.getElementById('logoImgPreview');
+      var wrap = document.getElementById('logoImgPreviewWrap');
+      if (prev) prev.src = resolvePartnerLogoSrc(l.image);
+      if (wrap) wrap.classList.toggle('has-img', !!l.image);
       this.openModal('logoModal');
     },
     deleteLogo: function(id) {
