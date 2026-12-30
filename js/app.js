@@ -148,7 +148,7 @@ document.addEventListener('click', function(e) {
     if (slides.length <= 1) return;
 
     var current = 0;
-    var animPresets = ['classic', 'editorial', 'wipe', 'split', 'depth'];
+    var animPresets = ['classic', 'editorial', 'split', 'depth'];
     var textRotator = document.getElementById('veHeroTextRotator');
     var timer = null;
 

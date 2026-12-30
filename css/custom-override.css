@@ -2555,30 +2555,6 @@ html[lang="ne"] .ve-qpkg-kicker {
   transition: all 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.28s;
 }
 
-/* Preset 2: Curtain Wipe (Badge L->R clip, Heading bottom->top mask, Para from right) */
-.ve-hero-text-rotator[data-anim="wipe"] .ve-hero-text-slide:not(.active) .ve-hero-badge {
-  clip-path: inset(0 100% 0 0);
-  transform: translateX(-10px);
-}
-.ve-hero-text-rotator[data-anim="wipe"] .ve-hero-text-slide:not(.active) h1,
-.ve-hero-text-rotator[data-anim="wipe"] .ve-hero-text-slide:not(.active) .ve-hero-rot-h {
-  clip-path: inset(0 0 100% 0);
-  transform: translateY(22px);
-}
-.ve-hero-text-rotator[data-anim="wipe"] .ve-hero-text-slide:not(.active) p {
-  transform: translateX(30px);
-}
-.ve-hero-text-rotator[data-anim="wipe"] .ve-hero-text-slide.active .ve-hero-badge {
-  transition: all 0.58s cubic-bezier(0.16, 1, 0.3, 1) 0.05s;
-}
-.ve-hero-text-rotator[data-anim="wipe"] .ve-hero-text-slide.active h1,
-.ve-hero-text-rotator[data-anim="wipe"] .ve-hero-text-slide.active .ve-hero-rot-h {
-  transition: all 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.14s;
-}
-.ve-hero-text-rotator[data-anim="wipe"] .ve-hero-text-slide.active p {
-  transition: all 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.26s;
-}
-
 /* Preset 3: Opposing Kinetic Split (Badge drops, Heading from left, Para from right) */
 .ve-hero-text-rotator[data-anim="split"] .ve-hero-text-slide:not(.active) .ve-hero-badge {
   transform: translateY(-20px);
