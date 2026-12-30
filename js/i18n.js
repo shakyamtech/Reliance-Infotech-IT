@@ -17,6 +17,9 @@
   var HTML_DICT = {
     // --- index.html ---
     'hero-title': 'नेपालका कार्यालय र विद्यालयका लागि<br>भरपर्दो <span class="ve-highlight">आईटी सामग्री र स्मार्टबोर्ड</span>',
+    'hero-slide2-title': 'सुरक्षित <span class="ve-highlight">नेटवर्किङ, सीसीटीभी</span><br>र भरपर्दो एएमसी सपोर्ट',
+    'hero-slide3-title': 'फुल-स्ट्याक <span class="ve-highlight">वेबसाइट,</span><br><span class="ve-highlight">होस्टिङ</span> र मोबाइल एप',
+    'sb-digital-note': '<strong>विद्यालय, कार्यालय र व्यवसायका लागि फुल-स्ट्याक वेबसाइट, क्लाउड होस्टिङ र मोबाइल एप</strong> पनि बनाउँदैछौं। <a href="quote.html?pkg=digital#quote-packages">हाम्रो टिमलाई सोध्नुहोस् &rarr;</a>',
     'smartboard-title': 'इन्टर्‍याक्टिभ <span>स्मार्टबोर्ड</span> र डिजिटल कक्षाकोठा',
     'md-title': 'हाम्रा प्रबन्ध निर्देशकको <span>व्यक्तिगत सन्देश</span>',
     'home-services-title': 'व्यापक आईटी <span>समाधानहरू</span>',
@@ -645,7 +648,33 @@
     'AMC & IT Maintenance': 'एएमसी र आईटी मर्मत',
     'Solution Design': 'समाधान डिजाइन',
     'Deployment': 'जडान',
-    'AMC Support': 'एएमसी सपोर्ट'
+    'AMC Support': 'एएमसी सपोर्ट',
+
+    // --- New Rotating Hero Slides ---
+    'Enterprise Infrastructure & Support': 'इन्टरप्राइज पूर्वाधार र सपोर्ट',
+    'From structured LAN and Wi-Fi 6 cabling to IP surveillance, biometric systems, servers, and rapid on-site Annual Maintenance Contracts (AMC) — we keep your office running smoothly with zero downtime.': 'स्ट्रक्चर्ड LAN र वाइफाइ ६ केबलिङदेखि IP निगरानी, बायोमेट्रिक प्रणाली, सर्भर र छिटो अन-साइट वार्षिक मर्मत सम्झौता (AMC) सम्म — हामी तपाईंको कार्यालयलाई निरन्तर सुचारु राख्छौं।',
+    'New · Digital & Software Solutions': 'नयाँ · डिजिटल र सफ्टवेयर समाधान',
+    'We now also design, develop, and host full-stack business websites, custom admin portals, official business emails, and Android/iOS mobile apps — built end-to-end by our team for schools, offices, and growing companies.': 'अब हामी विद्यालय, कार्यालय र बढ्दो व्यवसायहरूका लागि फुल-स्ट्याक वेबसाइट, कस्टम एडमिन पोर्टल, आधिकारिक बिजनेस इमेल र Android/iOS मोबाइल एपहरू पनि डिजाइन, विकास र होस्ट गर्छौं।',
+
+    // --- Updated Services & Quote Cards ---
+    'Full-stack responsive websites, cloud hosting, business email, custom admin portals, and Android/iOS mobile apps.': 'फुल-स्ट्याक रेस्पोन्सिभ वेबसाइट, क्लाउड होस्टिङ, बिजनेस इमेल, कस्टम एडमिन पोर्टल र Android/iOS मोबाइल एपहरू।',
+    'Web, Cloud Hosting & Mobile Apps': 'वेब, क्लाउड होस्टिङ र मोबाइल एप',
+    'Full-stack responsive websites, custom admin panels & CMS, cloud hosting, official business email setup, and Android/iOS mobile applications for schools and enterprises.': 'विद्यालय र संस्थाहरूका लागि फुल-स्ट्याक रेस्पोन्सिभ वेबसाइट, कस्टम एडमिन प्यानल र CMS, क्लाउड होस्टिङ, आधिकारिक बिजनेस इमेल सेटअप र Android/iOS मोबाइल एपहरू।',
+    'Web & Software': 'वेब र सफ्टवेयर',
+    'Web, Hosting & Mobile Apps': 'वेब, होस्टिङ र मोबाइल एप',
+    'Full-Stack Business Websites': 'फुल-स्ट्याक बिजनेस वेबसाइट',
+    'Custom Admin Panel & CMS': 'कस्टम एडमिन प्यानल र CMS',
+    'Cloud Hosting & Business Email': 'क्लाउड होस्टिङ र बिजनेस इमेल',
+    'Android / iOS Mobile Apps': 'Android / iOS मोबाइल एपहरू',
+    'Free Discovery Call & Quote': 'निःशुल्क परामर्श र कोटेशन',
+    'Website & Hosting': 'वेबसाइट र होस्टिङ',
+    'Mobile App (iOS/Android)': 'मोबाइल एप (iOS/Android)',
+    'Web Development, Hosting & Mobile Apps': 'वेब विकास, होस्टिङ र मोबाइल एप',
+
+    // --- Contact Map Action Buttons ---
+    'Share': 'शेयर गर्नुहोस्',
+    'Copy Link': 'लिंक कपी',
+    'Directions': 'दिशा निर्देशन'
   };
 
   // Placeholder translations (exact match)
