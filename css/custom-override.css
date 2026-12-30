@@ -1400,8 +1400,8 @@ body { padding-top:0; }
   position: relative;
 }
 .ve-clients-slider.owl-carousel .owl-stage-outer {
-  padding: 12px 6px 16px 6px !important;
-  margin: -12px -6px -16px -6px !important;
+  padding: 14px 6px 18px 6px !important;
+  margin: 0 -6px !important;
   overflow: hidden;
 }
 .ve-clients-slider .owl-stage {
@@ -1410,7 +1410,7 @@ body { padding-top:0; }
 }
 .ve-clients-slider-wrap {
   min-height: 120px;
-  overflow: hidden;
+  overflow: visible;
 }
 .ve-client-card {
   background: #ffffff;
