@@ -2464,4 +2464,96 @@ html[lang="ne"] .ve-qpkg-kicker {
   }
 }
 
+/* ============================================================
+   ROTATING HERO TEXT & DIGITAL SOLUTIONS NOTE
+   ============================================================ */
+.ve-hero-text-rotator {
+  display: grid;
+  align-items: start;
+}
+.ve-hero-text-slide {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease, transform 0.5s ease, visibility 0.5s ease;
+  pointer-events: none;
+}
+.ve-hero-text-slide.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.ve-hero-left .ve-hero-rot-h {
+  font-size: 62px;
+  line-height: 1.1;
+  color: #fff;
+  font-weight: 900;
+  margin-bottom: 22px;
+}
+.ve-hero-left .ve-hero-rot-h .ve-highlight {
+  color: var(--ve-gold);
+}
+@media (max-width: 1199px) {
+  .ve-hero-left .ve-hero-rot-h { font-size: 50px; }
+}
+@media (max-width: 767px) {
+  .ve-hero-left .ve-hero-rot-h { font-size: 32px; }
+}
+@media (max-width: 575px) {
+  .ve-hero-left .ve-hero-rot-h { font-size: 26px; }
+}
+@media (min-width: 992px) and (max-height: 860px) {
+  .ve-hero-left .ve-hero-rot-h {
+    font-size: clamp(36px, 3.4vw, 54px);
+    margin-bottom: 16px;
+  }
+}
+@media (min-width: 992px) and (max-height: 700px) {
+  .ve-hero-left .ve-hero-rot-h {
+    font-size: clamp(30px, 2.85vw, 40px);
+    line-height: 1.12;
+    margin-bottom: 10px;
+  }
+}
+html[lang="ne"] .ve-hero-left .ve-hero-rot-h {
+  font-size: clamp(30px, 3.15vw, 44px);
+  line-height: 1.28;
+}
+
+.ve-sb-digital-note {
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 540px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border-left: 3px solid var(--ve-gold);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.ve-sb-digital-note i {
+  color: var(--ve-gold);
+  font-size: 15px;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+.ve-sb-digital-note strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+.ve-sb-digital-note a {
+  color: var(--ve-gold2);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ve-sb-digital-note a:hover {
+  text-decoration: underline;
+}
+
 

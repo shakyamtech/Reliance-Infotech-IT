@@ -144,6 +144,7 @@ document.addEventListener('click', function(e) {
     if (!heroRight) return;
     var slides = heroRight.querySelectorAll('.ve-hero-slide');
     var dots = heroRight.querySelectorAll('.ve-hero-slide-dot');
+    var textSlides = document.querySelectorAll('#veHeroTextRotator .ve-hero-text-slide');
     if (slides.length <= 1) return;
 
     var current = 0;
@@ -153,6 +154,10 @@ document.addEventListener('click', function(e) {
         current = (idx + slides.length) % slides.length;
         slides.forEach(function(s, i) { s.classList.toggle('active', i === current); });
         dots.forEach(function(d, i) { d.classList.toggle('active', i === current); });
+        if (textSlides.length > 0) {
+            var textIdx = current % textSlides.length;
+            textSlides.forEach(function(ts, i) { ts.classList.toggle('active', i === textIdx); });
+        }
     }
 
     function start() {

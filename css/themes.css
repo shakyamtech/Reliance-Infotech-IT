@@ -81,10 +81,12 @@ html[data-theme="corporate-light"] .ve-hero-badge {
 html[data-theme="corporate-light"] .ve-hero-badge::before {
   background: #d62828;
 }
-html[data-theme="corporate-light"] .ve-hero-left h1 {
+html[data-theme="corporate-light"] .ve-hero-left h1,
+html[data-theme="corporate-light"] .ve-hero-left .ve-hero-rot-h {
   color: #0f2942;
 }
-html[data-theme="corporate-light"] .ve-hero-left h1 .ve-highlight {
+html[data-theme="corporate-light"] .ve-hero-left h1 .ve-highlight,
+html[data-theme="corporate-light"] .ve-hero-left .ve-hero-rot-h .ve-highlight {
   color: #0f4c81;
 }
 html[data-theme="corporate-light"] .ve-hero-left p {
@@ -369,10 +371,12 @@ html[data-theme="warm-ivory"] .ve-hero-badge {
   color: #a67408;
   border-bottom-color: rgba(201,147,14,0.45);
 }
-html[data-theme="warm-ivory"] .ve-hero-left h1 {
+html[data-theme="warm-ivory"] .ve-hero-left h1,
+html[data-theme="warm-ivory"] .ve-hero-left .ve-hero-rot-h {
   color: #1e293b;
 }
-html[data-theme="warm-ivory"] .ve-hero-left h1 .ve-highlight {
+html[data-theme="warm-ivory"] .ve-hero-left h1 .ve-highlight,
+html[data-theme="warm-ivory"] .ve-hero-left .ve-hero-rot-h .ve-highlight {
   color: #b8830b;
 }
 html[data-theme="warm-ivory"] .ve-hero-left p {
