@@ -2470,6 +2470,7 @@ html[lang="ne"] .ve-qpkg-kicker {
 .ve-hero-text-rotator {
   display: grid;
   align-items: center;
+  cursor: pointer;
 }
 .ve-hero-text-slide {
   grid-area: 1 / 1;

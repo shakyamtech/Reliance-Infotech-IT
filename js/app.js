@@ -172,6 +172,10 @@ document.addEventListener('click', function(e) {
     dots.forEach(function(d, i) {
         d.addEventListener('click', function() { go(i); start(); });
     });
+    var textRotator = document.getElementById('veHeroTextRotator');
+    if (textRotator) {
+        textRotator.addEventListener('click', function() { go(current + 1); start(); });
+    }
     heroRight.addEventListener('mouseenter', stop);
     heroRight.addEventListener('mouseleave', start);
 
