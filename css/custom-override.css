@@ -2475,15 +2475,66 @@ html[lang="ne"] .ve-qpkg-kicker {
   grid-area: 1 / 1;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(10px);
-  transition: opacity 0.5s ease, transform 0.5s ease, visibility 0.5s ease;
   pointer-events: none;
+  transform: translateY(-14px);
+  filter: blur(5px);
+  transition:
+    opacity 0.36s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.36s cubic-bezier(0.4, 0, 0.2, 1),
+    filter 0.36s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0.36s ease;
+}
+.ve-hero-text-slide .ve-hero-badge,
+.ve-hero-text-slide h1,
+.ve-hero-text-slide .ve-hero-rot-h,
+.ve-hero-text-slide p {
+  opacity: 0;
+  transform: translateY(20px);
+  filter: blur(6px);
+  transition:
+    opacity 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+    filter 0.32s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .ve-hero-text-slide.active {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0);
   pointer-events: auto;
+  transform: translateY(0);
+  filter: blur(0);
+  transition:
+    opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0.45s ease;
+}
+.ve-hero-text-slide.active .ve-hero-badge,
+.ve-hero-text-slide.active h1,
+.ve-hero-text-slide.active .ve-hero-rot-h,
+.ve-hero-text-slide.active p {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ve-hero-text-slide.active .ve-hero-badge { transition-delay: 0.05s; }
+.ve-hero-text-slide.active h1,
+.ve-hero-text-slide.active .ve-hero-rot-h { transition-delay: 0.13s; }
+.ve-hero-text-slide.active p { transition-delay: 0.23s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ve-hero-text-slide,
+  .ve-hero-text-slide .ve-hero-badge,
+  .ve-hero-text-slide h1,
+  .ve-hero-text-slide .ve-hero-rot-h,
+  .ve-hero-text-slide p {
+    transition: opacity 0.2s ease !important;
+    transform: none !important;
+    filter: none !important;
+  }
 }
 .ve-hero-left .ve-hero-rot-h {
   font-size: 62px;

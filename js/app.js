@@ -162,7 +162,7 @@ document.addEventListener('click', function(e) {
 
     function start() {
         stop();
-        timer = setInterval(function() { go(current + 1); }, 4800);
+        timer = setInterval(function() { go(current + 1); }, 3600);
     }
 
     function stop() {
