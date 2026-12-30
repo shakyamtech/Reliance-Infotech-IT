@@ -2493,29 +2493,29 @@ html[lang="ne"] .ve-qpkg-kicker {
     filter 0.26s ease;
 }
 
-/* Active slide wrapper */
-.ve-hero-text-slide.active {
+/* Active slide wrapper — high specificity so no preset can ever trap it hidden */
+.ve-hero-text-rotator .ve-hero-text-slide.active {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transform: translateY(0);
   transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
 }
-.ve-hero-text-slide.active .ve-hero-badge,
-.ve-hero-text-slide.active h1,
-.ve-hero-text-slide.active .ve-hero-rot-h,
-.ve-hero-text-slide.active p {
+.ve-hero-text-rotator .ve-hero-text-slide.active .ve-hero-badge,
+.ve-hero-text-rotator .ve-hero-text-slide.active h1,
+.ve-hero-text-rotator .ve-hero-text-slide.active .ve-hero-rot-h,
+.ve-hero-text-rotator .ve-hero-text-slide.active p {
   opacity: 1;
   transform: none;
-  filter: blur(0);
+  filter: none;
   clip-path: inset(0 0 0 0);
 }
 
 /* Preset 0: Classic (Original smooth staggered blur-reveal) */
-.ve-hero-text-rotator[data-anim="classic"] .ve-hero-text-slide .ve-hero-badge,
-.ve-hero-text-rotator[data-anim="classic"] .ve-hero-text-slide h1,
-.ve-hero-text-rotator[data-anim="classic"] .ve-hero-text-slide .ve-hero-rot-h,
-.ve-hero-text-rotator[data-anim="classic"] .ve-hero-text-slide p {
+.ve-hero-text-rotator[data-anim="classic"] .ve-hero-text-slide:not(.active) .ve-hero-badge,
+.ve-hero-text-rotator[data-anim="classic"] .ve-hero-text-slide:not(.active) h1,
+.ve-hero-text-rotator[data-anim="classic"] .ve-hero-text-slide:not(.active) .ve-hero-rot-h,
+.ve-hero-text-rotator[data-anim="classic"] .ve-hero-text-slide:not(.active) p {
   transform: translateY(20px);
   filter: blur(6px);
 }
@@ -2531,16 +2531,16 @@ html[lang="ne"] .ve-qpkg-kicker {
 }
 
 /* Preset 1: Editorial (Badge from left, Heading blur-rise, Para float-up) */
-.ve-hero-text-rotator[data-anim="editorial"] .ve-hero-text-slide .ve-hero-badge {
+.ve-hero-text-rotator[data-anim="editorial"] .ve-hero-text-slide:not(.active) .ve-hero-badge {
   transform: translateX(-26px);
   filter: blur(3px);
 }
-.ve-hero-text-rotator[data-anim="editorial"] .ve-hero-text-slide h1,
-.ve-hero-text-rotator[data-anim="editorial"] .ve-hero-text-slide .ve-hero-rot-h {
+.ve-hero-text-rotator[data-anim="editorial"] .ve-hero-text-slide:not(.active) h1,
+.ve-hero-text-rotator[data-anim="editorial"] .ve-hero-text-slide:not(.active) .ve-hero-rot-h {
   transform: translateY(26px);
   filter: blur(8px);
 }
-.ve-hero-text-rotator[data-anim="editorial"] .ve-hero-text-slide p {
+.ve-hero-text-rotator[data-anim="editorial"] .ve-hero-text-slide:not(.active) p {
   transform: translateY(20px);
   filter: blur(4px);
 }
@@ -2556,16 +2556,16 @@ html[lang="ne"] .ve-qpkg-kicker {
 }
 
 /* Preset 2: Curtain Wipe (Badge L->R clip, Heading bottom->top mask, Para from right) */
-.ve-hero-text-rotator[data-anim="wipe"] .ve-hero-text-slide .ve-hero-badge {
+.ve-hero-text-rotator[data-anim="wipe"] .ve-hero-text-slide:not(.active) .ve-hero-badge {
   clip-path: inset(0 100% 0 0);
   transform: translateX(-10px);
 }
-.ve-hero-text-rotator[data-anim="wipe"] .ve-hero-text-slide h1,
-.ve-hero-text-rotator[data-anim="wipe"] .ve-hero-text-slide .ve-hero-rot-h {
+.ve-hero-text-rotator[data-anim="wipe"] .ve-hero-text-slide:not(.active) h1,
+.ve-hero-text-rotator[data-anim="wipe"] .ve-hero-text-slide:not(.active) .ve-hero-rot-h {
   clip-path: inset(0 0 100% 0);
   transform: translateY(22px);
 }
-.ve-hero-text-rotator[data-anim="wipe"] .ve-hero-text-slide p {
+.ve-hero-text-rotator[data-anim="wipe"] .ve-hero-text-slide:not(.active) p {
   transform: translateX(30px);
 }
 .ve-hero-text-rotator[data-anim="wipe"] .ve-hero-text-slide.active .ve-hero-badge {
@@ -2580,14 +2580,14 @@ html[lang="ne"] .ve-qpkg-kicker {
 }
 
 /* Preset 3: Opposing Kinetic Split (Badge drops, Heading from left, Para from right) */
-.ve-hero-text-rotator[data-anim="split"] .ve-hero-text-slide .ve-hero-badge {
+.ve-hero-text-rotator[data-anim="split"] .ve-hero-text-slide:not(.active) .ve-hero-badge {
   transform: translateY(-20px);
 }
-.ve-hero-text-rotator[data-anim="split"] .ve-hero-text-slide h1,
-.ve-hero-text-rotator[data-anim="split"] .ve-hero-text-slide .ve-hero-rot-h {
+.ve-hero-text-rotator[data-anim="split"] .ve-hero-text-slide:not(.active) h1,
+.ve-hero-text-rotator[data-anim="split"] .ve-hero-text-slide:not(.active) .ve-hero-rot-h {
   transform: translateX(-42px) skewX(-2deg);
 }
-.ve-hero-text-rotator[data-anim="split"] .ve-hero-text-slide p {
+.ve-hero-text-rotator[data-anim="split"] .ve-hero-text-slide:not(.active) p {
   transform: translateX(42px) skewX(1.5deg);
 }
 .ve-hero-text-rotator[data-anim="split"] .ve-hero-text-slide.active .ve-hero-badge {
@@ -2602,16 +2602,16 @@ html[lang="ne"] .ve-qpkg-kicker {
 }
 
 /* Preset 4: 3D Depth Lift (Badge soft scale, Heading 3D rotateX, Para rise + blur) */
-.ve-hero-text-rotator[data-anim="depth"] .ve-hero-text-slide .ve-hero-badge {
+.ve-hero-text-rotator[data-anim="depth"] .ve-hero-text-slide:not(.active) .ve-hero-badge {
   transform: scale(0.9) translateY(8px);
 }
-.ve-hero-text-rotator[data-anim="depth"] .ve-hero-text-slide h1,
-.ve-hero-text-rotator[data-anim="depth"] .ve-hero-text-slide .ve-hero-rot-h {
+.ve-hero-text-rotator[data-anim="depth"] .ve-hero-text-slide:not(.active) h1,
+.ve-hero-text-rotator[data-anim="depth"] .ve-hero-text-slide:not(.active) .ve-hero-rot-h {
   transform: perspective(800px) rotateX(22deg) translateY(24px) scale(0.96);
   transform-origin: bottom center;
   filter: blur(4px);
 }
-.ve-hero-text-rotator[data-anim="depth"] .ve-hero-text-slide p {
+.ve-hero-text-rotator[data-anim="depth"] .ve-hero-text-slide:not(.active) p {
   transform: translateY(28px);
   filter: blur(5px);
 }
