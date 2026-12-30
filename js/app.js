@@ -148,13 +148,15 @@ document.addEventListener('click', function(e) {
     if (slides.length <= 1) return;
 
     var current = 0;
-    var animIdx = 0;
-    var animPresets = ['editorial', 'wipe', 'split', 'depth'];
+    var animPresets = ['classic', 'editorial', 'wipe', 'split', 'depth'];
     var textRotator = document.getElementById('veHeroTextRotator');
     var timer = null;
 
     if (textRotator) {
-        textRotator.setAttribute('data-anim', animPresets[0]);
+        var now = new Date();
+        var localDay = Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 86400000);
+        var dailyAnim = animPresets[((localDay % animPresets.length) + animPresets.length) % animPresets.length];
+        textRotator.setAttribute('data-anim', dailyAnim);
     }
 
     function go(idx) {
@@ -162,11 +164,6 @@ document.addEventListener('click', function(e) {
         slides.forEach(function(s, i) { s.classList.toggle('active', i === current); });
         dots.forEach(function(d, i) { d.classList.toggle('active', i === current); });
         if (textSlides.length > 0) {
-            if (textRotator) {
-                animIdx = (animIdx + 1) % animPresets.length;
-                textRotator.setAttribute('data-anim', animPresets[animIdx]);
-                void textRotator.offsetWidth;
-            }
             var textIdx = current % textSlides.length;
             textSlides.forEach(function(ts, i) { ts.classList.toggle('active', i === textIdx); });
         }

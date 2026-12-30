@@ -2511,6 +2511,25 @@ html[lang="ne"] .ve-qpkg-kicker {
   clip-path: inset(0 0 0 0);
 }
 
+/* Preset 0: Classic (Original smooth staggered blur-reveal) */
+.ve-hero-text-rotator[data-anim="classic"] .ve-hero-text-slide .ve-hero-badge,
+.ve-hero-text-rotator[data-anim="classic"] .ve-hero-text-slide h1,
+.ve-hero-text-rotator[data-anim="classic"] .ve-hero-text-slide .ve-hero-rot-h,
+.ve-hero-text-rotator[data-anim="classic"] .ve-hero-text-slide p {
+  transform: translateY(20px);
+  filter: blur(6px);
+}
+.ve-hero-text-rotator[data-anim="classic"] .ve-hero-text-slide.active .ve-hero-badge {
+  transition: all 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.05s;
+}
+.ve-hero-text-rotator[data-anim="classic"] .ve-hero-text-slide.active h1,
+.ve-hero-text-rotator[data-anim="classic"] .ve-hero-text-slide.active .ve-hero-rot-h {
+  transition: all 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.13s;
+}
+.ve-hero-text-rotator[data-anim="classic"] .ve-hero-text-slide.active p {
+  transition: all 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.23s;
+}
+
 /* Preset 1: Editorial (Badge from left, Heading blur-rise, Para float-up) */
 .ve-hero-text-rotator[data-anim="editorial"] .ve-hero-text-slide .ve-hero-badge {
   transform: translateX(-26px);
