@@ -2724,6 +2724,50 @@ html[lang="ne"] .ve-hero-left .ve-hero-rot-h {
   }
 }
 
+/* Balanced Contact Page Proportions & Equal-Width Form Fields */
+.ve-contact-section .ve-form-row,
+.ve-contact-form .ve-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.ve-contact-section .ve-form-group,
+.ve-contact-form .ve-form-group {
+  min-width: 0;
+  margin-bottom: 16px;
+}
+.ve-contact-section .ve-form-group input,
+.ve-contact-section .ve-form-group select,
+.ve-contact-section .ve-form-group textarea,
+.ve-contact-form .ve-form-group input,
+.ve-contact-form .ve-form-group select,
+.ve-contact-form .ve-form-group textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.ve-contact-aside {
+  gap: 18px;
+}
+.ve-ca-box {
+  padding: 22px 24px;
+}
+.ve-ca-hours {
+  padding: 20px 24px;
+}
+@media (min-width: 992px) {
+  .ve-contact-section .ve-contact-form-wrap {
+    position: sticky;
+    top: 100px;
+  }
+}
+@media (max-width: 767px) {
+  .ve-contact-section .ve-form-row,
+  .ve-contact-form .ve-form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
 .ve-sb-digital-note {
   margin: -14px 0 24px;
   display: flex;
