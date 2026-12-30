@@ -190,6 +190,46 @@ document.addEventListener('click', function(e) {
     start();
 })();
 
+// Contact Map "Copy Link" button
+(function() {
+    var copyBtn = document.getElementById('veCopyMapLink');
+    if (!copyBtn) return;
+    copyBtn.addEventListener('click', function() {
+        var url = copyBtn.getAttribute('data-map-url') || 'https://maps.google.com/?q=27.7066857,85.3198201';
+        var label = copyBtn.querySelector('span');
+        var icon = copyBtn.querySelector('i');
+        var markCopied = function() {
+            copyBtn.classList.add('copied');
+            if (label) label.textContent = 'Copied!';
+            if (icon) icon.className = 'fa fa-check';
+            setTimeout(function() {
+                copyBtn.classList.remove('copied');
+                if (label) label.textContent = 'Copy Link';
+                if (icon) icon.className = 'fa fa-clone';
+            }, 2200);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(markCopied).catch(function() {
+                var ta = document.createElement('textarea');
+                ta.value = url;
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); } catch (e) {}
+                document.body.removeChild(ta);
+                markCopied();
+            });
+        } else {
+            var ta = document.createElement('textarea');
+            ta.value = url;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            markCopied();
+        }
+    });
+})();
+
 // Package-Wise Quote Cards & Custom Checklist Estimator (contact.html)
 (function() {
     var pkgCards = document.querySelectorAll('.ve-qpkg-card');

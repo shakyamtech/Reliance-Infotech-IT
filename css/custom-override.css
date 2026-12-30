@@ -2679,6 +2679,75 @@ html[lang="ne"] .ve-hero-left .ve-hero-rot-h {
   scroll-margin-top: 100px;
 }
 
+/* Contact Map Action Bar (Share · Copy Link · Directions) */
+.ve-map-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+  padding: 10px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(13, 27, 42, 0.05);
+}
+.ve-map-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+  border: 1px solid transparent;
+}
+.ve-map-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(13, 27, 42, 0.12);
+}
+.ve-map-btn-share {
+  background: #16a34a;
+  color: #ffffff !important;
+}
+.ve-map-btn-share:hover {
+  background: #15803d;
+}
+.ve-map-btn-copy {
+  background: #ffffff;
+  color: #0f2942;
+  border-color: #cbd5e1;
+}
+.ve-map-btn-copy:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+.ve-map-btn-copy.copied {
+  background: #ecfdf5;
+  color: #047857;
+  border-color: #6ee7b7;
+}
+.ve-map-btn-dir {
+  background: #0d2b4e;
+  color: #ffffff !important;
+}
+.ve-map-btn-dir i {
+  color: #fbbf24;
+}
+.ve-map-btn-dir:hover {
+  background: #0a2240;
+}
+@media (max-width: 480px) {
+  .ve-map-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
 .ve-sb-digital-note {
   margin: -14px 0 24px;
   display: flex;
