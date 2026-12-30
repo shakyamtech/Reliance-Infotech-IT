@@ -220,14 +220,18 @@
           return;
         }
         try {
-          // Exclude large transient inquiries from the static site content document
+          // Exclude large transient inquiries & clients (stored in their own collections)
           var payload = Object.assign({}, data);
-          delete payload.inquiries; // Stored separately in inquiries collection for optimal performance
+          delete payload.inquiries;
+          delete payload.clients;
           payload.updatedAt = firebase.firestore.FieldValue ? firebase.firestore.FieldValue.serverTimestamp() : new Date().toISOString();
 
           self.db.collection('cms_content').doc('site_data').set(payload, { merge: true })
             .then(function() { resolve({ success: true }); })
-            .catch(function(e) { resolve({ success: false, error: e }); });
+            .catch(function(e) {
+              console.error('[RelianceFirebase] saveCMSData failed:', e);
+              resolve({ success: false, error: e, errorMessage: (e && e.message) ? e.message : String(e) });
+            });
         } catch (e) {
           resolve({ success: false, error: e });
         }

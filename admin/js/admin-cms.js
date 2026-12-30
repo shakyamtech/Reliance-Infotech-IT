@@ -869,12 +869,12 @@
           var ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, w, h);
           var dataUrl = canvas.toDataURL(format, quality);
-          // Fallback to JPEG if PNG data URL is too big for Firestore doc budget
-          if (format === 'image/png' && dataUrl.length > 160000) {
+          // Fallback to JPEG if PNG data URL is too big for Firestore 1MB doc budget
+          if (format === 'image/png' && dataUrl.length > 90000) {
             ctx.globalCompositeOperation = 'destination-over';
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(0, 0, w, h);
-            dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+            dataUrl = canvas.toDataURL('image/jpeg', 0.80);
           }
           var kb = Math.round((dataUrl.length * 0.75) / 1024);
           if (kb > 220) {
@@ -1882,6 +1882,18 @@
       pendingConfirmAction = null;
       action();
     }
+  });
+
+  // Surface real Firestore sync errors instead of silently pretending save succeeded
+  window.addEventListener('reliance-cms-sync-error', function(ev) {
+    var detail = (ev && ev.detail) || {};
+    var msg = detail.errorMessage || 'Cloud database sync failed.';
+    if (/exceeds the maximum allowed size|maximum size|1048576/i.test(msg)) {
+      msg = 'Cloud save failed: total uploaded images exceed Firestore 1 MB limit. Use smaller/compressed logos or remove unused ones.';
+    } else if (detail.mode === 'local') {
+      msg = 'Saved locally only — Firebase database is not connected.';
+    }
+    showToast(msg, 'error');
   });
 
   // Init on DOM ready

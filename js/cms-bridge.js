@@ -30,7 +30,17 @@
         
         // Asynchronously sync entire CMS state to Firebase Cloud Firestore only when not disabled
         if (syncCloud !== false && window.RelianceFirebase && typeof window.RelianceFirebase.saveCMSData === 'function') {
-          window.RelianceFirebase.saveCMSData(data).catch(function() {});
+          window.RelianceFirebase.saveCMSData(data).then(function(res) {
+            if (res && res.success === false) {
+              try {
+                window.dispatchEvent(new CustomEvent('reliance-cms-sync-error', { detail: res }));
+              } catch (evErr) {}
+            }
+          }).catch(function(e) {
+            try {
+              window.dispatchEvent(new CustomEvent('reliance-cms-sync-error', { detail: { error: e, errorMessage: (e && e.message) || String(e) } }));
+            } catch (evErr) {}
+          });
         }
         return true;
       } catch (e) {

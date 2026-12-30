@@ -1142,7 +1142,7 @@
                         <label class="adm-upload-btn" title="Upload logo from device">
                             <i class="fa fa-upload"></i> Upload
                             <input type="file" accept="image/*" style="display:none;"
-                                onchange="AdminCMS.handleImageUpload(this, 'logoImage', 'logoImgPreview', {maxSize:420, quality:0.9, format:'image/png'})">
+                                onchange="AdminCMS.handleImageUpload(this, 'logoImage', 'logoImgPreview', {maxSize:320, quality:0.85, format:'image/png'})">
                         </label>
                     </div>
                     <div class="adm-upload-preview adm-upload-preview-logo" id="logoImgPreviewWrap">
@@ -1659,14 +1659,14 @@
     <!-- Firebase Cloud SDKs & Configuration -->
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
-    <script src="/js/firebase-config.js?v=2.2"></script>
+    <script src="/js/firebase-config.js?v=2.3"></script>
 
     <!-- Scripts -->
     <script src="/admin/js/admin-auth.js?v=2.1"></script>
     <script src="/js/cms-data.js?v=2.4"></script>
-    <script src="/js/cms-bridge.js?v=2.4"></script>
+    <script src="/js/cms-bridge.js?v=2.7"></script>
     <script src="/admin/js/admin-charts.js?v=2.3"></script>
-    <script src="/admin/js/admin-cms.js?v=3.6"></script>
+    <script src="/admin/js/admin-cms.js?v=3.7"></script>
 </body>
 
 </html>
