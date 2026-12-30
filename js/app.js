@@ -224,6 +224,21 @@ document.addEventListener('click', function(e) {
         });
     });
 
+    // Auto-select package when navigated with ?pkg=smartboard or ?pkg=digital
+    var params = new URLSearchParams(window.location.search);
+    var pkgParam = params.get('pkg');
+    if (pkgParam && pkgCards.length > 0) {
+        var matchCard = document.querySelector('.ve-qpkg-card[data-pkg-key="' + pkgParam + '"]');
+        if (matchCard) {
+            pkgCards.forEach(function(c) { c.classList.remove('selected'); });
+            matchCard.classList.add('selected');
+            var pSubj = matchCard.getAttribute('data-pkg-subject') || '';
+            var pDetail = matchCard.getAttribute('data-pkg-detail') || '';
+            if (subjectEl && pSubj) subjectEl.value = pSubj;
+            if (messageEl && pDetail) messageEl.value = pDetail;
+        }
+    }
+
     // Checklist state & live summary
     function updateChecklistSummary() {
         if (!summaryEl) return;

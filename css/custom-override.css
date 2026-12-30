@@ -2574,23 +2574,24 @@ html[lang="ne"] .ve-hero-left .ve-hero-rot-h {
 }
 
 .ve-sb-digital-note {
-  margin-top: 18px;
-  display: inline-flex;
-  align-items: flex-start;
-  gap: 10px;
-  max-width: 540px;
-  padding: 10px 14px;
-  border-radius: 8px;
+  margin: -14px 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 10px;
   background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-left: 3px solid var(--ve-gold);
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.86);
   font-size: 13.5px;
-  line-height: 1.5;
+  line-height: 1.45;
+  box-sizing: border-box;
 }
 .ve-sb-digital-note i {
   color: var(--ve-gold);
-  font-size: 15px;
-  margin-top: 3px;
+  font-size: 16px;
   flex-shrink: 0;
 }
 .ve-sb-digital-note strong {
