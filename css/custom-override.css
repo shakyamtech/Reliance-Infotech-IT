@@ -2469,7 +2469,7 @@ html[lang="ne"] .ve-qpkg-kicker {
    ============================================================ */
 .ve-hero-text-rotator {
   display: grid;
-  align-items: start;
+  align-items: center;
 }
 .ve-hero-text-slide {
   grid-area: 1 / 1;
