@@ -2838,10 +2838,57 @@ html[lang="ne"] .ve-hero-left .ve-hero-rot-h {
   }
 }
 
+html, body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+.ve-clients-section {
+  overflow-x: clip;
+}
+
 @media (max-width: 767px) {
   .ve-contact-section .ve-form-row,
   .ve-contact-form .ve-form-row {
     grid-template-columns: 1fr;
+  }
+  .ve-contact-info-card {
+    padding: 28px 20px;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .ve-contact-info-card:last-child {
+    border-bottom: none;
+  }
+  .ve-contact-form-wrap {
+    padding: 26px 20px;
+  }
+  .ve-contact-aside {
+    padding-left: 0;
+    margin-top: 24px;
+  }
+  .ve-newsletter-section {
+    padding: 40px 0;
+  }
+  .ve-cta-banner {
+    padding: 56px 0;
+  }
+  .ve-mvv-card {
+    padding: 28px 20px;
+  }
+  .ve-article-body {
+    padding: 22px 18px;
+  }
+  .ve-footer {
+    padding: 50px 0 0;
+  }
+  .ve-smartboard-content h2 {
+    font-size: 26px;
+  }
+  .ve-sb-badge-float {
+    padding: 10px 14px;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
   }
 }
 
