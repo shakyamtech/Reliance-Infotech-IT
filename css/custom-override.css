@@ -2477,54 +2477,135 @@ html[lang="ne"] .ve-qpkg-kicker {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateY(-14px);
-  filter: blur(5px);
-  transition:
-    opacity 0.36s cubic-bezier(0.4, 0, 0.2, 1),
-    transform 0.36s cubic-bezier(0.4, 0, 0.2, 1),
-    filter 0.36s cubic-bezier(0.4, 0, 0.2, 1),
-    visibility 0.36s ease;
+  transform: translateY(-10px);
+  transition: opacity 0.28s ease, transform 0.28s ease, visibility 0.28s ease;
 }
 .ve-hero-text-slide .ve-hero-badge,
 .ve-hero-text-slide h1,
 .ve-hero-text-slide .ve-hero-rot-h,
 .ve-hero-text-slide p {
+  will-change: transform, opacity, clip-path, filter;
   opacity: 0;
-  transform: translateY(20px);
-  filter: blur(6px);
   transition:
-    opacity 0.32s cubic-bezier(0.4, 0, 0.2, 1),
-    transform 0.32s cubic-bezier(0.4, 0, 0.2, 1),
-    filter 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity 0.26s ease,
+    transform 0.26s ease,
+    clip-path 0.26s ease,
+    filter 0.26s ease;
 }
+
+/* Active slide wrapper */
 .ve-hero-text-slide.active {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transform: translateY(0);
-  filter: blur(0);
-  transition:
-    opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-    visibility 0.45s ease;
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
 }
 .ve-hero-text-slide.active .ve-hero-badge,
 .ve-hero-text-slide.active h1,
 .ve-hero-text-slide.active .ve-hero-rot-h,
 .ve-hero-text-slide.active p {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
   filter: blur(0);
-  transition:
-    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  clip-path: inset(0 0 0 0);
 }
-.ve-hero-text-slide.active .ve-hero-badge { transition-delay: 0.05s; }
-.ve-hero-text-slide.active h1,
-.ve-hero-text-slide.active .ve-hero-rot-h { transition-delay: 0.13s; }
-.ve-hero-text-slide.active p { transition-delay: 0.23s; }
+
+/* Preset 1: Editorial (Badge from left, Heading blur-rise, Para float-up) */
+.ve-hero-text-rotator[data-anim="editorial"] .ve-hero-text-slide .ve-hero-badge {
+  transform: translateX(-26px);
+  filter: blur(3px);
+}
+.ve-hero-text-rotator[data-anim="editorial"] .ve-hero-text-slide h1,
+.ve-hero-text-rotator[data-anim="editorial"] .ve-hero-text-slide .ve-hero-rot-h {
+  transform: translateY(26px);
+  filter: blur(8px);
+}
+.ve-hero-text-rotator[data-anim="editorial"] .ve-hero-text-slide p {
+  transform: translateY(20px);
+  filter: blur(4px);
+}
+.ve-hero-text-rotator[data-anim="editorial"] .ve-hero-text-slide.active .ve-hero-badge {
+  transition: all 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.04s;
+}
+.ve-hero-text-rotator[data-anim="editorial"] .ve-hero-text-slide.active h1,
+.ve-hero-text-rotator[data-anim="editorial"] .ve-hero-text-slide.active .ve-hero-rot-h {
+  transition: all 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.14s;
+}
+.ve-hero-text-rotator[data-anim="editorial"] .ve-hero-text-slide.active p {
+  transition: all 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.28s;
+}
+
+/* Preset 2: Curtain Wipe (Badge L->R clip, Heading bottom->top mask, Para from right) */
+.ve-hero-text-rotator[data-anim="wipe"] .ve-hero-text-slide .ve-hero-badge {
+  clip-path: inset(0 100% 0 0);
+  transform: translateX(-10px);
+}
+.ve-hero-text-rotator[data-anim="wipe"] .ve-hero-text-slide h1,
+.ve-hero-text-rotator[data-anim="wipe"] .ve-hero-text-slide .ve-hero-rot-h {
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(22px);
+}
+.ve-hero-text-rotator[data-anim="wipe"] .ve-hero-text-slide p {
+  transform: translateX(30px);
+}
+.ve-hero-text-rotator[data-anim="wipe"] .ve-hero-text-slide.active .ve-hero-badge {
+  transition: all 0.58s cubic-bezier(0.16, 1, 0.3, 1) 0.05s;
+}
+.ve-hero-text-rotator[data-anim="wipe"] .ve-hero-text-slide.active h1,
+.ve-hero-text-rotator[data-anim="wipe"] .ve-hero-text-slide.active .ve-hero-rot-h {
+  transition: all 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.14s;
+}
+.ve-hero-text-rotator[data-anim="wipe"] .ve-hero-text-slide.active p {
+  transition: all 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.26s;
+}
+
+/* Preset 3: Opposing Kinetic Split (Badge drops, Heading from left, Para from right) */
+.ve-hero-text-rotator[data-anim="split"] .ve-hero-text-slide .ve-hero-badge {
+  transform: translateY(-20px);
+}
+.ve-hero-text-rotator[data-anim="split"] .ve-hero-text-slide h1,
+.ve-hero-text-rotator[data-anim="split"] .ve-hero-text-slide .ve-hero-rot-h {
+  transform: translateX(-42px) skewX(-2deg);
+}
+.ve-hero-text-rotator[data-anim="split"] .ve-hero-text-slide p {
+  transform: translateX(42px) skewX(1.5deg);
+}
+.ve-hero-text-rotator[data-anim="split"] .ve-hero-text-slide.active .ve-hero-badge {
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.04s;
+}
+.ve-hero-text-rotator[data-anim="split"] .ve-hero-text-slide.active h1,
+.ve-hero-text-rotator[data-anim="split"] .ve-hero-text-slide.active .ve-hero-rot-h {
+  transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
+}
+.ve-hero-text-rotator[data-anim="split"] .ve-hero-text-slide.active p {
+  transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.22s;
+}
+
+/* Preset 4: 3D Depth Lift (Badge soft scale, Heading 3D rotateX, Para rise + blur) */
+.ve-hero-text-rotator[data-anim="depth"] .ve-hero-text-slide .ve-hero-badge {
+  transform: scale(0.9) translateY(8px);
+}
+.ve-hero-text-rotator[data-anim="depth"] .ve-hero-text-slide h1,
+.ve-hero-text-rotator[data-anim="depth"] .ve-hero-text-slide .ve-hero-rot-h {
+  transform: perspective(800px) rotateX(22deg) translateY(24px) scale(0.96);
+  transform-origin: bottom center;
+  filter: blur(4px);
+}
+.ve-hero-text-rotator[data-anim="depth"] .ve-hero-text-slide p {
+  transform: translateY(28px);
+  filter: blur(5px);
+}
+.ve-hero-text-rotator[data-anim="depth"] .ve-hero-text-slide.active .ve-hero-badge {
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.05s;
+}
+.ve-hero-text-rotator[data-anim="depth"] .ve-hero-text-slide.active h1,
+.ve-hero-text-rotator[data-anim="depth"] .ve-hero-text-slide.active .ve-hero-rot-h {
+  transition: all 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
+}
+.ve-hero-text-rotator[data-anim="depth"] .ve-hero-text-slide.active p {
+  transition: all 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.26s;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .ve-hero-text-slide,
@@ -2535,6 +2616,7 @@ html[lang="ne"] .ve-qpkg-kicker {
     transition: opacity 0.2s ease !important;
     transform: none !important;
     filter: none !important;
+    clip-path: none !important;
   }
 }
 .ve-hero-left .ve-hero-rot-h {

@@ -148,13 +148,25 @@ document.addEventListener('click', function(e) {
     if (slides.length <= 1) return;
 
     var current = 0;
+    var animIdx = 0;
+    var animPresets = ['editorial', 'wipe', 'split', 'depth'];
+    var textRotator = document.getElementById('veHeroTextRotator');
     var timer = null;
+
+    if (textRotator) {
+        textRotator.setAttribute('data-anim', animPresets[0]);
+    }
 
     function go(idx) {
         current = (idx + slides.length) % slides.length;
         slides.forEach(function(s, i) { s.classList.toggle('active', i === current); });
         dots.forEach(function(d, i) { d.classList.toggle('active', i === current); });
         if (textSlides.length > 0) {
+            if (textRotator) {
+                animIdx = (animIdx + 1) % animPresets.length;
+                textRotator.setAttribute('data-anim', animPresets[animIdx]);
+                void textRotator.offsetWidth;
+            }
             var textIdx = current % textSlides.length;
             textSlides.forEach(function(ts, i) { ts.classList.toggle('active', i === textIdx); });
         }
@@ -172,7 +184,6 @@ document.addEventListener('click', function(e) {
     dots.forEach(function(d, i) {
         d.addEventListener('click', function() { go(i); start(); });
     });
-    var textRotator = document.getElementById('veHeroTextRotator');
     if (textRotator) {
         textRotator.addEventListener('click', function() { go(current + 1); start(); });
     }
