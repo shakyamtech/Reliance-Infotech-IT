@@ -1981,22 +1981,30 @@ html[data-theme="warm-ivory"] .adm-pd-dots i {
   flex: 1;
   min-width: 0;
 }
-.adm-upload-btn {
+.adm-upload-btn,
+.adm-form-group label.adm-upload-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 0 14px;
+  gap: 7px;
+  padding: 0 16px;
+  min-height: 44px;
   border-radius: 8px;
   background: var(--adm-gold, #d4a017);
   color: #0d1b2a !important;
   font-size: 13px;
   font-weight: 700;
+  line-height: 1;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
   transition: opacity 0.2s ease, transform 0.15s ease;
   margin: 0 !important;
+}
+.adm-upload-btn i,
+.adm-form-group label.adm-upload-btn i {
+  margin: 0;
+  line-height: 1;
 }
 .adm-upload-btn:hover {
   opacity: 0.92;
