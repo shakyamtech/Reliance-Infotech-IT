@@ -416,6 +416,52 @@
         }
         successNotice.innerHTML = successMsg;
         successNotice.style.display = 'block';
+
+        // Premium Centered Confirmation Modal
+        var oldModal = document.getElementById('veConfirmModal');
+        if (oldModal) oldModal.remove();
+        var modal = document.createElement('div');
+        modal.id = 'veConfirmModal';
+        modal.style.cssText = 'position:fixed; inset:0; z-index:99999; display:flex; align-items:center; justify-content:center; padding:18px; background:rgba(13,27,42,0.62); backdrop-filter:blur(4px); opacity:0; transition:opacity 0.25s ease;';
+        var mTitle = isNepali ? 'धन्यवाद! तपाईंको अनुरोध पठाइयो।' : 'Thank You! Request Received.';
+        var mSub = isNepali
+          ? 'हाम्रो टिमले तपाईंको विवरण प्राप्त गरेको छ र <strong>४ कार्य घण्टाभित्र</strong> सम्पर्क गर्नेछ।'
+          : 'Our team has received your inquiry and will respond within <strong>4 business hours</strong>.';
+        var mEmailNote = email
+          ? (isNepali
+              ? '<div style="margin-top:10px; font-size:13px; color:#475569; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px 12px;"><i class="fa fa-envelope-o" style="color:#d4a017; margin-right:6px;"></i>पुष्टि इमेल <strong>' + email.replace(/</g, '&lt;') + '</strong> मा पठाइनेछ।</div>'
+              : '<div style="margin-top:10px; font-size:13px; color:#475569; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px 12px;"><i class="fa fa-envelope-o" style="color:#d4a017; margin-right:6px;"></i>A confirmation copy will be sent to <strong>' + email.replace(/</g, '&lt;') + '</strong>.</div>')
+          : '';
+        var mDone = isNepali ? 'ठीक छ' : 'Done';
+        modal.innerHTML =
+          '<div style="background:#ffffff; color:#0f2942; max-width:440px; width:100%; border-radius:18px; padding:32px 26px 26px; text-align:center; box-shadow:0 24px 60px rgba(0,0,0,0.28); transform:translateY(14px) scale(0.97); transition:transform 0.28s cubic-bezier(0.16,1,0.3,1); position:relative;">' +
+            '<button type="button" id="veCmCloseX" aria-label="Close" style="position:absolute; top:14px; right:14px; width:32px; height:32px; border-radius:50%; border:none; background:#f1f5f9; color:#475569; font-size:18px; line-height:1; cursor:pointer;">&times;</button>' +
+            '<div style="width:64px; height:64px; margin:0 auto 16px; border-radius:50%; background:rgba(22,163,74,0.12); color:#16a34a; display:flex; align-items:center; justify-content:center; font-size:32px;"><i class="fa fa-check-circle"></i></div>' +
+            '<h3 style="margin:0 0 10px; font-size:21px; font-weight:800; color:#0f2942; line-height:1.3;">' + mTitle + '</h3>' +
+            '<p style="margin:0; font-size:14.5px; color:#334155; line-height:1.6;">' + mSub + '</p>' +
+            mEmailNote +
+            '<div style="display:flex; flex-direction:column; gap:10px; margin-top:22px;">' +
+              '<a class="no-wa-auto" href="' + waHref + '" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; justify-content:center; gap:8px; background:#25D366; color:#ffffff; padding:12px 20px; border-radius:10px; font-size:14.5px; font-weight:700; text-decoration:none;"><i class="fa fa-whatsapp" style="font-size:18px;"></i> ' + waBtnLabel + '</a>' +
+              '<button type="button" id="veCmDoneBtn" style="background:#0f2942; color:#ffffff; border:none; padding:11px 20px; border-radius:10px; font-size:14px; font-weight:700; cursor:pointer;">' + mDone + '</button>' +
+            '</div>' +
+          '</div>';
+        document.body.appendChild(modal);
+        requestAnimationFrame(function() {
+          modal.style.opacity = '1';
+          var inner = modal.firstElementChild;
+          if (inner) inner.style.transform = 'translateY(0) scale(1)';
+        });
+        var closeModal = function() {
+          modal.style.opacity = '0';
+          setTimeout(function() { modal.remove(); }, 220);
+          document.removeEventListener('keydown', onEsc);
+        };
+        var onEsc = function(ev) { if (ev.key === 'Escape') closeModal(); };
+        modal.addEventListener('click', function(ev) { if (ev.target === modal) closeModal(); });
+        document.getElementById('veCmCloseX').addEventListener('click', closeModal);
+        document.getElementById('veCmDoneBtn').addEventListener('click', closeModal);
+        document.addEventListener('keydown', onEsc);
+
         form.reset();
         setTimeout(function() {
           successNotice.style.display = 'none';
