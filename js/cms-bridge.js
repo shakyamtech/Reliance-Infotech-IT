@@ -83,25 +83,19 @@
         window.RelianceFirebase.saveInquiry(newInq).catch(function() {});
       }
 
-      // Asynchronously deliver instant email alert to info@relianceit.com.np (Zoho / Outlook)
+      // Asynchronously deliver instant email alert via Web3Forms (to configured recipient / Outlook + Gmail)
       try {
-        var targetEmail = (data.settings && data.settings.email && data.settings.email.indexOf('@') > 0)
-          ? data.settings.email.trim()
-          : 'info@relianceit.com.np';
-        fetch('https://formsubmit.co/ajax/' + encodeURIComponent(targetEmail), {
+        fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
             'Accept': 'application/json'
           },
           body: JSON.stringify({
-            _subject: 'New Website Inquiry: ' + newInq.subject + ' (' + newInq.name + ')',
-            _template: 'table',
-            _captcha: 'false',
-            _replyto: newInq.email || undefined,
-            _autoresponse: (newInq.subject === 'Newsletter Subscription')
-              ? 'Thank you for subscribing to Tech Updates from Reliance Infotech Pvt. Ltd.! You will receive IT product updates, Smartboard news, and special service offers. — Reliance Infotech Pvt. Ltd., Putalisadak, Kathmandu | Tel: 01-5367867 / 01-5343718 | https://relianceit.com.np'
-              : 'Namaskar ' + newInq.name + ', thank you for contacting Reliance Infotech Pvt. Ltd.! We have received your inquiry regarding "' + newInq.subject + '". Our team will review your requirements and respond within 4 business hours. For urgent support, call 01-5367867 / 01-5343718 or WhatsApp +977-9851185782. — Reliance Infotech Pvt. Ltd., Putalisadak, Kathmandu (Opposite Star Mall) | https://relianceit.com.np',
+            access_key: '1c41c744-c10c-4980-974d-a19f8ed64139',
+            from_name: 'Reliance Infotech Website',
+            subject: 'New Website Inquiry: ' + newInq.subject + ' (' + newInq.name + ')',
+            replyto: newInq.email || undefined,
             Name: newInq.name,
             Email: newInq.email || 'Not provided',
             Phone: newInq.phone || 'Not provided',
