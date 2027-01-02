@@ -939,16 +939,27 @@ a:hover {
 }
 
 .adm-modal-close {
-  background: none;
-  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid transparent;
   color: var(--adm-text-muted);
-  font-size: 22px;
+  font-size: 16px;
+  line-height: 1;
   cursor: pointer;
-  transition: var(--adm-trans);
+  flex-shrink: 0;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
 }
 
 .adm-modal-close:hover {
-  color: var(--adm-danger);
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.12);
+  transform: scale(1.06);
 }
 
 .adm-modal-footer {
@@ -1791,7 +1802,7 @@ html[data-theme="warm-ivory"] .adm-pd-dots i {
 
 /* About App Scrollable Changelog Modal */
 .adm-about-modal {
-  max-width: 720px;
+  max-width: 580px;
   width: 94%;
 }
 .adm-about-header {
