@@ -99,7 +99,7 @@
                 <button type="button" class="adm-version-chip" onclick="AdminCMS.openModal('aboutAppModal')"
                     title="View About App &amp; Full Changelog">
                     <i class="fa fa-info-circle"></i>
-                    <span>Reliance CMS <strong>v2.5.0</strong></span>
+                    <span>Reliance CMS <strong>v2.6.0</strong></span>
                 </button>
             </div>
         </aside>
@@ -268,9 +268,9 @@
 
                         <!-- Chart 2: Project Distribution -->
                         <div class="adm-chart-card">
-                            <div class="adm-chart-head">
+                            <div class="adm-chart-head" style="gap:10px; flex-wrap:wrap;">
                                 <h4>Project &amp; Service Breakdown</h4>
-                                <span>Active Deployments</span>
+                                <span style="white-space:nowrap;">Active Deployments</span>
                             </div>
                             <div class="adm-chart-canvas-wrap">
                                 <canvas id="projectDistCanvas"></canvas>
@@ -1415,7 +1415,7 @@
                     <img src="../img/core-img/logo.jpg" alt="Reliance Infotech Logo">
                     <div>
                         <h4>Reliance Infotech <span>CMS Portal</span></h4>
-                        <p>Official Website &amp; Management System · <strong>v2.5.0</strong></p>
+                        <p>Official Website &amp; Management System · <strong>v2.6.0</strong></p>
                     </div>
                 </div>
                 <button type="button" class="adm-modal-close" onclick="AdminCMS.closeModal('aboutAppModal')"
@@ -1423,13 +1423,34 @@
             </div>
 
             <div class="adm-about-stats">
-                <div class="adm-about-stat"><strong>v2.5.0</strong><span>Current Version</span></div>
-                <div class="adm-about-stat"><strong>118+</strong><span>Total Updates</span></div>
+                <div class="adm-about-stat"><strong>v2.6.0</strong><span>Current Version</span></div>
+                <div class="adm-about-stat"><strong>180+</strong><span>Total Updates</span></div>
                 <div class="adm-about-stat"><strong>10 Pages</strong><span>Bilingual (EN / ने)</span></div>
                 <div class="adm-about-stat"><strong>4 Themes</strong><span>Live Switchable</span></div>
             </div>
 
             <div class="adm-changelog-scroll" id="aboutChangelogScroll">
+                <!-- Dec 30, 2026 - Jan 2, 2027 -->
+                <div class="adm-cl-group">
+                    <div class="adm-cl-date"><span class="adm-cl-ver">v2.6.0</span> Dec 30, 2026 – Jan 2, 2027 — Live Email Pipeline, Support Tickets &amp; Hero Motion</div>
+                    <ul class="adm-cl-list">
+                        <li><code>bbe32c9</code> Synced sidebar Clients &amp; Inquiries badge counts in real time with Cloud Firestore.</li>
+                        <li><code>fbf5743</code> Added 1-click <strong>Copy Subscribers (BCC)</strong> button in Tech Insights for Outlook / Zoho broadcasts.</li>
+                        <li><code>e3e4120</code> Built <strong>AMC &amp; Warranty Support / Repair Ticket</strong> section (<code>contact.html#support-ticket</code>) &amp; <strong>BOQ / Tender link</strong> field on <code>quote.html</code>.</li>
+                        <li><code>e663a51</code> Added direct <strong>View in Admin Portal</strong> link &amp; <code>Submitted From</code> label inside email alerts.</li>
+                        <li><code>c396ca7</code> Connected live <strong>Web3Forms</strong> email delivery to <code>info@relianceit.com.np</code> (Zoho + Outlook + Gmail backup) across all site forms.</li>
+                        <li><code>5792627</code> Added bilingual centered <strong>Confirmation Modal</strong> popup on form submission (<code>2a43cbd</code> copy polish).</li>
+                        <li><code>9db087e</code> Wired all Newsletter Subscribe (<code>.ve-nl-form</code>) bars &amp; synced <code>cms-bridge.js</code> across all pages.</li>
+                        <li><code>dbb897c</code> Added honest real-time Cloud Firestore save confirmation &amp; logo modal preview fix (<code>356e320</code> payload fix).</li>
+                        <li><code>16186f2</code> Hardened site-wide mobile responsiveness &amp; prevented horizontal overflow (<code>72afedc</code> hero 3-col stats).</li>
+                        <li><code>a14f23b</code> Added Nepali (<code>ने</code>) translations for rotating hero slides, Web/App cards &amp; map action buttons.</li>
+                        <li><code>af928e4</code> Balanced contact page 50/50 inputs, sticky form &amp; added <strong>Share / Copy Link / Directions</strong> map bar (<code>5bb250d</code>).</li>
+                        <li><code>fb810b6</code> Added <code>#software</code> card on <code>services.html</code>, linked all home cards to exact section anchors &amp; added Web/App quote package (<code>1da97b8</code>, <code>03d6d2e</code>).</li>
+                        <li><code>001d309</code> Launched 3-slide rotating hero text with 4 daily choreographed transitions (<code>classic</code>, <code>editorial</code>, <code>split</code>, <code>depth</code>) &amp; click-to-advance (<code>2e28684</code>, <code>0df9036</code>, <code>a5cdd35</code>).</li>
+                        <li><code>c5265f4</code> Fixed clipped top hover border on partner logos carousel &amp; admin Upload button alignment (<code>ca9836e</code>).</li>
+                    </ul>
+                </div>
+
                 <!-- Dec 27-28, 2026 -->
                 <div class="adm-cl-group">
                     <div class="adm-cl-date"><span class="adm-cl-ver">v2.5.0</span> December 24–28, 2026 — Custom
