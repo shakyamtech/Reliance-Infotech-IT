@@ -1,0 +1,95 @@
+name: Weekly Friday 5PM Backup & Email Summary
+
+on:
+  schedule:
+    # Every Friday at 17:00 NPT (11:15 UTC)
+    - cron: '15 11 * * 5'
+  workflow_dispatch:
+
+jobs:
+  backup-and-notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch Firestore snapshot & send weekly summary email
+        run: |
+          node -e "
+            const fs = require('fs');
+            const projectId = 'reliance-infotech-it';
+            const base = 'https://firestore.googleapis.com/v1/projects/' + projectId + '/databases/(default)/documents';
+
+            async function run() {
+              const fetchJson = async (url) => {
+                try {
+                  const r = await fetch(url);
+                  if (!r.ok) return null;
+                  return await r.json();
+                } catch (e) { return null; }
+              };
+
+              const siteDoc = await fetchJson(base + '/cms_content/site_data');
+              const inqDocs = await fetchJson(base + '/inquiries?pageSize=300');
+              const clientDocs = await fetchJson(base + '/clients?pageSize=300');
+
+              const inquiries = (inqDocs && inqDocs.documents) ? inqDocs.documents : [];
+              const clients = (clientDocs && clientDocs.documents) ? clientDocs.documents : [];
+
+              const activeInqs = inquiries.filter(d => !(d.fields && d.fields.deleted && d.fields.deleted.booleanValue));
+              const unreadInqs = activeInqs.filter(d => d.fields && d.fields.status && d.fields.status.stringValue === 'unread');
+              const activeClients = clients.filter(d => !(d.fields && d.fields.deleted && d.fields.deleted.booleanValue));
+
+              const arrLen = (key) => {
+                try { return siteDoc.fields[key].arrayValue.values.length; } catch (e) { return 0; }
+              };
+
+              const now = new Date();
+              const npt = new Date(now.getTime() + (5 * 60 + 45) * 60000).toISOString().replace('T', ' ').slice(0, 16) + ' NPT';
+
+              const snapshot = {
+                exportedAt: npt,
+                projectId,
+                cms_site_data: siteDoc,
+                inquiries: activeInqs,
+                clients: activeClients
+              };
+              const fname = 'reliance-backup-' + now.toISOString().slice(0, 10) + '.json';
+              fs.writeFileSync(fname, JSON.stringify(snapshot, null, 2));
+
+              const msg = [
+                'Weekly Automated Backup Snapshot — Reliance Infotech Pvt. Ltd.',
+                'Generated: ' + npt,
+                '',
+                'Live Website & CMS Counts:',
+                '• Services: ' + arrLen('services'),
+                '• Tech Insights Articles: ' + arrLen('insights'),
+                '• Leadership Team: ' + arrLen('team'),
+                '• Client Reviews: ' + arrLen('testimonials'),
+                '• Partner Logos: ' + arrLen('logos'),
+                '• Corporate Clients / Dispatches: ' + activeClients.length,
+                '• Total Inquiries / Leads: ' + activeInqs.length + ' (' + unreadInqs.length + ' unread)',
+                '',
+                'Download full JSON anytime from Admin Portal → Site Settings & Backup:',
+                'https://relianceit.com.np/admin#settings'
+              ].join('\n');
+
+              const res = await fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify({
+                  access_key: '1c41c744-c10c-4980-974d-a19f8ed64139',
+                  from_name: 'Reliance Infotech Backup Bot',
+                  subject: 'Weekly Backup Summary (' + now.toISOString().slice(0, 10) + ') — Reliance Infotech',
+                  Message: msg,
+                  'Admin Backup Page': 'https://relianceit.com.np/admin#settings'
+                })
+              });
+              console.log('Web3Forms status:', res.status);
+            }
+            run().catch(e => { console.error(e); process.exit(1); });
+          "
+
+      - name: Upload backup snapshot artifact (90 days)
+        uses: actions/upload-artifact@v4
+        with:
+          name: reliance-firestore-backup-${{ github.run_id }}
+          path: reliance-backup-*.json
+          retention-days: 90

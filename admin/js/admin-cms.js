@@ -1767,6 +1767,49 @@
     },
 
     // Export & Backup
+    emailBackupSummary: function() {
+      var d = currentData || {};
+      var inqs = d.inquiries || [];
+      var unread = inqs.filter(function(i) { return i && i.status === 'unread'; }).length;
+      var clts = d.clients || [];
+      var now = new Date();
+      var summary = [
+        'Manual Backup Summary — Reliance Infotech Pvt. Ltd.',
+        'Generated: ' + now.toLocaleString(),
+        '',
+        '• Services: ' + ((d.services || []).length),
+        '• Tech Insights Articles: ' + ((d.insights || []).length),
+        '• Leadership Team: ' + ((d.team || []).length),
+        '• Client Reviews: ' + ((d.testimonials || []).length),
+        '• Partner Logos: ' + ((d.logos || []).length),
+        '• Corporate Clients / Dispatches: ' + clts.length,
+        '• Total Inquiries / Leads: ' + inqs.length + ' (' + unread + ' unread)',
+        '',
+        'Download full JSON anytime from:',
+        'https://relianceit.com.np/admin#settings'
+      ].join('\n');
+
+      showToast('Sending backup summary to info@relianceit.com.np...', 'info');
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          access_key: '1c41c744-c10c-4980-974d-a19f8ed64139',
+          from_name: 'Reliance Infotech Backup Bot',
+          subject: 'CMS Backup Summary (' + now.toISOString().slice(0, 10) + ') — Reliance Infotech',
+          Message: summary,
+          'Admin Backup Page': 'https://relianceit.com.np/admin#settings'
+        })
+      }).then(function(r) {
+        if (r.ok) {
+          showToast('Backup summary emailed to info@relianceit.com.np!', 'success');
+        } else {
+          showToast('Could not send backup summary email.', 'error');
+        }
+      }).catch(function() {
+        showToast('Network error while sending backup summary.', 'error');
+      });
+    },
     exportJSON: function() {
       var jsonStr = JSON.stringify(currentData, null, 2);
       var blob = new Blob([jsonStr], { type: 'application/json' });

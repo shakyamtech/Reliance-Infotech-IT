@@ -891,11 +891,15 @@
                                 </div>
                                 <p style="font-size:13px; color:#94a3b8; margin-bottom:16px;">Download a complete
                                     snapshot of your website CMS content, or restore from a previously exported JSON
-                                    backup file.</p>
+                                    backup file. Automated weekly summary emails run every <strong>Friday at 5:00 PM NPT</strong>.</p>
 
                                 <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:18px;">
                                     <button type="button" class="adm-btn-action" onclick="AdminCMS.exportJSON()">
                                         <i class="fa fa-download"></i> Download Full Backup
+                                    </button>
+
+                                    <button type="button" class="adm-btn-secondary" onclick="AdminCMS.emailBackupSummary()">
+                                        <i class="fa fa-envelope-o"></i> Email Backup Summary
                                     </button>
 
                                     <label class="adm-btn-secondary" style="margin:0; cursor:pointer;">
@@ -1681,7 +1685,7 @@
     <script src="/js/cms-data.js?v=2.4"></script>
     <script src="/js/cms-bridge.js?v=2.7"></script>
     <script src="/admin/js/admin-charts.js?v=2.3"></script>
-    <script src="/admin/js/admin-cms.js?v=4.2"></script>
+    <script src="/admin/js/admin-cms.js?v=4.3"></script>
 </body>
 
 </html>
