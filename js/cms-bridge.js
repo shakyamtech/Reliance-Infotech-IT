@@ -83,6 +83,33 @@
         window.RelianceFirebase.saveInquiry(newInq).catch(function() {});
       }
 
+      // Asynchronously deliver instant email alert to info@relianceit.com.np (Zoho / Outlook)
+      try {
+        var targetEmail = (data.settings && data.settings.email && data.settings.email.indexOf('@') > 0)
+          ? data.settings.email.trim()
+          : 'info@relianceit.com.np';
+        fetch('https://formsubmit.co/ajax/' + encodeURIComponent(targetEmail), {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            _subject: 'New Website Inquiry: ' + newInq.subject + ' (' + newInq.name + ')',
+            _template: 'table',
+            _captcha: 'false',
+            _replyto: newInq.email || undefined,
+            Name: newInq.name,
+            Email: newInq.email || 'Not provided',
+            Phone: newInq.phone || 'Not provided',
+            'Service / Package': newInq.subject,
+            Message: newInq.message || 'No additional message',
+            Date: newInq.date,
+            Page: window.location.href
+          })
+        }).catch(function() {});
+      } catch (e) {}
+
       return newInq;
     },
 
