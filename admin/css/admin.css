@@ -1902,11 +1902,28 @@ html[data-theme="warm-ivory"] .adm-pd-dots i {
   padding: 0;
 }
 .adm-cl-list li {
-  font-size: 12.5px;
+  position: relative;
+  font-size: 13px;
   line-height: 1.55;
   color: #cbd5e1;
-  padding: 4px 0;
+  padding: 5px 0 5px 18px;
   border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.adm-cl-list li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 12px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--adm-gold, #d4a017);
+}
+html[data-theme="corporate-light"] .adm-cl-list li::before {
+  background: #0f4c81;
+}
+html[data-theme="warm-ivory"] .adm-cl-list li::before {
+  background: #b8830b;
 }
 .adm-cl-list li:last-child {
   border-bottom: none;
