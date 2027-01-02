@@ -419,5 +419,41 @@
         }, 18000);
       });
     });
+
+    // Newsletter Subscribe forms (.ve-nl-form) -> Firestore + info@relianceit.com.np
+    var nlForms = document.querySelectorAll('form.ve-nl-form');
+    nlForms.forEach(function(form) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var emailEl = form.querySelector('input[type="email"]');
+        var email = (emailEl ? emailEl.value : '').trim();
+        if (!email || email.indexOf('@') === -1) return;
+
+        window.RelianceCMS.submitInquiry({
+          name: 'Newsletter Subscriber',
+          email: email,
+          phone: '',
+          subject: 'Newsletter Subscription',
+          message: 'Subscribed to Tech Updates newsletter from ' + window.location.pathname
+        });
+
+        var isNepali = window.RelianceI18n && window.RelianceI18n.getLang() === 'ne';
+        var note = form.parentElement ? form.parentElement.querySelector('.ve-nl-success') : null;
+        if (!note && form.parentElement) {
+          note = document.createElement('div');
+          note.className = 've-nl-success';
+          note.style.cssText = 'margin-top:10px; font-size:13.5px; font-weight:700; color:#facc15; display:flex; align-items:center; gap:6px;';
+          form.parentElement.appendChild(note);
+        }
+        if (note) {
+          note.innerHTML = isNepali
+            ? '<i class="fa fa-check-circle"></i> धन्यवाद! तपाईं सफलतापूर्वक सब्सक्राइब हुनुभयो।'
+            : '<i class="fa fa-check-circle"></i> Thank you! You are subscribed to Tech Updates.';
+          note.style.display = 'flex';
+          setTimeout(function() { note.style.display = 'none'; }, 10000);
+        }
+        form.reset();
+      });
+    });
   });
 })();
