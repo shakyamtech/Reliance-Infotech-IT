@@ -423,8 +423,8 @@
           : 'Our team has received your inquiry and will respond within <strong>4 business hours</strong>.';
         var mEmailNote = email
           ? (isNepali
-              ? '<div style="margin-top:10px; font-size:13px; color:#475569; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px 12px;"><i class="fa fa-envelope-o" style="color:#d4a017; margin-right:6px;"></i>पुष्टि इमेल <strong>' + email.replace(/</g, '&lt;') + '</strong> मा पठाइनेछ।</div>'
-              : '<div style="margin-top:10px; font-size:13px; color:#475569; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px 12px;"><i class="fa fa-envelope-o" style="color:#d4a017; margin-right:6px;"></i>A confirmation copy will be sent to <strong>' + email.replace(/</g, '&lt;') + '</strong>.</div>')
+              ? '<div style="margin-top:10px; font-size:13px; color:#475569; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px 12px;"><i class="fa fa-envelope-o" style="color:#d4a017; margin-right:6px;"></i>हामी छिट्टै <strong>' + email.replace(/</g, '&lt;') + '</strong> मा जवाफ पठाउनेछौं।</div>'
+              : '<div style="margin-top:10px; font-size:13px; color:#475569; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px 12px;"><i class="fa fa-envelope-o" style="color:#d4a017; margin-right:6px;"></i>Our team will reply to <strong>' + email.replace(/</g, '&lt;') + '</strong> shortly.</div>')
           : '';
         var mDone = isNepali ? 'ठीक छ' : 'Done';
         modal.innerHTML =
