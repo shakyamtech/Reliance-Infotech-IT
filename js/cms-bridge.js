@@ -102,7 +102,8 @@
             'Service / Package': newInq.subject,
             Message: newInq.message || 'No additional message',
             Date: newInq.date,
-            Page: window.location.href
+            'Submitted From': window.location.href,
+            'View in Admin Portal': 'https://relianceit.com.np/admin#inquiries'
           })
         }).catch(function() {});
       } catch (e) {}
