@@ -133,6 +133,19 @@
     var a = currentData.analytics || {};
     var clients = currentData.clients || [];
 
+    // Dynamically update sidebar badges whenever stats refresh
+    var unreadCountLive = (currentData.inquiries || []).filter(function(i) { return i.status === 'unread'; }).length;
+    var iBadge = document.getElementById('inquiriesBadge');
+    if (iBadge) {
+      iBadge.textContent = unreadCountLive;
+      iBadge.style.display = unreadCountLive > 0 ? 'inline-block' : 'none';
+    }
+    var cBadgeLive = document.getElementById('clientsBadge');
+    if (cBadgeLive) {
+      cBadgeLive.textContent = clients.length;
+      cBadgeLive.style.display = clients.length > 0 ? 'inline-block' : 'none';
+    }
+
     // Dynamically calculate total dispatched hardware units
     var totalDispatchedUnits = 0;
     var totalDispatchValue = 0;
