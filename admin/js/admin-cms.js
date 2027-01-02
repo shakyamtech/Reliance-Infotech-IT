@@ -602,11 +602,13 @@
         } else {
           var maxScroll = box.scrollHeight - box.clientHeight;
           if (maxScroll > 0 && pos >= maxScroll) {
-            stop();
-            return;
+            pauseTemporarily(1800);
+            pos = 0;
+            box.scrollTop = 0;
+          } else {
+            pos += SPEED * dt;
+            box.scrollTop = pos;
           }
-          pos += SPEED * dt;
-          box.scrollTop = pos;
         }
         scrollRaf = requestAnimationFrame(step);
       }
@@ -815,10 +817,9 @@
     openModal: function(modalId) {
       var modal = document.getElementById(modalId);
       if (modal) modal.classList.add('open');
-    },
-    openModal: function(modalId) {
-      var modal = document.getElementById(modalId);
-      if (modal) modal.classList.add('open');
+      if (modalId === 'aboutAppModal' && typeof window.__startAboutAutoScroll === 'function') {
+        window.__startAboutAutoScroll();
+      }
     },
     openProfileSettings: function() {
       var menu = document.getElementById('admProfileMenu');
