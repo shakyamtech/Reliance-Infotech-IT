@@ -161,12 +161,13 @@
       });
     });
 
-    var dynamicSalesUnits = (a.totalSalesUnits || 1400) + totalDispatchedUnits;
-    var dynamicTotalClients = (a.totalClients || 516) + clients.length;
-    var dynamicOngoing = (a.ongoingProjects || 35) + ongoingDeployments;
+    // Pure live real-time counts (starting from 0 — zero demo baseline numbers)
+    var dynamicSalesUnits = totalDispatchedUnits;
+    var dynamicTotalClients = clients.length;
+    var dynamicOngoing = ongoingDeployments;
 
     document.getElementById('statSalesUnits').textContent = dynamicSalesUnits.toLocaleString() + ' Units';
-    document.getElementById('statTotalClients').textContent = dynamicTotalClients.toLocaleString() + '+';
+    document.getElementById('statTotalClients').textContent = dynamicTotalClients.toLocaleString();
     document.getElementById('statOngoingProjects').textContent = dynamicOngoing + ' Active';
     document.getElementById('statTotalInquiries').textContent = (currentData.inquiries || []).length + ' Leads';
 
