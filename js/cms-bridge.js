@@ -99,6 +99,9 @@
             _template: 'table',
             _captcha: 'false',
             _replyto: newInq.email || undefined,
+            _autoresponse: (newInq.subject === 'Newsletter Subscription')
+              ? 'Thank you for subscribing to Tech Updates from Reliance Infotech Pvt. Ltd.! You will receive IT product updates, Smartboard news, and special service offers. — Reliance Infotech Pvt. Ltd., Putalisadak, Kathmandu | Tel: 01-5367867 / 01-5343718 | https://relianceit.com.np'
+              : 'Namaskar ' + newInq.name + ', thank you for contacting Reliance Infotech Pvt. Ltd.! We have received your inquiry regarding "' + newInq.subject + '". Our team will review your requirements and respond within 4 business hours. For urgent support, call 01-5367867 / 01-5343718 or WhatsApp +977-9851185782. — Reliance Infotech Pvt. Ltd., Putalisadak, Kathmandu (Opposite Star Mall) | https://relianceit.com.np',
             Name: newInq.name,
             Email: newInq.email || 'Not provided',
             Phone: newInq.phone || 'Not provided',
