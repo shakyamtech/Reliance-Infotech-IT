@@ -184,8 +184,6 @@ document.addEventListener('click', function(e) {
     if (textRotator) {
         textRotator.addEventListener('click', function() { go(current + 1); start(); });
     }
-    heroRight.addEventListener('mouseenter', stop);
-    heroRight.addEventListener('mouseleave', start);
 
     start();
 })();
