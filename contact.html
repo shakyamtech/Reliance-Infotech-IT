@@ -13,7 +13,7 @@
     <link rel="icon" type="image/x-icon" href="img/core-img/favicon.ico?v=2">
     <link rel="apple-touch-icon" href="img/core-img/favicon.png?v=2">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="css/custom-override.css?v=3.6">
+    <link rel="stylesheet" href="css/custom-override.css?v=3.7">
     <link rel="stylesheet" href="css/themes.css">
     <script src="js/theme-loader.js?v=1.3"></script>
 </head>
@@ -146,7 +146,7 @@
                             <ul>
                                 <li><span>Sunday – Friday</span><strong>9:30 AM – 6:00 PM</strong></li>
                                 <li><span>Saturday</span><strong>Closed (Emergency on-call)</strong></li>
-                                <li><span>AMC Support Desk</span><strong>24/7 Helpline</strong></li>
+                                <li><span>AMC Support Desk</span><strong><a href="#support-ticket" style="color:var(--ve-gold2); text-decoration:none;">Submit Ticket &rarr;</a></strong></li>
                             </ul>
                         </div>
                         <div class="ve-ca-map">
@@ -223,6 +223,63 @@
         </div>
     </section>
 
+    <section class="ve-section ve-support-ticket-section" id="support-ticket">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-10">
+                    <div class="ve-ticket-card">
+                        <div class="ve-ticket-head">
+                            <div>
+                                <span class="ve-section-tag">Existing Clients &middot; AMC &amp; Warranty</span>
+                                <h2 data-i18n-html="support-ticket-title">Raise a <span>Support / Repair Ticket</span></h2>
+                                <p>Experiencing an issue with your PC, printer, CCTV, Smartboard, or office network? Log a priority ticket directly to our engineering team.</p>
+                            </div>
+                            <div class="ve-ticket-sla">
+                                <i class="fa fa-bolt"></i>
+                                <div>
+                                    <strong>2–4 Hr Dispatch</strong>
+                                    <span>Valley On-Site Support</span>
+                                </div>
+                            </div>
+                        </div>
+                        <form class="ve-contact-form ve-ticket-form" data-form-type="support_ticket" action="#" method="post">
+                            <div class="ve-form-row">
+                                <div class="ve-form-group"><label>Name / Organization</label><input type="text" name="name" placeholder="e.g. ABC School / Ram Thapa" required></div>
+                                <div class="ve-form-group"><label>Phone Number</label><input type="tel" name="phone" placeholder="Mobile / Landline number" required></div>
+                            </div>
+                            <div class="ve-form-row">
+                                <div class="ve-form-group"><label>Email Address</label><input type="email" name="email" placeholder="Your work email" required></div>
+                                <div class="ve-form-group"><label>Device / Issue Category</label>
+                                    <select name="subject" required>
+                                        <option value="">Select affected system</option>
+                                        <option value="Computer / Laptop Repair">Computer / Laptop Repair</option>
+                                        <option value="Printer / Copier / Scanner">Printer / Copier / Scanner</option>
+                                        <option value="CCTV / Biometric / Access Control">CCTV / Biometric / Access Control</option>
+                                        <option value="Interactive Smartboard (IFP)">Interactive Smartboard (IFP)</option>
+                                        <option value="Network / Wi-Fi / Server">Network / Wi-Fi / Server</option>
+                                        <option value="Website / Hosting / Email">Website / Hosting / Email</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="ve-form-row">
+                                <div class="ve-form-group"><label>Priority / Urgency</label>
+                                    <select name="urgency" required>
+                                        <option value="Normal (24–48 hrs)">Normal (24–48 hrs)</option>
+                                        <option value="High (Same Day)">High (Same Day)</option>
+                                        <option value="Critical (System Down)">Critical (System Down)</option>
+                                    </select>
+                                </div>
+                                <div class="ve-form-group"><label>Office Location / Serial No.</label><input type="text" name="location_ref" placeholder="Branch, room, or warranty/serial no. (optional)"></div>
+                            </div>
+                            <div class="ve-form-group"><label>Describe the Problem</label><textarea name="message" rows="4" placeholder="Briefly describe what happened, any error message, and convenient visit time..." required></textarea></div>
+                            <button type="submit" class="ve-btn-primary">Submit Support Ticket <i class="fa fa-wrench"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <footer class="ve-footer">
         <div class="container">
             <div class="row">
@@ -278,8 +335,8 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
     <script src="js/firebase-config.js?v=2.2"></script>
-    <script src="js/i18n.js?v=2.0"></script>
-    <script src="js/cms-bridge.js?v=3.4"></script>
+    <script src="js/i18n.js?v=2.1"></script>
+    <script src="js/cms-bridge.js?v=3.5"></script>
     <script src="js/app.js?v=3.2"></script>
 </body>
 </html>

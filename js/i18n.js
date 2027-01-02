@@ -52,6 +52,7 @@
     'quote-hero-title': 'आधिकारिक <span>भ्याट कोटेशन</span> अनुरोध गर्नुहोस्',
     'quote-pkg-title': 'प्याकेज छान्नुहोस् वा <span>आफ्नै कोटेशन सूची बनाउनुहोस्</span>',
     'contact-form-title': '<span>मूल्य उद्धरण वा साइट भिजिट</span> अनुरोध गर्नुहोस्',
+    'support-ticket-title': '<span>सपोर्ट / मर्मत टिकट</span> दर्ता गर्नुहोस्',
     'contact-addr-card': 'पुतलीसडक, काठमाडौं, नेपाल<br><small>स्टार मलको ठीक अपोजिट</small>',
     'contact-phone-card': '०१-५३६७८६७ / ०१-५३४३७१८<br><small>आइत–शुक्र, बिहान ९:३० – बेलुका ६:००</small>',
     'contact-email-card': 'info@relianceit.com.np<br><small>४ घण्टाभित्र छिटो कोटेशन</small>',
@@ -674,7 +675,31 @@
     // --- Contact Map Action Buttons ---
     'Share': 'शेयर गर्नुहोस्',
     'Copy Link': 'लिंक कपी',
-    'Directions': 'दिशा निर्देशन'
+    'Directions': 'दिशा निर्देशन',
+
+    // --- Support / AMC Ticket & BOQ ---
+    'Existing Clients · AMC & Warranty': 'पुराना ग्राहक · AMC र वारेन्टी',
+    'Experiencing an issue with your PC, printer, CCTV, Smartboard, or office network? Log a priority ticket directly to our engineering team.': 'तपाईंको कम्प्युटर, प्रिन्टर, सीसीटीभी, स्मार्टबोर्ड वा नेटवर्कमा समस्या छ? हाम्रो इन्जिनियरिङ टिमलाई सिधै प्राथमिकता टिकट पठाउनुहोस्।',
+    '2–4 Hr Dispatch': '२–४ घण्टाभित्र सेवा',
+    'Valley On-Site Support': 'उपत्यकाभित्र अन-साइट सपोर्ट',
+    'Name / Organization': 'नाम / संस्था',
+    'Device / Issue Category': 'उपकरण / समस्याको प्रकार',
+    'Select affected system': 'समस्या भएको प्रणाली छान्नुहोस्',
+    'Computer / Laptop Repair': 'कम्प्युटर / ल्यापटप मर्मत',
+    'Printer / Copier / Scanner': 'प्रिन्टर / फोटोकपी / स्क्यानर',
+    'CCTV / Biometric / Access Control': 'सीसीटीभी / बायोमेट्रिक / एक्सेस कन्ट्रोल',
+    'Interactive Smartboard (IFP)': 'इन्टर्‍याक्टिभ स्मार्टबोर्ड (IFP)',
+    'Network / Wi-Fi / Server': 'नेटवर्क / वाइफाइ / सर्भर',
+    'Website / Hosting / Email': 'वेबसाइट / होस्टिङ / इमेल',
+    'Priority / Urgency': 'प्राथमिकता / जरुरी स्तर',
+    'Normal (24–48 hrs)': 'सामान्य (२४–४८ घण्टा)',
+    'High (Same Day)': 'उच्च (आजै)',
+    'Critical (System Down)': 'अति जरुरी (सिस्टम बन्द)',
+    'Office Location / Serial No.': 'कार्यालय ठेगाना / सिरियल नं.',
+    'Describe the Problem': 'समस्याको विवरण लेख्नुहोस्',
+    'Submit Support Ticket': 'सपोर्ट टिकट पठाउनुहोस्',
+    'Submit Ticket →': 'टिकट पठाउनुहोस् →',
+    'BOQ / Tender Document Link': 'BOQ / टेन्डर कागजात लिंक'
   };
 
   // Placeholder translations (exact match)

@@ -361,6 +361,10 @@
         var phoneEl = form.querySelector('[name="phone"], #phone, #contactPhone, input[type="tel"], [name="number"], [name="mobile"], [name="contact"], input[placeholder*="phone" i], input[placeholder*="mobile" i], input[placeholder*="number" i]');
         var subjectEl = form.querySelector('[name="subject"], #contactSubject, #subject, select, input[name="topic"], input[placeholder*="Topic" i], input[placeholder*="Subject" i]');
         var messageEl = form.querySelector('[name="message"], #message, #contactMessage, textarea, input[name="comment"]');
+        var boqEl = form.querySelector('[name="boq_link"], #contactBoqLink');
+        var urgencyEl = form.querySelector('[name="urgency"]');
+        var locRefEl = form.querySelector('[name="location_ref"]');
+        var isTicket = form.getAttribute('data-form-type') === 'support_ticket';
 
         var name = (nameEl ? nameEl.value : '').trim();
         var email = (emailEl ? emailEl.value : '').trim();
@@ -376,6 +380,21 @@
         }
         subject = subject.trim();
         var message = (messageEl ? messageEl.value : '').trim();
+        var boqLink = (boqEl ? boqEl.value : '').trim();
+        var urgency = (urgencyEl ? urgencyEl.value : '').trim();
+        var locRef = (locRefEl ? locRefEl.value : '').trim();
+
+        if (isTicket) {
+          subject = '[SUPPORT TICKET] ' + (urgency ? urgency + ' — ' : '') + (subject || 'IT Repair');
+          var ticketExtras = [];
+          if (urgency) ticketExtras.push('Priority: ' + urgency);
+          if (locRef) ticketExtras.push('Location / Serial: ' + locRef);
+          if (ticketExtras.length) {
+            message = ticketExtras.join('\n') + (message ? '\n\n' + message : '');
+          }
+        } else if (boqLink) {
+          message = (message ? message + '\n\n' : '') + 'BOQ / Tender Document: ' + boqLink;
+        }
 
         window.RelianceCMS.submitInquiry({
           name: name || 'Website Visitor',
