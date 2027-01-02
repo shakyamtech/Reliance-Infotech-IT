@@ -570,8 +570,10 @@
                     <div class="adm-section-card">
                         <div class="adm-section-header">
                             <h4>📰 Technology Insights &amp; Articles (Pages 1 &amp; 2)</h4>
-                            <button type="button" class="adm-btn-action" onclick="AdminCMS.addInsight()"><i
-                                    class="fa fa-plus"></i> Add New Article</button>
+                            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                                <button type="button" class="adm-btn-secondary" onclick="AdminCMS.copyNewsletterSubscribers()" title="Copy all newsletter subscriber emails for Outlook / Zoho BCC"><i class="fa fa-envelope-o"></i> Copy Subscribers (BCC)</button>
+                                <button type="button" class="adm-btn-action" onclick="AdminCMS.addInsight()"><i class="fa fa-plus"></i> Add New Article</button>
+                            </div>
                         </div>
                         <div class="adm-table-wrap">
                             <table class="adm-table">
@@ -1666,7 +1668,7 @@
     <script src="/js/cms-data.js?v=2.4"></script>
     <script src="/js/cms-bridge.js?v=2.7"></script>
     <script src="/admin/js/admin-charts.js?v=2.3"></script>
-    <script src="/admin/js/admin-cms.js?v=3.8"></script>
+    <script src="/admin/js/admin-cms.js?v=3.9"></script>
 </body>
 
 </html>

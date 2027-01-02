@@ -986,6 +986,47 @@
     },
 
     // Insights / Blog CRUD
+    copyNewsletterSubscribers: function() {
+      var seen = {};
+      var emails = [];
+      (currentData.inquiries || []).forEach(function(inq) {
+        if (!inq || !inq.email) return;
+        var subj = String(inq.subject || '').toLowerCase();
+        if (subj.indexOf('newsletter') === -1) return;
+        var em = String(inq.email).trim().toLowerCase();
+        if (em && em.indexOf('@') > 0 && !seen[em]) {
+          seen[em] = true;
+          emails.push(em);
+        }
+      });
+      if (!emails.length) {
+        showToast('No newsletter subscribers yet. They will appear automatically when visitors subscribe!', 'info');
+        return;
+      }
+      var listStr = emails.join(', ');
+      var onDone = function() {
+        showToast('Copied ' + emails.length + ' subscriber email(s)! Paste into Outlook / Zoho Mail BCC.', 'success');
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(listStr).then(onDone).catch(function() {
+          var ta = document.createElement('textarea');
+          ta.value = listStr;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          onDone();
+        });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = listStr;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        onDone();
+      }
+    },
     addInsight: function() {
       document.getElementById('insightForm').reset();
       setVal('insightEditId', '');
